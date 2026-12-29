@@ -1,0 +1,678 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>매출 한눈 대시보드 — 오프라인 HTML 대시보드 1호</title>
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{background:#f2f4f7;color:#18202c;font:16px/1.5 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;-webkit-text-size-adjust:100%}
+  .wrap{max-width:1120px;margin:0 auto;padding:16px 14px 40px;display:flex;flex-direction:column;gap:12px}
+  h1{margin:2px 0 4px;font-size:clamp(22px,5.4vw,30px);letter-spacing:-.02em;line-height:1.25}
+  h2{margin:0;font-size:17px;letter-spacing:-.01em}
+  .eyebrow{margin:0;font-size:12px;font-weight:700;color:#647084;letter-spacing:.04em}
+  .lead{margin:0;color:#48525f;font-size:15px;word-break:keep-all;overflow-wrap:anywhere}
+  .badge{display:inline-flex;align-items:center;gap:6px;background:#e7ecf2;color:#2f3b4c;font-size:12px;font-weight:700;border-radius:999px;padding:5px 10px;width:max-content;max-width:100%}
+  .badge i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#475569}
+  .card{background:#fff;border:1px solid #e1e5ea;border-radius:14px;padding:14px;box-shadow:0 1px 2px rgba(15,23,42,.04);min-width:0}
+  .card-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
+  .sub{margin:0;font-size:12px;color:#647084;word-break:keep-all}
+
+  /* 올리기 */
+  .upload-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
+  .btn{appearance:none;border:0;background:#1f2937;color:#fff;font:inherit;font-weight:700;font-size:15px;border-radius:10px;padding:11px 16px;min-height:44px;cursor:pointer}
+  .btn.ghost{background:#fff;color:#1f2937;border:1px solid #c5ccd6}
+  .btn:focus-visible{outline:3px solid #93c5fd;outline-offset:2px}
+  .hint{margin:8px 0 0;font-size:12px;color:#647084;word-break:keep-all;overflow-wrap:anywhere}
+  code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;background:#eef1f5;border-radius:4px;padding:1px 4px;overflow-wrap:anywhere}
+  .status{margin:8px 0 0;font-size:13px;color:#39424f;overflow-wrap:anywhere}
+  .error{margin:8px 0 0;font-size:13px;color:#8a2f0b;background:#fff3e6;border:1px solid #eba97a;border-radius:8px;padding:8px 10px;overflow-wrap:anywhere}
+  .upload-card.drag{outline:3px dashed #94a3b8;outline-offset:-6px}
+
+  /* 핵심 숫자 */
+  .kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .kpi{padding:12px 12px}
+  .k-label{margin:0;font-size:12px;font-weight:700;color:#5b6472}
+  .k-value{margin:2px 0;font-size:clamp(18px,4.8vw,26px);font-weight:800;letter-spacing:-.02em;line-height:1.25;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+  .k-sub{margin:0;font-size:12px;color:#647084;overflow-wrap:anywhere}
+  .kpi.warn{border-color:#efbf8a;background:#fff8ee}
+  .kpi.warn .k-value{color:#93450a}
+  .kpi.warn .k-sub{color:#7a4a15}
+
+  .grid2{display:grid;gap:12px}
+  .bars{display:flex;flex-direction:column;gap:14px;margin-top:10px}
+  .bar-row{display:grid;grid-template-columns:78px minmax(0,1fr);gap:10px;align-items:center}
+  .bar-name{font-weight:700;font-size:14px;overflow-wrap:anywhere}
+  .track{position:relative;height:14px;background:#edf0f4;border-radius:7px}
+  .fill{height:100%;border-radius:7px;background:#64748b}
+  .fill.warn{background:#d97706}
+  .goalmark{position:absolute;top:-4px;bottom:-4px;width:2px;background:#111827;border-radius:1px;transform:translateX(-1px)}
+  .bar-meta{margin-top:4px;font-size:12px;color:#5b6472;overflow-wrap:anywhere;word-break:keep-all;font-variant-numeric:tabular-nums}
+  .bar-meta .bad{color:#93450a;font-weight:700}
+  .legend{margin:10px 0 0;font-size:11px;color:#647084}
+  .legend span{display:inline-block;margin-right:10px}
+  .lg-fill{display:inline-block;width:12px;height:8px;border-radius:2px;background:#64748b;vertical-align:middle;margin-right:4px}
+  .lg-mark{display:inline-block;width:2px;height:12px;background:#111827;vertical-align:middle;margin-right:4px}
+
+  /* 지금 볼 것 */
+  .count{font-size:12px;font-weight:700;color:#5b6472;background:#eef1f5;border-radius:999px;padding:1px 8px}
+  .count.has{color:#8a3d00;background:#ffe2bf}
+  .issues{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
+  .issue{border:1px solid #efbf8a;background:#fff8ee;border-radius:10px;padding:10px 12px;min-width:0}
+  .issue.high{border-color:#e39a63;background:#fff2e3}
+  .issue-top{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center}
+  .tag{font-size:11px;font-weight:800;color:#8a3d00;background:#ffe2bf;border-radius:999px;padding:2px 8px;white-space:nowrap}
+  .issue-name{font-weight:800;font-size:15px;overflow-wrap:anywhere}
+  .why{font-size:13px;color:#7a4a15;overflow-wrap:anywhere;word-break:keep-all;font-variant-numeric:tabular-nums}
+  .next{margin:6px 0 0;font-size:13.5px;color:#3a2a17;word-break:keep-all;overflow-wrap:anywhere}
+  .next b{color:#8a3d00}
+  .calm{border:1px solid #e1e5ea;background:#fafbfc;border-radius:10px;padding:10px 12px;font-size:14px;color:#48525f;word-break:keep-all}
+
+  /* 날짜별 */
+  .daily{display:flex;gap:4px;align-items:flex-end;height:132px;margin-top:10px}
+  .dcol{flex:1 1 0;min-width:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px}
+  .dbar{width:100%;max-width:28px;border-radius:5px 5px 0 0;background:#64748b;min-height:2px}
+  .dbar.warn{background:#d97706}
+  .dday{font-size:10px;color:#647084;line-height:1;white-space:nowrap}
+
+  /* 채널 한 줄씩 */
+  .rows{margin-top:8px;display:flex;flex-direction:column}
+  .row{display:grid;gap:6px;padding:12px 0;border-top:1px solid #e8ecf0;min-width:0}
+  .row:first-child{border-top:0}
+  .row.thead{display:none}
+  .row.has-issue{background:#fffaf2;border-left:3px solid #e0a35a;border-radius:8px;padding:12px 8px 12px 10px}
+  .row.has-issue.high{border-left-color:#d97706;background:#fff6ea}
+  .r-head{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+  .r-name{font-weight:800;font-size:15px;overflow-wrap:anywhere}
+  .chip{font-size:11px;font-weight:800;border-radius:999px;padding:2px 8px;white-space:nowrap;background:#e8ecf2;color:#334155}
+  .chip.warn{background:#ffe2bf;color:#8a3d00}
+  .chip.high{background:#ffd3a8;color:#7a3000}
+  .r-nums{font-size:13px;color:#39424f;display:flex;flex-wrap:wrap;gap:2px 10px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+  .r-nums b{font-weight:800;color:#18202c}
+  .r-nums .bad{color:#93450a;font-weight:800}
+  .r-trans{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;font-size:12px;color:#5b6472}
+  .was{display:inline-block;font-weight:700;font-size:13px;color:#4b5563;background:#eef1f5;border-radius:6px;padding:1px 8px;font-variant-numeric:tabular-nums}
+  .r-next{font-size:13px;color:#39424f;word-break:keep-all;overflow-wrap:anywhere}
+  .row.has-issue .r-next{color:#3a2a17}
+  .r-next .arrow{color:#8a3d00;font-weight:800}
+  .r-next.ok{color:#647084}
+
+  .foot{margin:4px 2px 0;font-size:12px;color:#647084;line-height:1.6;word-break:keep-all}
+  .foot p{margin:0 0 4px}
+  .noscript{margin:0;padding:12px;background:#fff3e6;border:1px solid #eba97a;border-radius:10px;font-size:14px}
+
+  @media (min-width:560px){
+    .wrap{padding:20px 18px 44px;gap:14px}
+    .grid2{gap:14px}
+    .kpi{padding:14px 16px}
+  }
+  @media (min-width:760px){
+    .row.thead{display:grid;grid-template-columns:140px minmax(0,1.25fr) 150px minmax(0,1.15fr);gap:12px;padding:0 0 8px;border-top:0;font-size:11px;font-weight:700;color:#647084}
+    .row{grid-template-columns:140px minmax(0,1.25fr) 150px minmax(0,1.15fr);gap:12px;align-items:start;padding:12px 0}
+    .row.has-issue{padding:12px 10px 12px 12px}
+    .rows .row.has-issue.thead{display:none}
+    .r-head{flex-direction:column;align-items:flex-start;gap:4px}
+  }
+  @media (min-width:900px){
+    .grid2{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}
+    .kpis{grid-template-columns:repeat(4,minmax(0,1fr))}
+  }
+  @media print{
+    body{background:#fff}
+    .upload-card{display:none}
+    .card{box-shadow:none;break-inside:avoid}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <p class="eyebrow">오프라인 HTML 대시보드 1호</p>
+    <h1>매출 한눈 대시보드</h1>
+    <p class="lead">CSV를 고르면 브라우저 안에서 바로 계산해요. 이 파일은 <b>밖으로 아무것도 보내지 않아요</b> — 인터넷이 없어도 열려요.</p>
+  </header>
+
+  <noscript><p class="noscript">이 대시보드는 브라우저 안에서 계산해요. 브라우저의 JavaScript를 켜 주세요.</p></noscript>
+
+  <section class="card upload-card" id="uploadCard" aria-label="CSV 올리기">
+    <div class="upload-actions">
+      <input id="csvFile" type="file" accept=".csv,text/csv" hidden>
+      <button id="pickBtn" class="btn" type="button">CSV 파일 고르기</button>
+      <button id="resetBtn" class="btn ghost" type="button">샘플으로 되돌리기</button>
+    </div>
+    <p class="hint">CSV 첫 줄(머리글): <code>날짜,채널,목표,매출,주문수</code> · 주문수는 없어도 돼요 · 파일을 이 칸에 끌어다 놓아도 열려요 · 엑셀에서 저장한 CSV는 글자 인코딩을 알아서 맞춰 읽어요.</p>
+    <p id="fileStatus" class="status" role="status" aria-live="polite"></p>
+    <p id="errorBox" class="error" role="alert" hidden></p>
+  </section>
+
+  <section class="kpis" id="kpis" aria-label="핵심 숫자">
+    <article class="kpi card" id="kpiRev">
+      <p class="k-label">기간 매출</p>
+      <p class="k-value" id="kpiRevVal">—</p>
+      <p class="k-sub" id="kpiRevSub"></p>
+    </article>
+    <article class="kpi card" id="kpiGoal">
+      <p class="k-label">기간 목표</p>
+      <p class="k-value" id="kpiGoalVal">—</p>
+      <p class="k-sub" id="kpiGoalSub"></p>
+    </article>
+    <article class="kpi card" id="kpiRate">
+      <p class="k-label">목표 달성률</p>
+      <p class="k-value" id="kpiRateVal">—</p>
+      <p class="k-sub" id="kpiRateSub"></p>
+    </article>
+    <article class="kpi card" id="kpiIssue">
+      <p class="k-label">지금 볼 문제</p>
+      <p class="k-value" id="kpiIssueVal">—</p>
+      <p class="k-sub" id="kpiIssueSub"></p>
+    </article>
+  </section>
+
+  <div class="grid2">
+    <section class="card" aria-labelledby="chTitle">
+      <div class="card-head">
+        <h2 id="chTitle">채널별 목표 대비</h2>
+        <p class="sub" id="rangeNote"></p>
+      </div>
+      <div class="bars" id="bars"></div>
+      <p class="legend"><span><i class="lg-fill"></i>실적</span><span><i class="lg-mark"></i>목표선</span><span>목표에 못 미친 채널만 주황</span></p>
+    </section>
+
+    <section class="card" aria-labelledby="issueTitle">
+      <div class="card-head">
+        <h2 id="issueTitle">지금 볼 것</h2>
+        <span class="count" id="issueCount"></span>
+      </div>
+      <ul class="issues" id="issues"></ul>
+    </section>
+  </div>
+
+  <section class="card" aria-labelledby="dailyTitle">
+    <div class="card-head">
+      <h2 id="dailyTitle">날짜별 매출</h2>
+      <p class="sub" id="dailyNote">그날 전체 매출 · 그날 목표보다 낮은 날만 주황</p>
+    </div>
+    <div class="daily" id="daily" role="list" aria-label="날짜별 매출 막대"></div>
+  </section>
+
+  <section class="card" aria-labelledby="tblTitle">
+    <div class="card-head">
+      <h2 id="tblTitle">채널 한 줄씩</h2>
+      <p class="sub">어제 → 오늘 주문수는 있는 그대로 적어요(1→0 도 그대로)</p>
+    </div>
+    <div class="rows" id="rows"></div>
+  </section>
+
+  <footer class="foot">
+    <p>MIT 고지: 화면 설계 기준은 <b>dashboard-design-skill</b> (© 2026 Otabek Abdiraimov, MIT License)을 참고했어요. 라이선스 전문과 출처는 함께 있는 <code>README_라이선스.txt</code>에 있어요.</p>
+    <p>외부 통신 0 · CDN 0 · 기기 글꼴만 사용 · 처음 화면의 숫자는 모두 가상의 샘플이에요.</p>
+  </footer>
+
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ---------- 샘플 (모두 가상의 숫자) ---------- */
+  var SAMPLE_CSV = [
+    '날짜,채널,목표,매출,주문수',
+    '2026-12-19,온라인샵,300000,342000,11',
+    '2026-12-19,블로그,150000,121000,4',
+    '2026-12-19,숏폼,100000,64000,2',
+    '2026-12-19,오프라인,200000,214000,7',
+    '2026-12-20,온라인샵,300000,318000,10',
+    '2026-12-20,블로그,150000,98000,3',
+    '2026-12-20,숏폼,100000,108000,3',
+    '2026-12-20,오프라인,200000,236000,5',
+    '2026-12-21,온라인샵,300000,365000,12',
+    '2026-12-21,블로그,150000,112000,4',
+    '2026-12-21,숏폼,100000,122000,4',
+    '2026-12-21,오프라인,200000,252000,9',
+    '2026-12-22,온라인샵,300000,401000,14',
+    '2026-12-22,블로그,150000,132000,5',
+    '2026-12-22,숏폼,100000,91000,3',
+    '2026-12-22,오프라인,200000,198000,6',
+    '2026-12-23,온라인샵,300000,377000,13',
+    '2026-12-23,블로그,150000,104000,3',
+    '2026-12-23,숏폼,100000,133000,4',
+    '2026-12-23,오프라인,200000,228000,7',
+    '2026-12-24,온라인샵,300000,388000,13',
+    '2026-12-24,블로그,150000,96000,3',
+    '2026-12-24,숏폼,100000,86000,2',
+    '2026-12-24,오프라인,200000,262000,8',
+    '2026-12-25,온라인샵,300000,352000,12',
+    '2026-12-25,블로그,150000,128000,4',
+    '2026-12-25,숏폼,100000,72000,2',
+    '2026-12-25,오프라인,200000,244000,8',
+    '2026-12-26,온라인샵,300000,334000,11',
+    '2026-12-26,블로그,150000,117000,4',
+    '2026-12-26,숏폼,100000,104000,3',
+    '2026-12-26,오프라인,200000,210000,6',
+    '2026-12-27,온라인샵,300000,361000,12',
+    '2026-12-27,블로그,150000,99000,3',
+    '2026-12-27,숏폼,100000,12000,1',
+    '2026-12-27,오프라인,200000,230000,7',
+    '2026-12-28,온라인샵,300000,329000,11',
+    '2026-12-28,블로그,150000,88000,2',
+    '2026-12-28,숏폼,100000,0,0',
+    '2026-12-28,오프라인,200000,112000,4'
+  ].join('\n');
+
+  var ALIAS = {
+    date: ['날짜', '일자', 'date', 'day'],
+    channel: ['채널', '경로', 'channel', 'source'],
+    goal: ['목표', '목표액', 'goal', 'target'],
+    revenue: ['매출', '매출액', 'revenue', 'sales'],
+    orders: ['주문수', '주문', '건수', 'orders', 'order']
+  };
+
+  var nf = new Intl.NumberFormat('ko-KR');
+  var $ = function (id) { return document.getElementById(id); };
+
+  function won(n) { return nf.format(Math.round(n)) + '원'; }
+  function pad(n) { return n < 10 ? '0' + n : '' + n; }
+  function shortDate(iso) { return iso.slice(5); }
+  function pctText(rate) { return Math.round(rate * 100) + '%'; }
+
+  function normHeader(s) {
+    return String(s).replace(/^\uFEFF/, '').trim().toLowerCase();
+  }
+
+  function splitCSV(text) {
+    var rows = [], row = [], cell = '', inQ = false, i, c;
+    for (i = 0; i < text.length; i++) {
+      c = text[i];
+      if (inQ) {
+        if (c === '"') {
+          if (text[i + 1] === '"') { cell += '"'; i++; } else { inQ = false; }
+        } else { cell += c; }
+      } else if (c === '"') {
+        inQ = true;
+      } else if (c === ',') {
+        row.push(cell); cell = '';
+      } else if (c === '\n' || c === '\r') {
+        if (c === '\r' && text[i + 1] === '\n') i++;
+        row.push(cell); rows.push(row); row = []; cell = '';
+      } else { cell += c; }
+    }
+    if (cell !== '' || row.length) { row.push(cell); rows.push(row); }
+    return rows.filter(function (r) { return r.some(function (x) { return String(x).trim() !== ''; }); });
+  }
+
+  function toNumber(v) {
+    var s = String(v).trim().replace(/[,\s\u00a0]/g, '');
+    if (!s) return NaN;
+    s = s.replace(/^(\u20a9|\$)/, '').replace(/원$/, '');
+    var n = Number(s);
+    return isFinite(n) ? n : NaN;
+  }
+
+  function normDate(v) {
+    var s = String(v).trim().replace(/[./]/g, '-');
+    var m = /^(\d{4})-(\d{1,2})-(\d{1,2})$/.exec(s);
+    if (!m) return null;
+    var y = +m[1], mo = +m[2], d = +m[3];
+    if (mo < 1 || mo > 12 || d < 1 || d > 31) return null;
+    return y + '-' + pad(mo) + '-' + pad(d);
+  }
+
+  function parseCSV(text) {
+    var rows = splitCSV(String(text).replace(/^\uFEFF/, ''));
+    if (rows.length < 2) throw new Error('CSV에 머리글 말고 데이터 줄이 없어요.');
+    var head = rows[0].map(normHeader);
+    var idx = {};
+    Object.keys(ALIAS).forEach(function (k) {
+      idx[k] = -1;
+      for (var i = 0; i < head.length; i++) {
+        if (ALIAS[k].indexOf(head[i]) >= 0) { idx[k] = i; break; }
+      }
+    });
+    var missing = [];
+    if (idx.date < 0) missing.push('날짜');
+    if (idx.channel < 0) missing.push('채널');
+    if (idx.goal < 0) missing.push('목표');
+    if (idx.revenue < 0) missing.push('매출');
+    if (missing.length) {
+      throw new Error('머리글에 필요한 칸이 없어요: ' + missing.join(', ') + '. 첫 줄은 「날짜,채널,목표,매출,주문수」 형식이에요.');
+    }
+    var hasOrdersCol = idx.orders >= 0;
+    var recs = [], errs = [];
+    for (var r = 1; r < rows.length; r++) {
+      var row = rows[r], lineNo = r + 1;
+      var date = normDate(row[idx.date]);
+      var ch = String(row[idx.channel] === undefined ? '' : row[idx.channel]).trim();
+      var goal = toNumber(row[idx.goal]);
+      var rev = toNumber(row[idx.revenue]);
+      var bad = [];
+      if (!date) bad.push('날짜');
+      if (!ch) bad.push('채널');
+      if (!isFinite(goal) || goal < 0 || !isFinite(rev) || rev < 0) bad.push('목표·매출');
+      if (bad.length) { errs.push(lineNo + '번째 줄: ' + bad.join(' · ') + ' 값을 읽을 수 없어요'); continue; }
+      var ord = null;
+      if (hasOrdersCol) {
+        var o = toNumber(row[idx.orders]);
+        if (isFinite(o) && o >= 0) ord = Math.round(o);
+        else errs.push(lineNo + '번째 줄: 주문수를 숫자로 못 읽어 비교에서 뺐어요');
+      }
+      recs.push({ date: date, channel: ch, goal: goal, revenue: rev, orders: ord });
+    }
+    if (!recs.length) throw new Error('읽을 수 있는 줄이 없어요. ' + (errs[0] || '값을 확인해 주세요.'));
+    return { records: recs, errors: errs.slice(0, 5), errorCount: errs.length, hasOrdersCol: hasOrdersCol };
+  }
+
+  function compute(records) {
+    var dateSet = {}, dates = [];
+    var chMap = {}, chList = [];
+    records.forEach(function (r) {
+      if (!dateSet[r.date]) { dateSet[r.date] = 1; dates.push(r.date); }
+      var c = chMap[r.channel];
+      if (!c) {
+        c = chMap[r.channel] = { name: r.channel, rev: 0, goal: 0, orders: 0, hasOrd: false, days: {} };
+        chList.push(c);
+      }
+      c.rev += r.revenue; c.goal += r.goal;
+      var d = c.days[r.date] || (c.days[r.date] = { rev: 0, goal: 0, ord: null });
+      d.rev += r.revenue; d.goal += r.goal;
+      if (r.orders !== null) { d.ord = (d.ord || 0) + r.orders; c.orders += r.orders; c.hasOrd = true; }
+    });
+    dates.sort();
+    var goalTotal = 0, revTotal = 0;
+    chList.forEach(function (c) { goalTotal += c.goal; revTotal += c.rev; });
+
+    var lastDate = dates[dates.length - 1];
+    var prevDate = dates.length > 1 ? dates[dates.length - 2] : null;
+
+    var daily = dates.map(function (d) {
+      var rev = 0, goal = 0;
+      chList.forEach(function (c) { var dd = c.days[d]; if (dd) { rev += dd.rev; goal += dd.goal; } });
+      return { date: d, rev: rev, goal: goal };
+    });
+
+    var issues = [];
+    chList.forEach(function (c) {
+      var last = c.days[lastDate] || { rev: 0, goal: 0, ord: null };
+      var prev = prevDate ? (c.days[prevDate] || null) : null;
+      var rate = c.goal > 0 ? c.rev / c.goal : null;
+      c.rate = rate; c.last = last; c.prev = prev; c.issue = null;
+      var issue = null;
+      if (c.goal > 0 && last.rev === 0) {
+        issue = {
+          sev: 'high', tag: '오늘 끊김',
+          why: (rate !== null ? '기간 달성률 ' + pctText(rate) + ' · ' : '') + shortDate(lastDate) + ' 매출 0 (그날 목표 ' + won(last.goal) + ')',
+          next: '판매 페이지·결제 버튼이 열리는지 1분만 확인해 봐. 안 열리면 그 상품 링크부터 내려.'
+        };
+      } else if (prev && prev.rev > 0 && last.rev > 0 && last.rev <= prev.rev * 0.5) {
+        issue = {
+          sev: 'high', tag: '매출 급락',
+          why: '어제 ' + won(prev.rev) + ' → 오늘 ' + won(last.rev) + ' (' + Math.round((1 - last.rev / prev.rev) * 100) + '% 줄어)',
+          next: '어제 손님이 어디서 왔는지 채널·게시물 1개만 다시 확인해 봐. 광고를 끈 게 없는지도 1분만.'
+        };
+      } else if (rate !== null && rate < 1) {
+        issue = {
+          sev: 'warn', tag: '목표 미달',
+          why: '달성률 ' + pctText(rate) + ' · 목표에 ' + won(c.goal - c.rev) + ' 부족',
+          next: '하루 평균 ' + won(Math.ceil((c.goal - c.rev) / dates.length)) + ' 더 팔면 목표야 — 오늘 그 채널 글 1개만 새로 올려 봐.'
+        };
+      }
+      if (issue) { issue.channel = c.name; c.issue = issue; issues.push(issue); }
+    });
+    issues.sort(function (a, b) { return (a.sev === 'high' ? 0 : 1) - (b.sev === 'high' ? 0 : 1); });
+
+    return {
+      dates: dates, lastDate: lastDate, prevDate: prevDate, channels: chList,
+      goalTotal: goalTotal, revTotal: revTotal, daily: daily, issues: issues
+    };
+  }
+
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text !== undefined && text !== null) e.textContent = text;
+    return e;
+  }
+
+  function setText(id, t) { $(id).textContent = t; }
+
+  function render(model, meta) {
+    var days = model.dates.length;
+    var first = model.dates[0], lastD = model.lastDate;
+    setText('rangeNote', shortDate(first) + ' ~ ' + shortDate(lastD) + ' · ' + days + '일 · 채널 ' + model.channels.length + '개');
+
+    /* KPI 1: 기간 매출 */
+    setText('kpiRevVal', won(model.revTotal));
+    setText('kpiRevSub', days + '일 · 채널 ' + model.channels.length + '개');
+    /* KPI 2: 기간 목표 */
+    setText('kpiGoalVal', won(model.goalTotal));
+    setText('kpiGoalSub', '하루 평균 ' + won(Math.round(model.goalTotal / days)));
+    /* KPI 3: 달성률 */
+    var rateCard = $('kpiRate');
+    if (model.goalTotal > 0) {
+      var rate = model.revTotal / model.goalTotal;
+      setText('kpiRateVal', pctText(rate));
+      if (rate < 1) {
+        rateCard.classList.add('warn');
+        setText('kpiRateSub', '목표까지 ' + won(model.goalTotal - model.revTotal) + ' 부족');
+      } else {
+        rateCard.classList.remove('warn');
+        setText('kpiRateSub', '목표를 넘었어요');
+      }
+    } else {
+      rateCard.classList.remove('warn');
+      setText('kpiRateVal', '—');
+      setText('kpiRateSub', '목표가 0으로 잡혀 있어요');
+    }
+    /* KPI 4: 문제 */
+    var highN = model.issues.filter(function (x) { return x.sev === 'high'; }).length;
+    var missN = model.issues.length - highN;
+    var issueCard = $('kpiIssue');
+    if (model.issues.length) {
+      issueCard.classList.add('warn');
+      setText('kpiIssueVal', model.issues.length + '개');
+      setText('kpiIssueSub', '이상 ' + highN + ' · 목표 미달 ' + missN);
+    } else {
+      issueCard.classList.remove('warn');
+      setText('kpiIssueVal', '0개');
+      setText('kpiIssueSub', '눈에 띄는 문제가 없어요');
+    }
+
+    /* 채널별 막대 */
+    var bars = $('bars'); bars.textContent = '';
+    model.channels.forEach(function (c) {
+      var row = el('div', 'bar-row');
+      row.appendChild(el('div', 'bar-name', c.name));
+      var main = el('div', 'bar-main');
+      var track = el('div', 'track');
+      var max = Math.max(c.rev, c.goal, 1);
+      var fill = el('div', 'fill' + (c.issue ? ' warn' : ''));
+      fill.style.width = Math.round(Math.min(c.rev / max, 1) * 100) + '%';
+      track.appendChild(fill);
+      if (c.goal > 0) {
+        var mark = el('div', 'goalmark');
+        mark.style.left = Math.round(Math.min(c.goal / max, 1) * 100) + '%';
+        mark.title = '목표';
+        track.appendChild(mark);
+      }
+      main.appendChild(track);
+      var meta2 = el('div', 'bar-meta');
+      meta2.appendChild(document.createTextNode('매출 ' + won(c.rev) + ' / 목표 ' + won(c.goal) + ' · '));
+      if (c.rate === null) {
+        meta2.appendChild(document.createTextNode('목표 없음'));
+      } else {
+        meta2.appendChild(el('span', c.rate < 1 ? 'bad' : '', '달성률 ' + pctText(c.rate)));
+      }
+      main.appendChild(meta2);
+      row.appendChild(main);
+      bars.appendChild(row);
+    });
+
+    /* 지금 볼 것 */
+    var ul = $('issues'); ul.textContent = '';
+    var cnt = $('issueCount');
+    cnt.textContent = model.issues.length ? model.issues.length + '개' : '없음';
+    cnt.className = 'count' + (model.issues.length ? ' has' : '');
+    if (!model.issues.length) {
+      ul.appendChild(el('li', 'calm', '지금 눈에 띄는 문제는 없어요. 목표를 채웠고, 어제보다 갑자기 줄어든 채널도 없어요.'));
+    } else {
+      model.issues.forEach(function (it) {
+        var li = el('li', 'issue' + (it.sev === 'high' ? ' high' : ''));
+        var top = el('div', 'issue-top');
+        top.appendChild(el('span', 'tag', it.tag));
+        top.appendChild(el('span', 'issue-name', it.channel));
+        top.appendChild(el('span', 'why', it.why));
+        li.appendChild(top);
+        var p = el('p', 'next');
+        p.appendChild(el('b', '', '→ 다음 행동: '));
+        p.appendChild(document.createTextNode(it.next));
+        li.appendChild(p);
+        ul.appendChild(li);
+      });
+    }
+
+    /* 날짜별 막대 (최근 14일) */
+    var dailyBox = $('daily'); dailyBox.textContent = '';
+    var list = model.daily.slice(-14);
+    var maxDay = 1;
+    list.forEach(function (d) { if (d.rev > maxDay) maxDay = d.rev; });
+    var sameMonth = true;
+    list.forEach(function (d) { if (d.date.slice(0, 7) !== list[0].date.slice(0, 7)) sameMonth = false; });
+    list.forEach(function (d) {
+      var col = el('div', 'dcol');
+      var below = d.goal > 0 && d.rev < d.goal;
+      var bar = el('div', 'dbar' + (below ? ' warn' : ''));
+      bar.style.height = Math.max(2, Math.round(d.rev / maxDay * 96)) + 'px';
+      col.appendChild(bar);
+      var lab = sameMonth ? d.date.slice(8) : d.date.slice(5).replace('-', '/');
+      col.appendChild(el('span', 'dday', lab));
+      col.setAttribute('role', 'listitem');
+      col.setAttribute('title', d.date + ' · 매출 ' + won(d.rev) + ' · 목표 ' + won(d.goal) + (below ? ' (목표 아래)' : ''));
+      col.setAttribute('aria-label', d.date + ' 매출 ' + won(d.rev) + ' 목표 ' + won(d.goal) + (below ? ' 목표 아래' : ''));
+      dailyBox.appendChild(col);
+    });
+    $('dailyNote').textContent = '그날 전체 매출 · 그날 목표보다 낮은 날만 주황' +
+      (model.dates.length > 14 ? ' · 최근 14일만 표시(전체 ' + model.dates.length + '일)' : '');
+
+    /* 채널 한 줄씩 */
+    var rowsBox = $('rows'); rowsBox.textContent = '';
+    var thead = el('div', 'row thead');
+    thead.appendChild(el('div', '', '채널'));
+    thead.appendChild(el('div', '', '매출 · 목표 · 달성률'));
+    thead.appendChild(el('div', '', '어제 → 오늘 주문'));
+    thead.appendChild(el('div', '', '다음 행동'));
+    rowsBox.appendChild(thead);
+
+    model.channels.forEach(function (c) {
+      var row = el('div', 'row' + (c.issue ? ' has-issue' + (c.issue.sev === 'high' ? ' high' : '') : ''));
+      var head = el('div', 'r-head');
+      head.appendChild(el('span', 'r-name', c.name));
+      if (c.issue) head.appendChild(el('span', 'chip ' + (c.issue.sev === 'high' ? 'high' : 'warn'), c.issue.tag));
+      else if (c.rate === null) head.appendChild(el('span', 'chip', '목표 없음'));
+      else head.appendChild(el('span', 'chip', '목표 달성'));
+      row.appendChild(head);
+
+      var nums = el('div', 'r-nums');
+      nums.appendChild(document.createTextNode('매출 '));
+      nums.appendChild(el('b', '', won(c.rev)));
+      nums.appendChild(document.createTextNode(' · 목표 ' + won(c.goal) + ' · '));
+      if (c.rate === null) nums.appendChild(document.createTextNode('달성률 —'));
+      else nums.appendChild(el('span', c.rate < 1 ? 'bad' : '', '달성률 ' + pctText(c.rate)));
+      row.appendChild(nums);
+
+      var trans = el('div', 'r-trans');
+      if (!meta.hasOrdersCol) {
+        trans.appendChild(document.createTextNode('주문수 열 없음'));
+      } else if (!model.prevDate || !c.prev || c.prev.ord === null || c.last.ord === null) {
+        trans.appendChild(document.createTextNode('비교할 어제 숫자 없음'));
+      } else {
+        var chip = el('span', 'was', c.prev.ord + '→' + c.last.ord);
+        chip.title = '하루 숫자만으로 추세를 단정하지 않아요.';
+        trans.appendChild(chip);
+        trans.appendChild(document.createTextNode('어제 ' + c.prev.ord + '건 → 오늘 ' + c.last.ord + '건'));
+      }
+      row.appendChild(trans);
+
+      var nx = el('div', 'r-next' + (c.issue ? '' : ' ok'));
+      if (c.issue) {
+        nx.appendChild(el('span', 'arrow', '→ '));
+        nx.appendChild(document.createTextNode(c.issue.next));
+      } else {
+        nx.textContent = '지금 할 일 없음';
+      }
+      row.appendChild(nx);
+      rowsBox.appendChild(row);
+    });
+  }
+
+  function setStatus(t) { $('fileStatus').textContent = t; }
+  function showError(msg) {
+    var box = $('errorBox');
+    if (!msg) { box.hidden = true; box.textContent = ''; return; }
+    box.hidden = false; box.textContent = msg;
+  }
+
+  function useText(text, meta) {
+    var parsed = parseCSV(text);
+    var model = compute(parsed.records);
+    render(model, { hasOrdersCol: parsed.hasOrdersCol });
+    var errNote = parsed.errorCount ? ' · 못 읽은 줄 ' + parsed.errorCount + '개' : '';
+    setStatus(meta.label + ' — ' + parsed.records.length + '줄 · 채널 ' + model.channels.length + '개 · 기간 ' + shortDate(model.dates[0]) + ' ~ ' + shortDate(model.lastDate) + errNote);
+    showError(parsed.errors.length ? parsed.errors.join(' / ') : '');
+  }
+
+  function loadSample() {
+    try {
+      useText(SAMPLE_CSV, { label: '샘플 데이터(가상의 숫자)로 보고 있어요' });
+    } catch (e) {
+      showError('샘플을 읽지 못했어요: ' + e.message);
+    }
+    $('csvFile').value = '';
+  }
+
+  function decodeBytes(buf) {
+    try { return new TextDecoder('utf-8', { fatal: true }).decode(buf); }
+    catch (e1) {
+      try { return new TextDecoder('euc-kr').decode(buf); }
+      catch (e2) { return new TextDecoder('utf-8').decode(buf); }
+    }
+  }
+
+  function handleFile(file) {
+    if (!file) return;
+    var reader = new FileReader();
+    reader.onload = function () {
+      var text = decodeBytes(reader.result);
+      try {
+        useText(text, { label: 'CSV 읽음 · ' + file.name });
+      } catch (e) {
+        showError(file.name + ': ' + e.message);
+        setStatus('앞서 보고 있던 화면을 그대로 두었어요.');
+      }
+    };
+    reader.onerror = function () { showError(file.name + ': 파일을 읽지 못했어요.'); };
+    reader.readAsArrayBuffer(file);
+  }
+
+  $('pickBtn').addEventListener('click', function () { $('csvFile').click(); });
+  $('csvFile').addEventListener('change', function (ev) { handleFile(ev.target.files && ev.target.files[0]); });
+  $('resetBtn').addEventListener('click', loadSample);
+
+  var card = $('uploadCard');
+  ['dragenter', 'dragover'].forEach(function (name) {
+    card.addEventListener(name, function (ev) { ev.preventDefault(); card.classList.add('drag'); });
+  });
+  ['dragleave', 'drop'].forEach(function (name) {
+    card.addEventListener(name, function (ev) { ev.preventDefault(); card.classList.remove('drag'); });
+  });
+  card.addEventListener('drop', function (ev) {
+    var f = ev.dataTransfer && ev.dataTransfer.files && ev.dataTransfer.files[0];
+    if (f) handleFile(f);
+  });
+
+  loadSample();
+})();
+</script>
+</body>
+</html>
