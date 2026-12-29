@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; base-uri 'self'; form-action 'none'; object-src 'none'">
+<title data-ko="🔒 보안·안전 확인 — 하루한가지 (Haruhangaji)" data-en="🔒 Security &amp; safety check — Haruhangaji">🔒 보안·안전 확인 — 하루한가지 (Haruhangaji)</title>
+<meta name="description" content="하루한가지(posugos-dev.github.io)가 서버·DB·로그인 없이 정적 HTML로 동작하고 외부 전송·추적이 없다는 확인한 사실과, SHA-256 체크섬(checksums.txt)·GitHub 커밋 이력으로 직접 확인하는 방법.">
+<meta name="theme-color" content="#f6f4ef">
+<meta property="og:title" content="🔒 보안·안전 확인 — 하루한가지 (Haruhangaji)">
+<meta property="og:description" content="확인한 사실과 확인 방법만 적었습니다. 서버·DB·로그인 없음 · 외부 전송 0 · 소스 공개 · SHA-256 체크섬.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:locale:alternate" content="en_US">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231f5c4a'/%3E%3Ctext x='32' y='45' font-size='38' font-weight='700' text-anchor='middle' fill='%23ffe9a8' font-family='sans-serif'%3E%ED%95%98%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#f6f4ef; --paper:#ffffff; --ink:#1b1d21; --muted:#5a606b; --line:#e2ded4;
+  --accent:#1f5c4a; --accent-dark:#174638; --gold:#ffe9a8;
+  --radius:14px; --shadow:0 1px 2px rgba(20,20,20,.05),0 8px 20px -14px rgba(20,20,20,.22);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17.5px/1.6 "Pretendard","Apple SD Gothic Neo","Noto Sans KR","Noto Sans CJK KR","Malgun Gothic",Roboto,"Helvetica Neue",Arial,"Liberation Sans",system-ui,-apple-system,"Segoe UI",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+a{color:inherit}
+:focus-visible{outline:3px solid #7ab8a4;outline-offset:2px}
+.skip{position:absolute;left:-9999px;top:0;background:#1b1d21;color:#fff;padding:10px 14px;z-index:50}
+.skip:focus{left:10px;top:10px}
+
+.site-head{background:#fff;border-bottom:1px solid var(--line)}
+.head-in{max-width:980px;margin:0 auto;padding:12px 14px;display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;min-width:0}
+.logo{flex:0 0 auto;width:42px;height:42px;border-radius:12px;background:var(--accent);color:var(--gold);display:grid;place-items:center;font-size:22px;font-weight:800;line-height:1}
+.brand-t strong{display:block;font-size:21px;line-height:1.15;letter-spacing:-.02em}
+.brand-t small{display:block;font-size:12px;letter-spacing:.08em;color:var(--muted);text-transform:uppercase;font-weight:700}
+.back{margin:0 0 0 auto;font-size:15px}
+@media (max-width:480px){.head-in{gap:8px 10px}.lang{order:2;margin-left:auto}.back{order:3;width:100%;margin:0}}
+.back a{color:var(--accent);font-weight:800;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.back a:hover{text-decoration:underline;text-underline-offset:3px}
+.lang{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#f5f3ee}
+.langbtn{border:0;background:transparent;color:var(--muted);padding:8px 10px;min-height:40px;font-size:13px;font-weight:800;cursor:pointer}
+.langbtn[aria-pressed="true"]{background:var(--accent);color:#fff}
+
+main{max-width:980px;margin:0 auto;padding:18px 14px 44px}
+.eyebrow{margin:0 0 6px;font-size:12.5px;font-weight:800;letter-spacing:.09em;color:var(--accent)}
+h1{margin:0 0 10px;font-size:clamp(28px,5.2vw,42px);line-height:1.2;letter-spacing:-.02em}
+.lead{margin:0 0 14px;max-width:46em;font-size:18px;color:#333a44}
+.honestbox{margin:0 0 10px;padding:14px 16px;border:2px solid #d9b24c;border-left-width:8px;background:#fffaf0;border-radius:12px;font-size:16px;color:#5d4b1d}
+h2{margin:34px 0 10px;font-size:22px;letter-spacing:-.01em;line-height:1.3}
+h2 .n{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;margin-right:8px;border-radius:9px;background:var(--accent);color:#fff;font-size:16px;vertical-align:2px}
+p{margin:0 0 10px}
+.facts{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin:0}
+@media (min-width:760px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.fact{display:grid;gap:6px;align-content:start;padding:16px;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+.fact h3{margin:0;font-size:18px;line-height:1.35;display:flex;align-items:center;gap:8px}
+.fact h3 .lk{flex:0 0 auto;width:20px;height:20px;color:var(--accent)}
+.fact p{margin:0;font-size:15.5px;color:#3f4650}
+.fact .sub{font-size:14.5px;color:var(--muted)}
+ol.steps{margin:0;padding:0;list-style:none;display:grid;gap:10px;counter-reset:step}
+ol.steps li{position:relative;padding:12px 14px 12px 46px;background:#fff;border:1px solid var(--line);border-radius:12px;font-size:16px}
+ol.steps li::before{counter-increment:step;content:counter(step);position:absolute;left:12px;top:11px;width:24px;height:24px;border-radius:50%;background:var(--accent);color:#fff;font-size:13px;font-weight:800;display:grid;place-items:center}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;background:#efebe2;padding:1px 6px;border-radius:6px;font-size:.9em;word-break:break-all}
+pre{margin:0 0 10px;padding:14px 15px;background:#14201b;color:#e9efe9;border-radius:12px;overflow-x:auto;font-size:13.5px;line-height:1.7;-webkit-overflow-scrolling:touch}
+pre code{background:none;padding:0;color:inherit;font-size:inherit;word-break:normal}
+ul.checks{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+ul.checks li{position:relative;padding-left:24px;font-size:16px}
+ul.checks li::before{content:"";position:absolute;left:4px;top:.58em;width:9px;height:9px;border-radius:50%;background:var(--accent)}
+.note{font-size:14.5px;color:var(--muted)}
+.cta{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:48px;padding:11px 18px;border-radius:12px;background:var(--accent);color:#fff;font-weight:800;font-size:16px;text-decoration:none}
+.cta:hover{background:var(--accent-dark)}
+.cta-out{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:48px;padding:11px 18px;border-radius:12px;background:#fff;border:2px solid var(--accent);color:var(--accent-dark);font-weight:800;font-size:16px;text-decoration:none}
+.cta-out:hover{background:#e7f3ee}
+@media (max-width:520px){.cta,.cta-out{width:100%}}
+.extwarn{margin:8px 0 0;font-size:14px;color:#6b4a12;background:#fff6dc;border:1px solid #ecd18a;border-radius:10px;padding:10px 12px}
+.filelist{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px;padding:0;list-style:none}
+.filelist li{font-size:13.5px;font-weight:700;background:#fff;border:1px solid var(--line);border-radius:8px;padding:4px 9px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;word-break:break-all}
+.back2{margin:30px 0 0}
+.back2 a{color:var(--accent);font-weight:800;text-decoration:none}
+.back2 a:hover{text-decoration:underline;text-underline-offset:3px}
+
+footer.site-foot{background:#14201b;color:#e9efe9;padding:24px 14px 28px;margin-top:24px;font-size:14px}
+.foot-in{max-width:980px;margin:0 auto}
+.foot-links{display:flex;flex-wrap:wrap;gap:8px 16px;margin:0 0 10px}
+.foot-links a{color:#d9f0e4;font-weight:800;text-decoration:underline;text-underline-offset:3px}
+.foot-copy{margin:0;font-size:13px;color:#8ea397;line-height:1.6}
+</style>
+</head>
+<body>
+<a class="skip" href="#main" data-ko="본문으로 바로 가기" data-en="Skip to content">본문으로 바로 가기</a>
+
+<header class="site-head">
+  <div class="head-in">
+    <a class="brand" href="index.html">
+      <span class="logo" aria-hidden="true">하</span>
+      <span class="brand-t">
+        <strong>하루한가지</strong>
+        <small>Haruhangaji</small>
+      </span>
+    </a>
+    <p class="back"><a href="index.html" data-ko="← 진열대로 돌아가기" data-en="← Back to the shelf">← 진열대로 돌아가기</a></p>
+    <div class="lang" role="group" aria-label="Language / 언어">
+      <button type="button" class="langbtn" data-lang="ko" aria-pressed="true">한국어</button>
+      <button type="button" class="langbtn" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <p class="eyebrow" data-ko="하루한가지 · HARUHANGAJI" data-en="HARUHANGAJI">하루한가지 · HARUHANGAJI</p>
+  <h1 data-ko="🔒 보안·안전 확인" data-en="🔒 Security &amp; safety check">🔒 보안·안전 확인</h1>
+  <p class="lead" data-ko="이 사이트는 개인 제작자가 만든 정적 HTML 파일 모음입니다. ‘바이러스·해킹이 붙어 있지 않을까’ 하는 걱정을, 믿어 달라는 말 대신 직접 확인할 수 있는 사실과 방법으로 적었습니다." data-en="This site is a collection of static HTML files made by one person. Instead of asking you to trust it, here are the facts we checked and the ways you can check them yourself.">이 사이트는 개인 제작자가 만든 정적 HTML 파일 모음입니다. ‘바이러스·해킹이 붙어 있지 않을까’ 하는 걱정을, 믿어 달라는 말 대신 직접 확인할 수 있는 사실과 방법으로 적었습니다.</p>
+  <div class="honestbox" data-ko="이 페이지는 이 사이트가 안전하다고 보증하지 않습니다. 2026-12-30에 이 사이트의 공개 파일에서 직접 확인한 사실과, 누구나 같은 방법으로 다시 확인할 수 있는 절차만 적었습니다." data-en="This page does not vouch that the site is safe. It lists only what we checked on the public files on 2026-12-30, and how anyone can repeat the same checks.">이 페이지는 이 사이트가 안전하다고 보증하지 않습니다. 2026-12-30에 이 사이트의 공개 파일에서 직접 확인한 사실과, 누구나 같은 방법으로 다시 확인할 수 있는 절차만 적었습니다.</div>
+  <p class="note" data-ko="진열대 143개 항목(무료 26 · 유료 117) 기준 · 최종 확인 2026-12-30 · v2026.12.30" data-en="Based on all 143 shelf items (26 free · 117 paid) · last checked 2026-12-30 · v2026.12.30">진열대 143개 항목(무료 26 · 유료 117) 기준 · 최종 확인 2026-12-30 · v2026.12.30</p>
+
+  <section aria-labelledby="factsTitle">
+    <h2 id="factsTitle"><span class="n">1</span><span data-ko="확인한 사실" data-en="What we checked">확인한 사실</span></h2>
+    <div class="facts">
+      <div class="fact">
+        <h3><svg class="lk" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></g></svg><span data-ko="서버·DB·로그인 없음" data-en="No server, database or login">서버·DB·로그인 없음</span></h3>
+        <p data-ko="GitHub Pages 정적 호스팅입니다. 서버 프로그램, 데이터베이스, 회원가입·로그인, 댓글·방명록이 없어서 이 사이트가 받아 저장하는 개인정보가 없습니다." data-en="Static hosting on GitHub Pages. There is no server program, no database, no sign-up or login, no comments or guestbook — so this site has nowhere to collect or store personal data.">GitHub Pages 정적 호스팅입니다. 서버 프로그램, 데이터베이스, 회원가입·로그인, 댓글·방명록이 없어서 이 사이트가 받아 저장하는 개인정보가 없습니다.</p>
+        <p class="sub" data-ko="검색어는 저장하지 않습니다. 내 브라우저에 남는 값은 언어 설정(한국어/EN) 한 개(localStorage ‘hh-lang’)뿐입니다." data-en="Search words are not stored. The only value saved in your browser is the language choice (localStorage 'hh-lang').">검색어는 저장하지 않습니다. 내 브라우저에 남는 값은 언어 설정(한국어/EN) 한 개(localStorage ‘hh-lang’)뿐입니다.</p>
+      </div>
+      <div class="fact">
+        <h3><svg class="lk" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></g></svg><span data-ko="외부 전송·추적 없음" data-en="No external sends or tracking">외부 전송·추적 없음</span></h3>
+        <p data-ko="모든 공개 페이지 첫머리에 CSP(Content-Security-Policy)를 걸어 connect-src 'none'·form-action 'none'으로 외부로 나가는 연결을 브라우저가 막습니다. 외부 CDN, 외부 스크립트, 외부 글꼴, 광고, 분석·추적 코드가 0개입니다." data-en="Every public page carries a Content-Security-Policy with connect-src 'none' and form-action 'none', so the browser blocks any outbound connection. There are no external CDNs, scripts, fonts, ads or analytics/tracking code.">모든 공개 페이지 첫머리에 CSP(Content-Security-Policy)를 걸어 connect-src 'none'·form-action 'none'으로 외부로 나가는 연결을 브라우저가 막습니다. 외부 CDN, 외부 스크립트, 외부 글꼴, 광고, 분석·추적 코드가 0개입니다.</p>
+        <p class="sub" data-ko="2026-12-30 자동 검증(Playwright·Chromium)에서 이 사이트를 여는 동안 외부로 나간 네트워크 요청 0건, 콘솔 오류 0건이었습니다." data-en="Automated check on 2026-12-30 (Playwright, Chromium): while opening this site, outgoing network requests were 0 and console errors were 0.">2026-12-30 자동 검증(Playwright·Chromium)에서 이 사이트를 여는 동안 외부로 나간 네트워크 요청 0건, 콘솔 오류 0건이었습니다.</p>
+      </div>
+      <div class="fact">
+        <h3><svg class="lk" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></g></svg><span data-ko="소스 그대로 공개" data-en="Source open as-is">소스 그대로 공개</span></h3>
+        <p data-ko="난독화·암호화 없이 읽을 수 있는 HTML·CSS·JavaScript 그대로입니다. Ctrl+U(소스 보기) 또는 F12(개발자 도구) → Sources에서 바로 읽힙니다." data-en="Plain, readable HTML, CSS and JavaScript — not obfuscated or encrypted. Press Ctrl+U (view source) or F12 (developer tools) → Sources to read it.">난독화·암호화 없이 읽을 수 있는 HTML·CSS·JavaScript 그대로입니다. Ctrl+U(소스 보기) 또는 F12(개발자 도구) → Sources에서 바로 읽힙니다.</p>
+        <p class="sub" data-ko="GitHub 공개 저장소(posugos-dev/posugos-dev.github.io)에 커밋 이력이 그대로 공개됩니다." data-en="The commit history is public in the GitHub repository posugos-dev/posugos-dev.github.io.">GitHub 공개 저장소(posugos-dev/posugos-dev.github.io)에 커밋 이력이 그대로 공개됩니다.</p>
+      </div>
+      <div class="fact">
+        <h3><svg class="lk" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></g></svg><span data-ko="파일 무결성 — SHA-256 체크섬" data-en="File integrity — SHA-256 checksums">파일 무결성 — SHA-256 체크섬</span></h3>
+        <p data-ko="checksums.txt에 공개 파일 11개의 SHA-256 해시를 적었습니다. 받은 파일이 배포본과 바이트 단위로 같은지 직접 대조할 수 있습니다." data-en="checksums.txt lists the SHA-256 hash of all 11 public files, so you can compare a downloaded file byte-for-byte with what was published.">checksums.txt에 공개 파일 11개의 SHA-256 해시를 적었습니다. 받은 파일이 배포본과 바이트 단위로 같은지 직접 대조할 수 있습니다.</p>
+        <p class="sub" data-ko="상품 카드마다 붙은 ‘외부 전송 0 · SHA-256’ 표시를 누르면 이 페이지가 열립니다." data-en="Tap the '0 sends · SHA-256' mark on any product card to open this page.">상품 카드마다 붙은 ‘외부 전송 0 · SHA-256’ 표시를 누르면 이 페이지가 열립니다.</p>
+      </div>
+      <div class="fact">
+        <h3><svg class="lk" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></g></svg><span data-ko="도구는 브라우저 안에서만" data-en="Tools stay inside your browser">도구는 브라우저 안에서만</span></h3>
+        <p data-ko="매출 한눈 대시보드는 고른 CSV 파일을 브라우저 안에서만 읽어 계산하고 어디로도 보내지 않습니다. Attina’s Night Walk 게임은 진행 기록·최고 점수만 내 브라우저에 저장합니다(localStorage, attina_로 시작하는 키)." data-en="The sales dashboard reads and calculates your CSV file entirely inside the browser and sends it nowhere. Attina's Night Walk saves only your progress and best score in your browser (localStorage keys starting with attina_).">매출 한눈 대시보드는 고른 CSV 파일을 브라우저 안에서만 읽어 계산하고 어디로도 보내지 않습니다. Attina’s Night Walk 게임은 진행 기록·최고 점수만 내 브라우저에 저장합니다(localStorage, attina_로 시작하는 키).</p>
+      </div>
+      <div class="fact">
+        <h3><svg class="lk" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></g></svg><span data-ko="결제·가입 없음" data-en="No checkout, no sign-up">결제·가입 없음</span></h3>
+        <p data-ko="이 사이트에는 결제·로그인 칸이 없습니다. 유료 상품 결제·다운로드는 각 판매처(Gumroad·itch.io·BOOTH·크티·도프켓·포스타입·크몽·Payhip 등) 페이지에서 이뤄집니다." data-en="There is no checkout or login on this site. Paid items are bought and downloaded on each seller's page (Gumroad, itch.io, BOOTH, ctee, doppket, postype, kmong, Payhip and others).">이 사이트에는 결제·로그인 칸이 없습니다. 유료 상품 결제·다운로드는 각 판매처(Gumroad·itch.io·BOOTH·크티·도프켓·포스타입·크몽·Payhip 등) 페이지에서 이뤄집니다.</p>
+        <p class="sub" data-ko="상품 카드의 ‘바로 가기’는 새 창으로 판매처 페이지를 엽니다." data-en="The 'Open' button on a card opens the seller's page in a new tab.">상품 카드의 ‘바로 가기’는 새 창으로 판매처 페이지를 엽니다.</p>
+      </div>
+      <div class="fact">
+        <h3><svg class="lk" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></g></svg><span data-ko="개인정보 검사 0건" data-en="Privacy scan: 0 findings">개인정보 검사 0건</span></h3>
+        <p data-ko="공개 파일을 자체 검사기(개인정보노출_검사 --내부)로 돌려 걸림 0 · 경고 0건이었습니다." data-en="Public files were run through our own checker (privacy exposure scanner, internal mode): 0 hits, 0 warnings.">공개 파일을 자체 검사기(개인정보노출_검사 --내부)로 돌려 걸림 0 · 경고 0건이었습니다.</p>
+        <p class="sub" data-ko="이 검사기는 찾은 것만 말합니다 — 없다고 개인정보가 전혀 없다는 뜻은 아닙니다." data-en="This checker only reports what it finds — a clean result does not prove that no personal data exists.">이 검사기는 찾은 것만 말합니다 — 없다고 개인정보가 전혀 없다는 뜻은 아닙니다.</p>
+      </div>
+      <div class="fact">
+        <h3><svg class="lk" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></g></svg><span data-ko="AI·개인 제작 투명성" data-en="AI &amp; solo-maker disclosure">AI·개인 제작 투명성</span></h3>
+        <p data-ko="이 가게의 도구·문서·상품은 일부를 생성형 AI의 도움으로 만들었고, 기획·검토·수정은 사람이 했습니다." data-en="Some of the tools, documents and products here were made with the help of generative AI; planning, review and edits were done by a person.">이 가게의 도구·문서·상품은 일부를 생성형 AI의 도움으로 만들었고, 기획·검토·수정은 사람이 했습니다.</p>
+        <p class="sub" data-ko="한 사람이 만든 개인 제작물입니다." data-en="This is a personal work made by one person.">한 사람이 만든 개인 제작물입니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="howTitle">
+    <h2 id="howTitle"><span class="n">2</span><span data-ko="증거를 직접 확인하는 방법" data-en="How to check the evidence yourself">증거를 직접 확인하는 방법</span></h2>
+    <ol class="steps">
+      <li><b data-ko="소스 보기" data-en="View the source">소스 보기</b> — <span data-ko="페이지에서 Ctrl+U (맥: ⌥⌘U) 또는 F12 → Sources. index.html 한 파일에 CSS·JavaScript가 다 들어 있고 난독화가 없습니다." data-en="On a page press Ctrl+U (Mac: ⌥⌘U) or F12 → Sources. All CSS and JavaScript sit in the single index.html file, not obfuscated.">페이지에서 Ctrl+U (맥: ⌥⌘U) 또는 F12 → Sources. index.html 한 파일에 CSS·JavaScript가 다 들어 있고 난독화가 없습니다.</span></li>
+      <li><b data-ko="네트워크 요청" data-en="Network requests">네트워크 요청</b> — <span data-ko="F12 → Network → 새로고침(Ctrl+Shift+R). 요청 주소가 posugos-dev.github.io(또는 내 컴퓨터의 로컬 파일)뿐이면 외부 전송은 0입니다. 다른 도메인 요청이 보이면 의견·요청함으로 알려 주세요." data-en="F12 → Network → reload (Ctrl+Shift+R). If every request goes only to posugos-dev.github.io (or your local files), nothing is sent out. If you see another domain, tell us via the feedback form.">F12 → Network → 새로고침(Ctrl+Shift+R). 요청 주소가 posugos-dev.github.io(또는 내 컴퓨터의 로컬 파일)뿐이면 외부 전송은 0입니다. 다른 도메인 요청이 보이면 의견·요청함으로 알려 주세요.</span></li>
+      <li><b data-ko="CSP 한 줄" data-en="The CSP line">CSP 한 줄</b> — <span data-ko="소스 첫머리의 Content-Security-Policy meta: default-src 'none'; connect-src 'none'; form-action 'none'. 브라우저가 외부로 보내는 연결과 폼 전송을 막습니다." data-en="In the head of the source: Content-Security-Policy meta with default-src 'none'; connect-src 'none'; form-action 'none'. The browser blocks outbound connections and form submissions.">소스 첫머리의 Content-Security-Policy meta: default-src 'none'; connect-src 'none'; form-action 'none'. 브라우저가 외부로 보내는 연결과 폼 전송을 막습니다.</span></li>
+      <li><b data-ko="GitHub 커밋 이력" data-en="GitHub commit history">GitHub 커밋 이력</b> — <span data-ko="공개 저장소에 커밋마다 언제 무엇이 바뀌었는지 남습니다." data-en="The public repository records when and what changed in every commit.">공개 저장소에 커밋마다 언제 무엇이 바뀌었는지 남습니다.</span> <a href="https://github.com/posugos-dev/posugos-dev.github.io" target="_blank" rel="noopener noreferrer">github.com/posugos-dev/posugos-dev.github.io</a></li>
+      <li><b data-ko="체크섬 대조" data-en="Compare checksums">체크섬 대조</b> — <span data-ko="아래 3절 명령으로 받은 파일과 checksums.txt를 비교합니다." data-en="Use the commands in section 3 below to compare your file with checksums.txt.">아래 3절 명령으로 받은 파일과 checksums.txt를 비교합니다.</span></li>
+    </ol>
+  </section>
+
+  <section aria-labelledby="csTitle">
+    <h2 id="csTitle"><span class="n">3</span><span data-ko="파일 무결성 — checksums.txt (SHA-256)" data-en="File integrity — checksums.txt (SHA-256)">파일 무결성 — checksums.txt (SHA-256)</span></h2>
+    <p data-ko="checksums.txt에는 공개 파일 11개의 SHA-256 해시가 들어 있습니다." data-en="checksums.txt holds the SHA-256 hash of all 11 public files.">checksums.txt에는 공개 파일 11개의 SHA-256 해시가 들어 있습니다.</p>
+    <ul class="filelist">
+      <li>index.html</li><li>security.html</li><li>tools/dashboard.html</li><li>tools/README_라이선스.txt</li><li>tools/예시_CSV.csv</li><li>games/attinas-night-walk/index.html</li><li>assets/attina-night-sky.png</li><li>ai_catalog.json</li><li>llms.txt</li><li>llms-full.txt</li><li>robots.txt</li>
+    </ul>
+    <p><a class="cta-out" href="checksums.txt" data-ko="checksums.txt 열기 · 저장 →" data-en="Open / save checksums.txt →">checksums.txt 열기 · 저장 →</a></p>
+    <p data-ko="파일을 받은 폴더에서 아래 명령을 실행해 나온 64자리 값과 checksums.txt의 같은 파일 줄을 비교합니다. 한 글자라도 다르면 배포본과 다른 파일입니다." data-en="Run the command below in the folder holding the file, then compare the 64-character value with the same file's line in checksums.txt. If even one character differs, the file is not the one we published.">파일을 받은 폴더에서 아래 명령을 실행해 나온 64자리 값과 checksums.txt의 같은 파일 줄을 비교합니다. 한 글자라도 다르면 배포본과 다른 파일입니다.</p>
+    <pre><code>Windows (명령 프롬프트):  certutil -hashfile index.html SHA256
+Windows (PowerShell):     Get-FileHash index.html -Algorithm SHA256
+macOS:                    shasum -a 256 index.html
+Linux:                    sha256sum index.html
+전부 한 번에 (Linux):     sha256sum -c checksums.txt
+전부 한 번에 (macOS):     shasum -a 256 -c checksums.txt</code></pre>
+    <p class="note" data-ko="체크섬이 맞는다는 것은 ‘받은 파일이 이 사이트가 2026-12-30에 공개한 파일과 바이트까지 같다’는 뜻입니다. 파일 내용이 안전한지까지 보증하지는 않으므로, 실행 파일·매크로 파일(.xlsm 등)은 아래 4절 검사를 함께 권합니다." data-en="A matching checksum means your file is byte-for-byte the file published on 2026-12-30 — it does not by itself prove the content is safe. For executable or macro-enabled files (.xlsm etc.), also use the check in section 4.">체크섬이 맞는다는 것은 ‘받은 파일이 이 사이트가 2026-12-30에 공개한 파일과 바이트까지 같다’는 뜻입니다. 파일 내용이 안전한지까지 보증하지는 않으므로, 실행 파일·매크로 파일(.xlsm 등)은 아래 4절 검사를 함께 권합니다.</p>
+  </section>
+
+  <section aria-labelledby="dlTitle">
+    <h2 id="dlTitle"><span class="n">4</span><span data-ko="다운로드 파일 안전 안내" data-en="Download safety guide">다운로드 파일 안전 안내</span></h2>
+    <ul class="checks">
+      <li data-ko="이 사이트가 직접 배포하는 파일은 오프라인 HTML·CSV·안내문·이미지 같은 정적 파일뿐이고, 실행 파일(.exe)·설치 프로그램·매크로(.xlsm) 파일은 없습니다. 이 사이트에서 바로 여는 것은 매출 한눈 대시보드와 Attina’s Night Walk 게임 2개이며, 나머지 141개는 판매처 페이지로 연결됩니다." data-en="The files this site serves itself are static only: offline HTML, CSV, a readme and an image. There is no executable (.exe), installer or macro-enabled (.xlsm) file here. Two items run on this site (the sales dashboard and the Attina's Night Walk game); the other 141 cards link to seller pages.">이 사이트가 직접 배포하는 파일은 오프라인 HTML·CSV·안내문·이미지 같은 정적 파일뿐이고, 실행 파일(.exe)·설치 프로그램·매크로(.xlsm) 파일은 없습니다. 이 사이트에서 바로 여는 것은 매출 한눈 대시보드와 Attina’s Night Walk 게임 2개이며, 나머지 141개는 판매처 페이지로 연결됩니다.</li>
+      <li data-ko="판매처에서 받는 엑셀·PDF·HTML 파일이 걱정되면 VirusTotal(무료)에 올려 여러 백신 엔진의 검사 결과를 직접 확인하세요." data-en="If a spreadsheet, PDF or HTML file from a seller worries you, upload it to VirusTotal (free) and read the results from many antivirus engines yourself.">판매처에서 받는 엑셀·PDF·HTML 파일이 걱정되면 VirusTotal(무료)에 올려 여러 백신 엔진의 검사 결과를 직접 확인하세요.</li>
+      <li data-ko="VirusTotal에 올린 파일은 공개·공유될 수 있으니, 개인 정보가 든 파일은 올리지 마세요." data-en="Files uploaded to VirusTotal may be shared publicly — do not upload files that contain personal information.">VirusTotal에 올린 파일은 공개·공유될 수 있으니, 개인 정보가 든 파일은 올리지 마세요.</li>
+      <li data-ko="엑셀 파일은 열기 전에 확장자와 파일 속성으로 매크로(.xlsm) 여부를 확인하고, 출처가 확실하지 않으면 매크로 실행 경고에서 ‘실행’을 누르지 마세요." data-en="Before opening an Excel file, check the extension and properties for macros (.xlsm); if the source is not certain, do not click 'Enable' on a macro warning.">엑셀 파일은 열기 전에 확장자와 파일 속성으로 매크로(.xlsm) 여부를 확인하고, 출처가 확실하지 않으면 매크로 실행 경고에서 ‘실행’을 누르지 마세요.</li>
+      <li data-ko="유료 결제·환불·파일 전달은 각 판매처(Gumroad·itch.io·BOOTH·크티·도프켓·포스타입·크몽·Payhip 등)의 규정을 따릅니다." data-en="Payment, refunds and file delivery for paid items follow each seller's rules (Gumroad, itch.io, BOOTH, ctee, doppket, postype, kmong, Payhip and others).">유료 결제·환불·파일 전달은 각 판매처(Gumroad·itch.io·BOOTH·크티·도프켓·포스타입·크몽·Payhip 등)의 규정을 따릅니다.</li>
+      <li data-ko="출처·버전·수정일: 하루한가지 (Haruhangaji · posugos-dev.github.io) · v2026.12.30 · 2026-12-30" data-en="Source, version, updated: Haruhangaji (posugos-dev.github.io) · v2026.12.30 · 2026-12-30">출처·버전·수정일: 하루한가지 (Haruhangaji · posugos-dev.github.io) · v2026.12.30 · 2026-12-30</li>
+    </ul>
+    <p style="margin-top:12px"><a class="cta-out" href="https://www.virustotal.com/" target="_blank" rel="noopener noreferrer" data-ko="VirusTotal 무료 검사 열기 (새 창) →" data-en="Open VirusTotal free check (new tab) →">VirusTotal 무료 검사 열기 (새 창) →</a></p>
+    <p class="extwarn" data-ko="VirusTotal은 이 사이트가 아니라 외부 서비스입니다. 열면 그 사이트의 약관·개인정보 처리 방침이 적용됩니다." data-en="VirusTotal is an external service, not part of this site. Its own terms and privacy policy apply once you open it.">VirusTotal은 이 사이트가 아니라 외부 서비스입니다. 열면 그 사이트의 약관·개인정보 처리 방침이 적용됩니다.</p>
+  </section>
+
+  <section aria-labelledby="limitTitle">
+    <h2 id="limitTitle"><span class="n">5</span><span data-ko="한계 — 보증하지 않는 것" data-en="Limits — what we do not promise">한계 — 보증하지 않는 것</span></h2>
+    <ul class="checks">
+      <li data-ko="정적 사이트는 스스로 파일 변조를 막을 수 없습니다. 그 대신 체크섬(checksums.txt)과 공개 저장소 커밋 이력으로 달라진 부분을 직접 확인할 수 있게 했습니다." data-en="A static site cannot prevent tampering by itself. Instead, checksums.txt and the public commit history let you see directly whether anything changed.">정적 사이트는 스스로 파일 변조를 막을 수 없습니다. 그 대신 체크섬(checksums.txt)과 공개 저장소 커밋 이력으로 달라진 부분을 직접 확인할 수 있게 했습니다.</li>
+      <li data-ko="판매처 페이지(Gumroad·itch.io·BOOTH·크티 등)의 보안·파일은 이 사이트가 운영하지 않으므로 보증하지 않습니다. 받기 전 위 4절 검사를 권합니다." data-en="Seller pages (Gumroad, itch.io, BOOTH, ctee and others) and their files are not operated by this site and are not guaranteed here — use the section 4 check before running anything.">판매처 페이지(Gumroad·itch.io·BOOTH·크티 등)의 보안·파일은 이 사이트가 운영하지 않으므로 보증하지 않습니다. 받기 전 위 4절 검사를 권합니다.</li>
+      <li data-ko="의견·요청함은 Google Forms(외부 서비스)이고, 로그인 없이 익명으로 쓸 수 있으며 이메일도 필수 아닙니다. 입력한 내용은 구글 폼으로 직접 전송됩니다." data-en="The feedback form is Google Forms (an external service); it needs no login, and an email is optional. What you type is sent straight to Google Forms.">의견·요청함은 Google Forms(외부 서비스)이고, 로그인 없이 익명으로 쓸 수 있으며 이메일도 필수 아닙니다. 입력한 내용은 구글 폼으로 직접 전송됩니다.</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="reportTitle">
+    <h2 id="reportTitle"><span class="n">6</span><span data-ko="문제 발견 시 제보" data-en="Report a problem">문제 발견 시 제보</span></h2>
+    <p data-ko="깨진 링크, 이상한 파일, 보안 문제를 발견하면 익명 의견·요청함으로 알려 주세요. 확인 뒤 수정본을 공개하고 이 페이지의 날짜·체크섬을 갱신합니다." data-en="If you find a broken link, a strange file or a security issue, tell us through the anonymous feedback form. After checking, we publish a corrected version and update the date and checksums on this page.">깨진 링크, 이상한 파일, 보안 문제를 발견하면 익명 의견·요청함으로 알려 주세요. 확인 뒤 수정본을 공개하고 이 페이지의 날짜·체크섬을 갱신합니다.</p>
+    <p><a class="cta" href="https://docs.google.com/forms/d/e/1FAIpQLScXsTnNQJap8eHzWOrm0mZbi0qksIj5h_uJW50KG5BgjXkmKg/viewform" target="_blank" rel="noopener noreferrer" data-ko="의견·요청함 열기 (새 창) →" data-en="Open the feedback form (new tab) →">의견·요청함 열기 (새 창) →</a></p>
+  </section>
+
+  <p class="back2"><a href="index.html" data-ko="← 진열대로 돌아가기" data-en="← Back to the shelf">← 진열대로 돌아가기</a></p>
+</main>
+
+<footer class="site-foot">
+  <div class="foot-in">
+    <nav class="foot-links" aria-label="공개 파일">
+      <a href="index.html" data-ko="진열대" data-en="Shelf">진열대</a>
+      <a href="checksums.txt">checksums.txt</a>
+      <a href="llms.txt">llms.txt</a>
+      <a href="ai_catalog.json">ai_catalog.json</a>
+      <a href="robots.txt">robots.txt</a>
+      <a href="https://github.com/posugos-dev/posugos-dev.github.io" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </nav>
+    <p class="foot-copy" data-ko="© 2026 하루한가지 (Haruhangaji) · v2026.12.30 · 최종 확인 2026-12-30 · 진열대 143개 (무료 26 · 유료 117) · 외부 CDN·광고·추적 0" data-en="© 2026 Haruhangaji · v2026.12.30 · last checked 2026-12-30 · 143 shelf items (26 free · 117 paid) · no external CDN, ads or tracking">© 2026 하루한가지 (Haruhangaji) · v2026.12.30 · 최종 확인 2026-12-30 · 진열대 143개 (무료 26 · 유료 117) · 외부 CDN·광고·추적 0</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+  var langBtns = Array.prototype.slice.call(document.querySelectorAll('.langbtn'));
+  var titleEl = document.querySelector('title');
+  function setLang(l) {
+    document.documentElement.lang = l;
+    document.querySelectorAll('[data-ko]').forEach(function (el) {
+      var v = el.getAttribute('data-' + l);
+      if (v !== null) { el.textContent = v; }
+    });
+    document.querySelectorAll('[data-aria-ko]').forEach(function (el) {
+      var v = el.getAttribute('data-aria-' + l);
+      if (v !== null) { el.setAttribute('aria-label', v); }
+    });
+    if (titleEl && titleEl.getAttribute('data-' + l)) { document.title = titleEl.getAttribute('data-' + l); }
+    langBtns.forEach(function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-lang') === l ? 'true' : 'false');
+    });
+    try { localStorage.setItem('hh-lang', l); } catch (e) {}
+  }
+  langBtns.forEach(function (b) {
+    b.addEventListener('click', function () { setLang(b.getAttribute('data-lang')); });
+  });
+  var saved = null;
+  try { saved = localStorage.getItem('hh-lang'); } catch (e) {}
+  if (saved === 'en') { setLang('en'); }
+})();
+</script>
+</body>
+</html>

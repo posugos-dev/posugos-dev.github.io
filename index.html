@@ -156,7 +156,7 @@
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Pretendard","Apple SD Gothic Neo","Noto Sans KR","Noto Sans CJK KR","Malgun Gothic",Roboto,"Helvetica Neue",Arial,"Liberation Sans",system-ui,-apple-system,"Segoe UI",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+body{margin:0;background:var(--bg);color:var(--ink);font:17.5px/1.6 "Pretendard","Apple SD Gothic Neo","Noto Sans KR","Noto Sans CJK KR","Malgun Gothic",Roboto,"Helvetica Neue",Arial,"Liberation Sans",system-ui,-apple-system,"Segoe UI",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
 a{color:inherit}
 img{display:block;max-width:100%}
 button,input{font:inherit}
@@ -180,7 +180,8 @@ button,input{font:inherit}
 .searchbox{display:flex;align-items:center;gap:8px;height:54px;padding:0 6px 0 14px;background:#fff;border:2px solid var(--accent);border-radius:12px;min-width:0}
 .searchbox:focus-within{box-shadow:0 0 0 4px rgba(31,92,74,.16)}
 .searchwrap .ic-s{flex:0 0 auto;width:22px;height:22px;color:var(--accent)}
-.fb-mini{margin:6px 2px 0;text-align:right;font-size:13.5px;line-height:1.45}
+.fb-mini{margin:6px 2px 0;text-align:right;font-size:14px;line-height:1.45}
+.fb-mini .sep{margin:0 6px;color:#9aa1a9}
 .fb-mini a{color:var(--accent);font-weight:800;text-underline-offset:3px}
 #q{flex:1 1 auto;min-width:0;height:100%;border:0;outline:0;background:transparent;font-size:17.5px;color:var(--ink);-webkit-appearance:none;appearance:none}
 #q::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none}
@@ -197,21 +198,21 @@ button,input{font:inherit}
 
 /* ── 본문 ── */
 main{max-width:1220px;margin:0 auto;padding:0 14px 44px}
-.hero{margin:16px 0 12px;padding:18px 16px 16px;background:linear-gradient(135deg,#fdfdfb 0%,#edf4f0 100%);border:1px solid var(--line);border-radius:18px}
+.hero{margin:16px 0 12px;padding:20px 18px 18px;background:linear-gradient(135deg,#fdfdfb 0%,#edf4f0 100%);border:1px solid var(--line);border-radius:18px}
 .hero .eyebrow{margin:0 0 6px;font-size:12.5px;font-weight:800;letter-spacing:.09em;color:var(--accent)}
-.hero h1{margin:0 0 8px;font-size:clamp(25px,4.8vw,38px);line-height:1.24;letter-spacing:-.02em}
-.hero .lead{margin:0 0 12px;max-width:58em;color:#3b414a;font-size:16px}
+.hero h1{margin:0 0 10px;font-size:clamp(27px,5vw,40px);line-height:1.24;letter-spacing:-.02em}
+.hero .lead{margin:0 0 14px;max-width:58em;color:#3b414a;font-size:17px;line-height:1.55}
 .hero-cta{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:46px;margin:0 0 12px;padding:11px 18px;border-radius:12px;background:var(--accent);color:#fff;font-weight:800;font-size:16px;line-height:1.25;text-decoration:none}
 .hero-cta:hover{background:var(--accent-dark)}
 .hero-cta:focus-visible{outline:3px solid #d9b24c;outline-offset:2px}
 @media (max-width:520px){.hero-cta{width:100%}}
 .trust{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px;padding:0}
-.trust li{font-size:13.5px;font-weight:800;color:#24553f;background:#fff;border:1px solid #cfe0d7;border-radius:999px;padding:4px 11px}
-.ai-note{margin:0;padding:10px 13px;border-left:4px solid #d9b24c;background:#fffaf0;border-radius:0 10px 10px 0;font-size:14.5px;color:#5d4b1d}
+.trust li{font-size:14px;font-weight:800;color:#24553f;background:#fff;border:1px solid #cfe0d7;border-radius:999px;padding:4px 11px}
+.ai-note{margin:0;padding:11px 14px;border-left:4px solid #d9b24c;background:#fffaf0;border-radius:0 10px 10px 0;font-size:15px;line-height:1.55;color:#5d4b1d}
 
 .listhead{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 14px;margin:18px 0 10px}
 .listhead h2{margin:0;font-size:22px;letter-spacing:-.01em}
-.listhead .list-sub{display:block;margin-top:2px;font-size:13.5px;font-weight:600;color:var(--muted)}
+.listhead .list-sub{display:block;margin-top:3px;font-size:14px;line-height:1.55;font-weight:600;color:var(--muted)}
 .stat{margin:0;font-size:14px;font-weight:700;color:var(--muted)}
 .stat b{color:var(--ink)}
 
@@ -235,21 +236,25 @@ main{max-width:1220px;margin:0 auto;padding:0 14px 44px}
 .thumb.has-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
 .thumb.has-img::after{background:linear-gradient(180deg,rgba(11,16,38,.05) 0%,rgba(11,16,38,.35) 100%)}
 .thumb.has-img .ic{display:none}
-.badge{position:absolute;z-index:2;font-size:12px;font-weight:800;line-height:1.25;padding:4px 9px;border-radius:999px;white-space:nowrap}
+.badge{position:absolute;z-index:2;font-size:12.5px;font-weight:800;line-height:1.25;padding:4px 9px;border-radius:999px;white-space:nowrap}
 .badge.seller{left:8px;top:8px;background:rgba(255,255,255,.94);color:#242932;border:1px solid rgba(0,0,0,.08)}
 .card.is-local .badge.seller{background:var(--accent);color:#fff;border-color:var(--accent)}
 .badge.price{right:8px;top:8px}
 .badge.price.free{background:var(--free-bg);color:#fff}
 .badge.price.paid{background:rgba(255,255,255,.95);color:#3b4048;border:1px solid rgba(0,0,0,.12)}
 
-.cbody{display:flex;flex-direction:column;gap:6px;flex:1 1 auto;min-width:0;padding:11px 12px 12px}
-.ctitle{margin:0;font-size:18px;line-height:1.34;letter-spacing:-.01em;font-weight:800;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.cbody{display:flex;flex-direction:column;gap:7px;flex:1 1 auto;min-width:0;padding:13px 14px 14px}
+.ctitle{margin:0;font-size:18.5px;line-height:1.34;letter-spacing:-.01em;font-weight:800;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .ctitle a{text-decoration:none}
 .ctitle a:hover{text-decoration:underline;text-underline-offset:3px}
-.csum{margin:0;font-size:14.5px;line-height:1.5;color:#545a64;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-.cfoot{margin-top:auto;padding-top:8px;display:flex;justify-content:flex-end;align-items:center;border-top:1px dashed var(--line)}
-.go{display:inline-flex;align-items:center;gap:5px;min-height:42px;padding:8px 14px;border-radius:9px;background:var(--accent);color:#fff;text-decoration:none;font-size:14.5px;font-weight:800}
+.csum{margin:0;font-size:15px;line-height:1.55;color:#545a64;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.cfoot{margin-top:auto;padding-top:9px;display:flex;justify-content:space-between;align-items:center;gap:6px;border-top:1px dashed var(--line)}
+.go{flex:0 0 auto;display:inline-flex;align-items:center;gap:5px;min-height:44px;padding:8px 13px;border-radius:9px;background:var(--accent);color:#fff;text-decoration:none;font-size:15px;font-weight:800;white-space:nowrap}
 .go:hover{background:var(--accent-dark)}
+.seclink{display:inline-flex;align-items:center;gap:4px;min-width:0;min-height:32px;color:#14533f;font-size:12.5px;font-weight:800;line-height:1.25;text-decoration:none}
+.seclink .ic{flex:0 0 auto;width:15px;height:15px;color:var(--accent)}
+.seclink span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.seclink:hover span{text-decoration:underline;text-underline-offset:2px}
 .card.is-local .go{background:#1b1d21}
 
 .empty{margin:26px 0;padding:28px 18px;text-align:center;background:#fbfaf6;border:1px dashed #c8c2b5;border-radius:14px}
@@ -264,25 +269,57 @@ main{max-width:1220px;margin:0 auto;padding:0 14px 44px}
 @media (min-width:860px){.foot-grid{grid-template-columns:1.1fr .9fr;gap:36px}}
 .site-foot h2{margin:0 0 10px;font-size:19px;color:#fff}
 .site-foot h2 .tag{font-size:12px;font-weight:700;letter-spacing:.07em;color:#9cb7a9;text-transform:uppercase;margin-left:6px}
-.site-foot p{margin:0 0 10px;color:#b9c9c0;font-size:14.5px}
+.site-foot p{margin:0 0 10px;color:#b9c9c0;font-size:15px}
 .flist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px}
 .flist a{color:#d9f0e4;font-weight:700;text-decoration:underline;text-underline-offset:3px}
 .flist a:hover{color:#fff}
 .flist li span{display:block;font-size:13.5px;color:#a6bbb0}
-.foot-ai{margin:24px 0 0;padding:12px 14px;background:#1f3029;border-radius:10px;color:#eef5f0;font-size:14.5px}
-.foot-as{margin:10px 0 0;padding:10px 14px;background:#1a2922;border-radius:10px;color:#cfe0d7;font-size:13.5px;line-height:1.55}
-.foot-copy{margin:12px 0 0;font-size:12.5px;color:#8ea397}
+.foot-ai{margin:24px 0 0;padding:12px 14px;background:#1f3029;border-radius:10px;color:#eef5f0;font-size:15px}
+.foot-as{margin:10px 0 0;padding:10px 14px;background:#1a2922;border-radius:10px;color:#cfe0d7;font-size:14px;line-height:1.6}
+.foot-copy{margin:12px 0 0;font-size:13px;color:#8ea397}
 
 /* ── 기기(실행 환경) 필터 · 딱지 ── */
 .envtabs{max-width:1220px;margin:0 auto;padding:0 10px 10px;display:flex;flex-wrap:wrap;align-items:center;gap:6px}
 .envtabs .envlab{flex:0 0 auto;font-size:12.5px;font-weight:800;color:var(--muted);margin-right:2px}
 .envtab{flex:0 0 auto;display:inline-flex;align-items:center;min-height:38px;padding:6px 14px;border:1px solid var(--line);border-radius:999px;background:#f5f3ee;color:#3b4048;font-size:14px;font-weight:800;cursor:pointer}
 .envtab.is-on{background:var(--accent);border-color:var(--accent);color:#fff}
-.env{display:inline-flex;align-items:center;align-self:flex-start;max-width:100%;margin-top:2px;padding:3px 9px;border:1px solid transparent;border-radius:999px;font-size:12.5px;font-weight:800;line-height:1.35;white-space:nowrap}
+.env{display:inline-flex;align-items:center;align-self:flex-start;max-width:100%;margin-top:2px;padding:4px 10px;border:1px solid transparent;border-radius:999px;font-size:13px;font-weight:800;line-height:1.35;white-space:nowrap}
 .env-both{background:#e7f3ee;color:#14533f;border-color:#b7dbcb}
 .env-pc{background:#e9eefb;color:#1d3f8a;border-color:#bccbee}
 .env-mobile{background:#fff2d4;color:#7a4a00;border-color:#ecd18a}
 .env-unknown{background:#f1efea;color:#545b66;border-color:#d8d3c8}
+
+/* ── 보안·안전 확인 (2026-12-30) ── */
+.secbox{margin:14px 0 6px;padding:16px 16px 14px;background:#fff;border:2px solid #b7dbcb;border-radius:16px}
+.secbox-h{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px;margin:0 0 10px}
+.secbox-h h2{display:flex;align-items:center;gap:8px;margin:0;font-size:20px;line-height:1.25;letter-spacing:-.01em}
+.secbox-h h2 .lk{flex:0 0 auto;width:24px;height:24px;color:var(--accent)}
+.secbox-go{display:inline-flex;align-items:center;justify-content:center;gap:4px;min-height:44px;padding:8px 14px;border-radius:10px;background:#e7f3ee;border:1px solid #b7dbcb;color:#14533f;font-weight:800;font-size:15px;text-decoration:none;white-space:nowrap}
+.secbox-go:hover{background:#d6ebe0}
+.seclist{list-style:none;margin:0 0 10px;padding:0;display:grid;grid-template-columns:minmax(0,1fr);gap:7px}
+@media (min-width:820px){.seclist{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 22px}}
+.seclist li{position:relative;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 7px;padding-left:18px;font-size:15px;line-height:1.5}
+.seclist li::before{content:"";position:absolute;left:2px;top:.62em;width:8px;height:8px;border-radius:50%;background:var(--accent)}
+.seclist b{font-weight:800;color:#123f31}
+.seclist span{color:#4b5650;font-size:14px}
+.secevi{display:flex;flex-wrap:wrap;align-items:center;margin:0;padding-top:10px;border-top:1px dashed var(--line);font-size:13.5px;color:var(--muted)}
+.secevi .links{display:inline-flex;align-items:center;flex-wrap:wrap}
+.secevi .when{flex-basis:100%;margin-top:3px;font-size:13px}
+.secevi a{color:var(--accent);font-weight:800;text-underline-offset:3px}
+.secevi .dot{margin:0 8px;color:#a7adaf}
+.foot-sec{margin:16px 0 0;padding:11px 14px;background:#1f3029;border:1px solid #355146;border-radius:10px;font-size:14px;color:#d3e3da}
+.foot-sec a{color:#ffe9a8;font-weight:800;text-underline-offset:3px}
+.foot-sec .sep{margin:0 7px;color:#6f8a7d}
+@media (max-width:420px){
+  .envtabs{gap:4px}
+  .envtabs .envlab{display:none}
+  .envtab{padding:6px 9px;font-size:13.5px}
+  .secbox{padding:14px 13px 12px}
+  .secbox-h h2{font-size:19px}
+  .seclist li{font-size:14.5px}
+  .seclist span{font-size:13.5px}
+  .seclink{font-size:12px}
+}
 </style>
 </head>
 <body>
@@ -295,6 +332,7 @@ main{max-width:1220px;margin:0 auto;padding:0 14px 44px}
   <symbol id="ic-book" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><path d="M8 7h8M8 11h5"/></g></symbol>
   <symbol id="ic-box" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></g></symbol>
   <symbol id="ic-search" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></g></symbol>
+  <symbol id="ic-lock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/><path d="M12 15v2"/></g></symbol>
 </svg>
 
 <header class="site-head">
@@ -317,7 +355,7 @@ main{max-width:1220px;margin:0 auto;padding:0 14px 44px}
         <button type="button" id="clearQ" class="clear" hidden
                 data-aria-ko="검색어 지우기" data-aria-en="Clear search" aria-label="검색어 지우기">×</button>
       </div>
-      <p class="fb-mini"><a href="https://docs.google.com/forms/d/e/1FAIpQLScXsTnNQJap8eHzWOrm0mZbi0qksIj5h_uJW50KG5BgjXkmKg/viewform" target="_blank" rel="noopener noreferrer" data-ko="의견·요청 남기기 →" data-en="Send feedback →">의견·요청 남기기 →</a></p>
+      <p class="fb-mini"><a href="security.html" data-ko="🔒 보안·안전 확인" data-en="🔒 Security check">🔒 보안·안전 확인</a><span class="sep" aria-hidden="true">·</span><a href="https://docs.google.com/forms/d/e/1FAIpQLScXsTnNQJap8eHzWOrm0mZbi0qksIj5h_uJW50KG5BgjXkmKg/viewform" target="_blank" rel="noopener noreferrer" data-ko="의견·요청 남기기 →" data-en="Send feedback →">의견·요청 남기기 →</a></p>
     </div>
     <div class="lang" role="group" aria-label="Language / 언어">
       <button type="button" class="langbtn" data-lang="ko" aria-pressed="true">한국어</button>
@@ -368,11 +406,28 @@ main{max-width:1220px;margin:0 auto;padding:0 14px 44px}
     <p class="ai-note" data-ko="AI 고지: 이 가게의 일부 콘텐츠는 생성형 AI와 함께 만들고 사람이 검토·수정했습니다." data-en="AI disclosure: some content here was made with generative AI, then reviewed and edited by a person.">AI 고지: 이 가게의 일부 콘텐츠는 생성형 AI와 함께 만들고 사람이 검토·수정했습니다.</p>
   </section>
 
+  <section class="secbox" aria-labelledby="secTitle">
+    <div class="secbox-h">
+      <h2 id="secTitle"><svg class="lk" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-lock"/></svg><span data-ko="보안·안전 확인" data-en="Security &amp; safety check">보안·안전 확인</span></h2>
+      <a class="secbox-go" href="security.html" data-ko="확인 방법·증거 보기 →" data-en="See how to check →">확인 방법·증거 보기 →</a>
+    </div>
+    <ul class="seclist">
+      <li><b data-ko="서버·DB·로그인 없음" data-en="No server, DB or login">서버·DB·로그인 없음</b><span data-ko="정적 HTML 파일 · 개인정보 수집·전송 0" data-en="static HTML files · 0 data collected or sent">정적 HTML 파일 · 개인정보 수집·전송 0</span></li>
+      <li><b data-ko="외부 전송·추적 없음" data-en="No external sends or tracking">외부 전송·추적 없음</b><span data-ko="CSP connect-src 'none' · 외부 CDN·광고 0" data-en="CSP connect-src 'none' · no CDN, ads or analytics">CSP connect-src 'none' · 외부 CDN·광고 0</span></li>
+      <li><b data-ko="소스 그대로 공개" data-en="Source open as-is">소스 그대로 공개</b><span data-ko="Ctrl+U·F12 확인 · GitHub 커밋 이력 공개" data-en="Check with Ctrl+U/F12 · public GitHub history">Ctrl+U·F12 확인 · GitHub 커밋 이력 공개</span></li>
+      <li><b data-ko="SHA-256 공개" data-en="SHA-256 published">SHA-256 공개</b><span data-ko="checksums.txt로 받은 파일 바이트 대조" data-en="compare received files byte-for-byte via checksums.txt">checksums.txt로 받은 파일 바이트 대조</span></li>
+    </ul>
+    <p class="secevi">
+      <span class="links"><a href="checksums.txt">checksums.txt</a><span class="dot" aria-hidden="true">·</span><a href="https://github.com/posugos-dev/posugos-dev.github.io" target="_blank" rel="noopener noreferrer" data-ko="GitHub 커밋 이력" data-en="GitHub commit history">GitHub 커밋 이력</a></span>
+      <span class="when" data-ko="2026-12-30 검사: 외부 요청 없음 · 개인정보 0건" data-en="Checked 2026-12-30: no external requests · 0 privacy findings">2026-12-30 검사: 외부 요청 없음 · 개인정보 0건</span>
+    </p>
+  </section>
+
   <section id="listings" aria-labelledby="listTitle">
     <div class="listhead">
       <div>
         <h2 id="listTitle" data-ko="오늘의 진열대" data-en="Today's shelf">오늘의 진열대</h2>
-        <span class="list-sub" data-ko="무료 도구 · 게임 · 엑셀·서식 · 전자책 · 묶음 — 카드 이름·요약·판매처로 바로 검색 · 위 기기 버튼으로 PC용·폰용·통합만 골라 보기" data-en="Free tools · Games · Sheets &amp; forms · E-books · Bundles — search by name, summary or seller · use the device buttons to show PC, Mobile or PC + Mobile only">무료 도구 · 게임 · 엑셀·서식 · 전자책 · 묶음 — 카드 이름·요약·판매처로 바로 검색 · 위 기기 버튼으로 PC용·폰용·통합만 골라 보기</span>
+        <span class="list-sub" data-ko="무료 도구 · 게임 · 엑셀·서식 · 전자책 · 묶음 — 카드 이름·요약·판매처로 바로 검색 · 위 기기 버튼으로 PC용·폰용·통합만 골라 보기" data-en="Free tools · Games · Sheets &amp; forms · E-books · Bundles — search by name, summary or seller · device buttons filter PC, Mobile or PC + Mobile · the 🔒 mark on a card = security check (0 external sends from this site · SHA-256)">무료 도구 · 게임 · 엑셀·서식 · 전자책 · 묶음 — 이름·요약·판매처로 바로 검색 · 위 기기 버튼으로 PC용·폰용·통합만 골라 보기 · 카드의 🔒 표시 = 보안·안전 확인(외부 전송 0 · SHA-256)</span>
       </div>
       <p class="stat" role="status" aria-live="polite">
         <span data-ko="보이는 물건 " data-en="Showing ">보이는 물건 </span><b id="shownN">143</b><span data-ko="개 / 전체 " data-en=" of ">개 / 전체 </span><b id="totalN">143</b><span data-ko="개" data-en="">개</span>
@@ -391,6 +446,7 @@ main{max-width:1220px;margin:0 auto;padding:0 14px 44px}
     <p class="csum">CSV 파일을 고르면 브라우저 안에서 바로 다시 계산합니다. 샘플 40줄이 들어 있고, 파일 하나로 오프라인에서도 동작합니다.</p>
     <span class="env env-both" data-ko="PC+폰 통합 · 브라우저" data-en="PC + Mobile · Browser">PC+폰 통합 · 브라우저</span>
     <div class="cfoot">
+      <a class="seclink" href="security.html" aria-label="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-ko="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-en="Security check — 0 external sends from this site, SHA-256 published"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-lock"/></svg><span data-ko="외부 전송 0 · SHA-256" data-en="0 sends · SHA-256">외부 전송 0 · SHA-256</span></a>
       <a class="go" href="tools/dashboard.html"><span data-ko="바로 가기" data-en="Open">바로 가기</span> <span aria-hidden="true">→</span></a>
     </div>
   </div>
@@ -406,6 +462,7 @@ main{max-width:1220px;margin:0 auto;padding:0 14px 44px}
     <p class="csum">하늘을 나는 작은 고양이가 별을 줍는 무료 브라우저 게임. 설치 없이 이 사이트에서 바로 플레이합니다 (HTML5 · 한국어·영어).</p>
     <span class="env env-both" data-ko="PC+폰 통합 · 브라우저" data-en="PC + Mobile · Browser">PC+폰 통합 · 브라우저</span>
     <div class="cfoot">
+      <a class="seclink" href="security.html" aria-label="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-ko="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-en="Security check — 0 external sends from this site, SHA-256 published"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-lock"/></svg><span data-ko="외부 전송 0 · SHA-256" data-en="0 sends · SHA-256">외부 전송 0 · SHA-256</span></a>
       <a class="go" href="games/attinas-night-walk/index.html"><span data-ko="바로 가기" data-en="Open">바로 가기</span> <span aria-hidden="true">→</span></a>
     </div>
   </div>
@@ -421,6 +478,7 @@ main{max-width:1220px;margin:0 auto;padding:0 14px 44px}
     <p class="csum">3초 이익 계산기 · 깨진 표 정리기 · 엑셀 계산칸 3초 검사기 · 상품 사진 1초 정리기 · 영수증·서류 사진 1초 정리기 · 엑셀 표 → 발표용 PPT 변환기 — 6개 도구가 한 화면에, 설치·가입 없음</p>
     <span class="env env-both" data-ko="PC+폰 통합 · 브라우저" data-en="PC + Mobile · Browser">PC+폰 통합 · 브라우저</span>
     <div class="cfoot">
+      <a class="seclink" href="security.html" aria-label="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-ko="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-en="Security check — 0 external sends from this site, SHA-256 published"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-lock"/></svg><span data-ko="외부 전송 0 · SHA-256" data-en="0 sends · SHA-256">외부 전송 0 · SHA-256</span></a>
       <a class="go" href="https://posugo.tistory.com/pages/tools" target="_blank" rel="noopener noreferrer"><span data-ko="바로 가기" data-en="Open">바로 가기</span> <span aria-hidden="true">→</span></a>
     </div>
   </div>
@@ -436,6 +494,7 @@ main{max-width:1220px;margin:0 auto;padding:0 14px 44px}
     <p class="csum">공급가액·부가세 10%·실수령액 — 금액 하나만 넣으면 바로 계산(3.3% 원천징수 포함)</p>
     <span class="env env-both" data-ko="PC+폰 통합 · 브라우저" data-en="PC + Mobile · Browser">PC+폰 통합 · 브라우저</span>
     <div class="cfoot">
+      <a class="seclink" href="security.html" aria-label="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-ko="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-en="Security check — 0 external sends from this site, SHA-256 published"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-lock"/></svg><span data-ko="외부 전송 0 · SHA-256" data-en="0 sends · SHA-256">외부 전송 0 · SHA-256</span></a>
       <a class="go" href="https://posugo.tistory.com/pages/vat-calculator" target="_blank" rel="noopener noreferrer"><span data-ko="바로 가기" data-en="Open">바로 가기</span> <span aria-hidden="true">→</span></a>
     </div>
   </div>
@@ -451,6 +510,7 @@ main{max-width:1220px;margin:0 auto;padding:0 14px 44px}
     <p class="csum">엑셀에서 한글이 깨진 CSV를 복원해 UTF-8·EUC-KR(CP949)로 다시 저장</p>
     <span class="env env-both" data-ko="PC+폰 통합 · 브라우저" data-en="PC + Mobile · Browser">PC+폰 통합 · 브라우저</span>
     <div class="cfoot">
+      <a class="seclink" href="security.html" aria-label="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-ko="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-en="Security check — 0 external sends from this site, SHA-256 published"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-lock"/></svg><span data-ko="외부 전송 0 · SHA-256" data-en="0 sends · SHA-256">외부 전송 0 · SHA-256</span></a>
       <a class="go" href="https://posugo.tistory.com/pages/csv-encoding-fixer" target="_blank" rel="noopener noreferrer"><span data-ko="바로 가기" data-en="Open">바로 가기</span> <span aria-hidden="true">→</span></a>
     </div>
   </div>
@@ -466,6 +526,7 @@ main{max-width:1220px;margin:0 auto;padding:0 14px 44px}
     <p class="csum">두 명단의 공통·A에만·B에만·중복을 한 번에 골라 내기</p>
     <span class="env env-both" data-ko="PC+폰 통합 · 브라우저" data-en="PC + Mobile · Browser">PC+폰 통합 · 브라우저</span>
     <div class="cfoot">
+      <a class="seclink" href="security.html" aria-label="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-ko="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-en="Security check — 0 external sends from this site, SHA-256 published"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-lock"/></svg><span data-ko="외부 전송 0 · SHA-256" data-en="0 sends · SHA-256">외부 전송 0 · SHA-256</span></a>
       <a class="go" href="https://posugo.tistory.com/pages/list-diff" target="_blank" rel="noopener noreferrer"><span data-ko="바로 가기" data-en="Open">바로 가기</span> <span aria-hidden="true">→</span></a>
     </div>
   </div>
@@ -481,6 +542,7 @@ main{max-width:1220px;margin:0 auto;padding:0 14px 44px}
     <p class="csum">도장·서명 사진의 흰 배경을 지워 투명 PNG로 저장</p>
     <span class="env env-both" data-ko="PC+폰 통합 · 브라우저" data-en="PC + Mobile · Browser">PC+폰 통합 · 브라우저</span>
     <div class="cfoot">
+      <a class="seclink" href="security.html" aria-label="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-ko="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-en="Security check — 0 external sends from this site, SHA-256 published"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-lock"/></svg><span data-ko="외부 전송 0 · SHA-256" data-en="0 sends · SHA-256">외부 전송 0 · SHA-256</span></a>
       <a class="go" href="https://posugo.tistory.com/pages/stamp-bg-remover" target="_blank" rel="noopener noreferrer"><span data-ko="바로 가기" data-en="Open">바로 가기</span> <span aria-hidden="true">→</span></a>
     </div>
   </div>
@@ -496,6 +558,7 @@ main{max-width:1220px;margin:0 auto;padding:0 14px 44px}
     <p class="csum">무료 체험과 유료 상품 전체를 링크로 모은 허브 페이지</p>
     <span class="env env-both" data-ko="PC+폰 통합 · 브라우저" data-en="PC + Mobile · Browser">PC+폰 통합 · 브라우저</span>
     <div class="cfoot">
+      <a class="seclink" href="security.html" aria-label="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-ko="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-en="Security check — 0 external sends from this site, SHA-256 published"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-lock"/></svg><span data-ko="외부 전송 0 · SHA-256" data-en="0 sends · SHA-256">외부 전송 0 · SHA-256</span></a>
       <a class="go" href="https://posugo.tistory.com/pages/shop" target="_blank" rel="noopener noreferrer"><span data-ko="바로 가기" data-en="Open">바로 가기</span> <span aria-hidden="true">→</span></a>
     </div>
   </div>
@@ -511,6 +574,7 @@ main{max-width:1220px;margin:0 auto;padding:0 14px 44px}
     <p class="csum">우리가 파는 도구 26개를 분야별로 한눈에, 카드 누르면 판매처로 (오프라인 HTML)</p>
     <span class="env env-both" data-ko="PC+폰 통합 · 브라우저" data-en="PC + Mobile · Browser">PC+폰 통합 · 브라우저</span>
     <div class="cfoot">
+      <a class="seclink" href="security.html" aria-label="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-ko="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-en="Security check — 0 external sends from this site, SHA-256 published"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-lock"/></svg><span data-ko="외부 전송 0 · SHA-256" data-en="0 sends · SHA-256">외부 전송 0 · SHA-256</span></a>
       <a class="go" href="https://ctee.kr/item/store/140261" target="_blank" rel="noopener noreferrer"><span data-ko="바로 가기" data-en="Open">바로 가기</span> <span aria-hidden="true">→</span></a>
     </div>
   </div>
@@ -526,6 +590,7 @@ main{max-width:1220px;margin:0 auto;padding:0 14px 44px}
     <p class="csum">무료 체험판 (1개월)</p>
     <span class="env env-pc" data-ko="PC 권장 · Excel" data-en="PC recommended · Excel">PC 권장 · Excel</span>
     <div class="cfoot">
+      <a class="seclink" href="security.html" aria-label="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-ko="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-en="Security check — 0 external sends from this site, SHA-256 published"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-lock"/></svg><span data-ko="외부 전송 0 · SHA-256" data-en="0 sends · SHA-256">외부 전송 0 · SHA-256</span></a>
       <a class="go" href="https://ctee.kr/item/store/121102" target="_blank" rel="noopener noreferrer"><span data-ko="바로 가기" data-en="Open">바로 가기</span> <span aria-hidden="true">→</span></a>
     </div>
   </div>
@@ -541,6 +606,7 @@ main{max-width:1220px;margin:0 auto;padding:0 14px 44px}
     <p class="csum">한 줄 가계부 무료 체험판(1개월)</p>
     <span class="env env-pc" data-ko="PC 권장 · Excel" data-en="PC recommended · Excel">PC 권장 · Excel</span>
     <div class="cfoot">
+      <a class="seclink" href="security.html" aria-label="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-ko="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-en="Security check — 0 external sends from this site, SHA-256 published"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-lock"/></svg><span data-ko="외부 전송 0 · SHA-256" data-en="0 sends · SHA-256">외부 전송 0 · SHA-256</span></a>
       <a class="go" href="https://haruhangaji.doppket.com/l/free-one-line-budget" target="_blank" rel="noopener noreferrer"><span data-ko="바로 가기" data-en="Open">바로 가기</span> <span aria-hidden="true">→</span></a>
     </div>
   </div>
@@ -556,6 +622,7 @@ main{max-width:1220px;margin:0 auto;padding:0 14px 44px}
     <p class="csum">보내기 전 점검 — 계좌 정보·전화번호·주민번호 찾기</p>
     <span class="env env-both" data-ko="PC+폰 통합 · 브라우저" data-en="PC + Mobile · Browser">PC+폰 통합 · 브라우저</span>
     <div class="cfoot">
+      <a class="seclink" href="security.html" aria-label="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-ko="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-en="Security check — 0 external sends from this site, SHA-256 published"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-lock"/></svg><span data-ko="외부 전송 0 · SHA-256" data-en="0 sends · SHA-256">외부 전송 0 · SHA-256</span></a>
       <a class="go" href="https://www.postype.com/@haruhangaji/post/23920713" target="_blank" rel="noopener noreferrer"><span data-ko="바로 가기" data-en="Open">바로 가기</span> <span aria-hidden="true">→</span></a>
     </div>
   </div>
@@ -571,6 +638,7 @@ main{max-width:1220px;margin:0 auto;padding:0 14px 44px}
     <p class="csum">무료 템플릿 (표 1장 · 속성 5)</p>
     <span class="env env-both" data-ko="PC+폰 통합 · Notion" data-en="PC + Mobile · Notion">PC+폰 통합 · Notion</span>
     <div class="cfoot">
+      <a class="seclink" href="security.html" aria-label="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-ko="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-en="Security check — 0 external sends from this site, SHA-256 published"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-lock"/></svg><span data-ko="외부 전송 0 · SHA-256" data-en="0 sends · SHA-256">외부 전송 0 · SHA-256</span></a>
       <a class="go" href="https://beneficial-sedum-2cb.notion.site/42f3553fc2328029b856c0f79ea1cd67" target="_blank" rel="noopener noreferrer"><span data-ko="바로 가기" data-en="Open">바로 가기</span> <span aria-hidden="true">→</span></a>
     </div>
   </div>
@@ -586,6 +654,7 @@ main{max-width:1220px;margin:0 auto;padding:0 14px 44px}
     <p class="csum">Free trial showcase — the free samples in one offline HTML page</p>
     <span class="env env-both" data-ko="PC+폰 통합 · 브라우저" data-en="PC + Mobile · Browser">PC+폰 통합 · 브라우저</span>
     <div class="cfoot">
+      <a class="seclink" href="security.html" aria-label="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-ko="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-en="Security check — 0 external sends from this site, SHA-256 published"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-lock"/></svg><span data-ko="외부 전송 0 · SHA-256" data-en="0 sends · SHA-256">외부 전송 0 · SHA-256</span></a>
       <a class="go" href="https://poposugo.gumroad.com/l/free-trial-showcase" target="_blank" rel="noopener noreferrer"><span data-ko="바로 가기" data-en="Open">바로 가기</span> <span aria-hidden="true">→</span></a>
     </div>
   </div>
@@ -601,6 +670,7 @@ main{max-width:1220px;margin:0 auto;padding:0 14px 44px}
     <p class="csum">Excel &amp; Google Sheets, One Page</p>
     <span class="env env-pc" data-ko="PC 권장 · Excel" data-en="PC recommended · Excel">PC 권장 · Excel</span>
     <div class="cfoot">
+      <a class="seclink" href="security.html" aria-label="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-ko="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-en="Security check — 0 external sends from this site, SHA-256 published"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-lock"/></svg><span data-ko="외부 전송 0 · SHA-256" data-en="0 sends · SHA-256">외부 전송 0 · SHA-256</span></a>
       <a class="go" href="https://poposugo.gumroad.com/l/free-invoice-template" target="_blank" rel="noopener noreferrer"><span data-ko="바로 가기" data-en="Open">바로 가기</span> <span aria-hidden="true">→</span></a>
     </div>
   </div>
@@ -616,6 +686,7 @@ main{max-width:1220px;margin:0 auto;padding:0 14px 44px}
     <p class="csum">check one Korean document for ID numbers, phone and account numbers before you send it</p>
     <span class="env env-both" data-ko="PC+폰 통합 · 브라우저" data-en="PC + Mobile · Browser">PC+폰 통합 · 브라우저</span>
     <div class="cfoot">
+      <a class="seclink" href="security.html" aria-label="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-ko="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-en="Security check — 0 external sends from this site, SHA-256 published"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-lock"/></svg><span data-ko="외부 전송 0 · SHA-256" data-en="0 sends · SHA-256">외부 전송 0 · SHA-256</span></a>
       <a class="go" href="https://poposugo.gumroad.com/l/korean-contract-redactor-free" target="_blank" rel="noopener noreferrer"><span data-ko="바로 가기" data-en="Open">바로 가기</span> <span aria-hidden="true">→</span></a>
     </div>
   </div>
@@ -631,6 +702,7 @@ main{max-width:1220px;margin:0 auto;padding:0 14px 44px}
     <p class="csum">January and the first week</p>
     <span class="env env-both" data-ko="PC+폰 통합 · PDF" data-en="PC + Mobile · PDF">PC+폰 통합 · PDF</span>
     <div class="cfoot">
+      <a class="seclink" href="security.html" aria-label="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-ko="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-en="Security check — 0 external sends from this site, SHA-256 published"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-lock"/></svg><span data-ko="외부 전송 0 · SHA-256" data-en="0 sends · SHA-256">외부 전송 0 · SHA-256</span></a>
       <a class="go" href="https://poposugo.gumroad.com/l/2027-digital-planner-sample" target="_blank" rel="noopener noreferrer"><span data-ko="바로 가기" data-en="Open">바로 가기</span> <span aria-hidden="true">→</span></a>
     </div>
   </div>
@@ -646,6 +718,7 @@ main{max-width:1220px;margin:0 auto;padding:0 14px 44px}
     <p class="csum">Free OrderedDataStore Luau Sample</p>
     <span class="env env-pc" data-ko="PC 권장 · Roblox Studio" data-en="PC recommended · Roblox Studio">PC 권장 · Roblox Studio</span>
     <div class="cfoot">
+      <a class="seclink" href="security.html" aria-label="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-ko="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-en="Security check — 0 external sends from this site, SHA-256 published"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-lock"/></svg><span data-ko="외부 전송 0 · SHA-256" data-en="0 sends · SHA-256">외부 전송 0 · SHA-256</span></a>
       <a class="go" href="https://haruhangaji.itch.io/roblox-leaderboard-lite" target="_blank" rel="noopener noreferrer"><span data-ko="바로 가기" data-en="Open">바로 가기</span> <span aria-hidden="true">→</span></a>
     </div>
   </div>
@@ -661,6 +734,7 @@ main{max-width:1220px;margin:0 auto;padding:0 14px 44px}
     <p class="csum">A Hex-Grid Roguelite Deck-Builder (Playgama Qualification)</p>
     <span class="env env-both" data-ko="PC+폰 통합 · 브라우저" data-en="PC + Mobile · Browser">PC+폰 통합 · 브라우저</span>
     <div class="cfoot">
+      <a class="seclink" href="security.html" aria-label="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-ko="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-en="Security check — 0 external sends from this site, SHA-256 published"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-lock"/></svg><span data-ko="외부 전송 0 · SHA-256" data-en="0 sends · SHA-256">외부 전송 0 · SHA-256</span></a>
       <a class="go" href="https://playgama.ai/play/w3swe6g6563mya" target="_blank" rel="noopener noreferrer"><span data-ko="바로 가기" data-en="Open">바로 가기</span> <span aria-hidden="true">→</span></a>
     </div>
   </div>
@@ -676,6 +750,7 @@ main{max-width:1220px;margin:0 auto;padding:0 14px 44px}
     <p class="csum">60-Second Idle Cat Star-Catcher (Free, HTML5)</p>
     <span class="env env-both" data-ko="PC+폰 통합 · 브라우저" data-en="PC + Mobile · Browser">PC+폰 통합 · 브라우저</span>
     <div class="cfoot">
+      <a class="seclink" href="security.html" aria-label="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-ko="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-en="Security check — 0 external sends from this site, SHA-256 published"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-lock"/></svg><span data-ko="외부 전송 0 · SHA-256" data-en="0 sends · SHA-256">외부 전송 0 · SHA-256</span></a>
       <a class="go" href="https://gamejolt.com/games/attinas-night-walk/1127293" target="_blank" rel="noopener noreferrer"><span data-ko="바로 가기" data-en="Open">바로 가기</span> <span aria-hidden="true">→</span></a>
     </div>
   </div>
@@ -691,6 +766,7 @@ main{max-width:1220px;margin:0 auto;padding:0 14px 44px}
     <p class="csum">휴대폰 배경화면 3장 무료</p>
     <span class="env env-mobile" data-ko="폰용 · 배경화면" data-en="Mobile · Wallpaper">폰용 · 배경화면</span>
     <div class="cfoot">
+      <a class="seclink" href="security.html" aria-label="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-ko="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-en="Security check — 0 external sends from this site, SHA-256 published"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-lock"/></svg><span data-ko="외부 전송 0 · SHA-256" data-en="0 sends · SHA-256">외부 전송 0 · SHA-256</span></a>
       <a class="go" href="https://ko-fi.com/s/d3438e7168" target="_blank" rel="noopener noreferrer"><span data-ko="바로 가기" data-en="Open">바로 가기</span> <span aria-hidden="true">→</span></a>
     </div>
   </div>
@@ -706,6 +782,7 @@ main{max-width:1220px;margin:0 auto;padding:0 14px 44px}
     <p class="csum">무료 1페이지 인보이스(Excel + PDF)</p>
     <span class="env env-pc" data-ko="PC 권장 · Excel" data-en="PC recommended · Excel">PC 권장 · Excel</span>
     <div class="cfoot">
+      <a class="seclink" href="security.html" aria-label="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-ko="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-en="Security check — 0 external sends from this site, SHA-256 published"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-lock"/></svg><span data-ko="외부 전송 0 · SHA-256" data-en="0 sends · SHA-256">외부 전송 0 · SHA-256</span></a>
       <a class="go" href="https://ko-fi.com/s/4f6823cd38" target="_blank" rel="noopener noreferrer"><span data-ko="바로 가기" data-en="Open">바로 가기</span> <span aria-hidden="true">→</span></a>
     </div>
   </div>
@@ -721,6 +798,7 @@ main{max-width:1220px;margin:0 auto;padding:0 14px 44px}
     <p class="csum">before you send a document, hide the ID number, phone number and account number</p>
     <span class="env env-both" data-ko="PC+폰 통합 · 브라우저" data-en="PC + Mobile · Browser">PC+폰 통합 · 브라우저</span>
     <div class="cfoot">
+      <a class="seclink" href="security.html" aria-label="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-ko="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-en="Security check — 0 external sends from this site, SHA-256 published"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-lock"/></svg><span data-ko="외부 전송 0 · SHA-256" data-en="0 sends · SHA-256">외부 전송 0 · SHA-256</span></a>
       <a class="go" href="https://payhip.com/b/KIiHg" target="_blank" rel="noopener noreferrer"><span data-ko="바로 가기" data-en="Open">바로 가기</span> <span aria-hidden="true">→</span></a>
     </div>
   </div>
@@ -736,6 +814,7 @@ main{max-width:1220px;margin:0 auto;padding:0 14px 44px}
     <p class="csum">夜空を飛ぶ小さな猫のブラウザゲーム（英語・韓国語）</p>
     <span class="env env-both" data-ko="PC+폰 통합 · 브라우저" data-en="PC + Mobile · Browser">PC+폰 통합 · 브라우저</span>
     <div class="cfoot">
+      <a class="seclink" href="security.html" aria-label="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-ko="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-en="Security check — 0 external sends from this site, SHA-256 published"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-lock"/></svg><span data-ko="외부 전송 0 · SHA-256" data-en="0 sends · SHA-256">외부 전송 0 · SHA-256</span></a>
       <a class="go" href="https://haruhangaji.booth.pm/items/9504790" target="_blank" rel="noopener noreferrer"><span data-ko="바로 가기" data-en="Open">바로 가기</span> <span aria-hidden="true">→</span></a>
     </div>
   </div>
@@ -751,6 +830,7 @@ main{max-width:1220px;margin:0 auto;padding:0 14px 44px}
     <p class="csum">品目と単価で合計まで計算、A4 1枚</p>
     <span class="env env-pc" data-ko="PC 권장 · Excel" data-en="PC recommended · Excel">PC 권장 · Excel</span>
     <div class="cfoot">
+      <a class="seclink" href="security.html" aria-label="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-ko="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-en="Security check — 0 external sends from this site, SHA-256 published"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-lock"/></svg><span data-ko="외부 전송 0 · SHA-256" data-en="0 sends · SHA-256">외부 전송 0 · SHA-256</span></a>
       <a class="go" href="https://haruhangaji.booth.pm/items/9320503" target="_blank" rel="noopener noreferrer"><span data-ko="바로 가기" data-en="Open">바로 가기</span> <span aria-hidden="true">→</span></a>
     </div>
   </div>
@@ -766,6 +846,7 @@ main{max-width:1220px;margin:0 auto;padding:0 14px 44px}
     <p class="csum">2027년 디지털 수첩 1·2월분 무료 체험판 7쪽</p>
     <span class="env env-both" data-ko="PC+폰 통합 · PDF" data-en="PC + Mobile · PDF">PC+폰 통합 · PDF</span>
     <div class="cfoot">
+      <a class="seclink" href="security.html" aria-label="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-ko="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-en="Security check — 0 external sends from this site, SHA-256 published"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-lock"/></svg><span data-ko="외부 전송 0 · SHA-256" data-en="0 sends · SHA-256">외부 전송 0 · SHA-256</span></a>
       <a class="go" href="https://haruhangaji.booth.pm/items/9314748" target="_blank" rel="noopener noreferrer"><span data-ko="바로 가기" data-en="Open">바로 가기</span> <span aria-hidden="true">→</span></a>
     </div>
   </div>
@@ -781,6 +862,7 @@ main{max-width:1220px;margin:0 auto;padding:0 14px 44px}
     <p class="csum">채널 주제 한 줄이면 고정 카드 1장 + 역할 지시서 4장 (오프라인 HTML)</p>
     <span class="env env-both" data-ko="PC+폰 통합 · 브라우저" data-en="PC + Mobile · Browser">PC+폰 통합 · 브라우저</span>
     <div class="cfoot">
+      <a class="seclink" href="security.html" aria-label="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-ko="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-en="Security check — 0 external sends from this site, SHA-256 published"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-lock"/></svg><span data-ko="외부 전송 0 · SHA-256" data-en="0 sends · SHA-256">외부 전송 0 · SHA-256</span></a>
       <a class="go" href="https://ctee.kr/item/store/142624" target="_blank" rel="noopener noreferrer"><span data-ko="바로 가기" data-en="Open">바로 가기</span> <span aria-hidden="true">→</span></a>
     </div>
   </div>
@@ -796,6 +878,7 @@ main{max-width:1220px;margin:0 auto;padding:0 14px 44px}
     <p class="csum">재질·끼움·노즐 고르면 구멍·핀 치수 (오프라인 HTML)</p>
     <span class="env env-both" data-ko="PC+폰 통합 · 브라우저" data-en="PC + Mobile · Browser">PC+폰 통합 · 브라우저</span>
     <div class="cfoot">
+      <a class="seclink" href="security.html" aria-label="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-ko="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-en="Security check — 0 external sends from this site, SHA-256 published"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-lock"/></svg><span data-ko="외부 전송 0 · SHA-256" data-en="0 sends · SHA-256">외부 전송 0 · SHA-256</span></a>
       <a class="go" href="https://ctee.kr/item/store/139392" target="_blank" rel="noopener noreferrer"><span data-ko="바로 가기" data-en="Open">바로 가기</span> <span aria-hidden="true">→</span></a>
     </div>
   </div>
@@ -811,6 +894,7 @@ main{max-width:1220px;margin:0 auto;padding:0 14px 44px}
     <p class="csum">AI 글·표 붙여넣으면 13칸 검산·130점 신호등 + 광고 실패 3검사·팔기 전 한 줄 고지 (오프라인 HTML)</p>
     <span class="env env-both" data-ko="PC+폰 통합 · 브라우저" data-en="PC + Mobile · Browser">PC+폰 통합 · 브라우저</span>
     <div class="cfoot">
+      <a class="seclink" href="security.html" aria-label="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-ko="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-en="Security check — 0 external sends from this site, SHA-256 published"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-lock"/></svg><span data-ko="외부 전송 0 · SHA-256" data-en="0 sends · SHA-256">외부 전송 0 · SHA-256</span></a>
       <a class="go" href="https://ctee.kr/item/store/139444" target="_blank" rel="noopener noreferrer"><span data-ko="바로 가기" data-en="Open">바로 가기</span> <span aria-hidden="true">→</span></a>
     </div>
   </div>
@@ -826,6 +910,7 @@ main{max-width:1220px;margin:0 auto;padding:0 14px 44px}
     <p class="csum">전화 전에 상황만 적으면 복사할 통화 카드가 나옵니다 (오프라인 HTML)</p>
     <span class="env env-both" data-ko="PC+폰 통합 · 브라우저" data-en="PC + Mobile · Browser">PC+폰 통합 · 브라우저</span>
     <div class="cfoot">
+      <a class="seclink" href="security.html" aria-label="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-ko="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-en="Security check — 0 external sends from this site, SHA-256 published"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-lock"/></svg><span data-ko="외부 전송 0 · SHA-256" data-en="0 sends · SHA-256">외부 전송 0 · SHA-256</span></a>
       <a class="go" href="https://ctee.kr/item/store/140265" target="_blank" rel="noopener noreferrer"><span data-ko="바로 가기" data-en="Open">바로 가기</span> <span aria-hidden="true">→</span></a>
     </div>
   </div>
@@ -841,6 +926,7 @@ main{max-width:1220px;margin:0 auto;padding:0 14px 44px}
     <p class="csum">16규칙 정적 점검·복붙용 AI 수리 지시문 (오프라인 HTML)</p>
     <span class="env env-both" data-ko="PC+폰 통합 · 브라우저" data-en="PC + Mobile · Browser">PC+폰 통합 · 브라우저</span>
     <div class="cfoot">
+      <a class="seclink" href="security.html" aria-label="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-ko="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-en="Security check — 0 external sends from this site, SHA-256 published"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-lock"/></svg><span data-ko="외부 전송 0 · SHA-256" data-en="0 sends · SHA-256">외부 전송 0 · SHA-256</span></a>
       <a class="go" href="https://ctee.kr/item/store/139542" target="_blank" rel="noopener noreferrer"><span data-ko="바로 가기" data-en="Open">바로 가기</span> <span aria-hidden="true">→</span></a>
     </div>
   </div>
@@ -856,6 +942,7 @@ main{max-width:1220px;margin:0 auto;padding:0 14px 44px}
     <p class="csum">손님 말 한 칸이면 Listen~Function 8노드 설계표 (오프라인 HTML)</p>
     <span class="env env-both" data-ko="PC+폰 통합 · 브라우저" data-en="PC + Mobile · Browser">PC+폰 통합 · 브라우저</span>
     <div class="cfoot">
+      <a class="seclink" href="security.html" aria-label="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-ko="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-en="Security check — 0 external sends from this site, SHA-256 published"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-lock"/></svg><span data-ko="외부 전송 0 · SHA-256" data-en="0 sends · SHA-256">외부 전송 0 · SHA-256</span></a>
       <a class="go" href="https://ctee.kr/item/store/141813" target="_blank" rel="noopener noreferrer"><span data-ko="바로 가기" data-en="Open">바로 가기</span> <span aria-hidden="true">→</span></a>
     </div>
   </div>
@@ -871,6 +958,7 @@ main{max-width:1220px;margin:0 auto;padding:0 14px 44px}
     <p class="csum">붙여넣으면 안전·주의·위험 (오프라인 HTML)</p>
     <span class="env env-both" data-ko="PC+폰 통합 · 브라우저" data-en="PC + Mobile · Browser">PC+폰 통합 · 브라우저</span>
     <div class="cfoot">
+      <a class="seclink" href="security.html" aria-label="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-ko="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-en="Security check — 0 external sends from this site, SHA-256 published"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-lock"/></svg><span data-ko="외부 전송 0 · SHA-256" data-en="0 sends · SHA-256">외부 전송 0 · SHA-256</span></a>
       <a class="go" href="https://ctee.kr/item/store/139136" target="_blank" rel="noopener noreferrer"><span data-ko="바로 가기" data-en="Open">바로 가기</span> <span aria-hidden="true">→</span></a>
     </div>
   </div>
@@ -886,6 +974,7 @@ main{max-width:1220px;margin:0 auto;padding:0 14px 44px}
     <p class="csum">AI에 보내기 전 가릴 것·지킬 것·요금·로컬 대안 (오프라인 HTML)</p>
     <span class="env env-both" data-ko="PC+폰 통합 · 브라우저" data-en="PC + Mobile · Browser">PC+폰 통합 · 브라우저</span>
     <div class="cfoot">
+      <a class="seclink" href="security.html" aria-label="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-ko="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-en="Security check — 0 external sends from this site, SHA-256 published"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-lock"/></svg><span data-ko="외부 전송 0 · SHA-256" data-en="0 sends · SHA-256">외부 전송 0 · SHA-256</span></a>
       <a class="go" href="https://ctee.kr/item/store/139536" target="_blank" rel="noopener noreferrer"><span data-ko="바로 가기" data-en="Open">바로 가기</span> <span aria-hidden="true">→</span></a>
     </div>
   </div>
@@ -901,6 +990,7 @@ main{max-width:1220px;margin:0 auto;padding:0 14px 44px}
     <p class="csum">붙여넣으면 통과·주의·차단 (오프라인 HTML)</p>
     <span class="env env-both" data-ko="PC+폰 통합 · 브라우저" data-en="PC + Mobile · Browser">PC+폰 통합 · 브라우저</span>
     <div class="cfoot">
+      <a class="seclink" href="security.html" aria-label="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-ko="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-en="Security check — 0 external sends from this site, SHA-256 published"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-lock"/></svg><span data-ko="외부 전송 0 · SHA-256" data-en="0 sends · SHA-256">외부 전송 0 · SHA-256</span></a>
       <a class="go" href="https://ctee.kr/item/store/138494" target="_blank" rel="noopener noreferrer"><span data-ko="바로 가기" data-en="Open">바로 가기</span> <span aria-hidden="true">→</span></a>
     </div>
   </div>
@@ -916,6 +1006,7 @@ main{max-width:1220px;margin:0 auto;padding:0 14px 44px}
     <p class="csum">챗봇·무료 API 점검 (오프라인 HTML)</p>
     <span class="env env-both" data-ko="PC+폰 통합 · 브라우저" data-en="PC + Mobile · Browser">PC+폰 통합 · 브라우저</span>
     <div class="cfoot">
+      <a class="seclink" href="security.html" aria-label="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-ko="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-en="Security check — 0 external sends from this site, SHA-256 published"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-lock"/></svg><span data-ko="외부 전송 0 · SHA-256" data-en="0 sends · SHA-256">외부 전송 0 · SHA-256</span></a>
       <a class="go" href="https://ctee.kr/item/store/138449" target="_blank" rel="noopener noreferrer"><span data-ko="바로 가기" data-en="Open">바로 가기</span> <span aria-hidden="true">→</span></a>
     </div>
   </div>
@@ -931,6 +1022,7 @@ main{max-width:1220px;margin:0 auto;padding:0 14px 44px}
     <p class="csum">옛 답·새 답 붙여넣으면 회귀 경고·차이 요약 (오프라인 HTML)</p>
     <span class="env env-both" data-ko="PC+폰 통합 · 브라우저" data-en="PC + Mobile · Browser">PC+폰 통합 · 브라우저</span>
     <div class="cfoot">
+      <a class="seclink" href="security.html" aria-label="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-ko="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-en="Security check — 0 external sends from this site, SHA-256 published"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-lock"/></svg><span data-ko="외부 전송 0 · SHA-256" data-en="0 sends · SHA-256">외부 전송 0 · SHA-256</span></a>
       <a class="go" href="https://ctee.kr/item/store/139546" target="_blank" rel="noopener noreferrer"><span data-ko="바로 가기" data-en="Open">바로 가기</span> <span aria-hidden="true">→</span></a>
     </div>
   </div>
@@ -946,6 +1038,7 @@ main{max-width:1220px;margin:0 auto;padding:0 14px 44px}
     <p class="csum">넣기 전에 낭비 8검사·비용 비교 + Cinetic 4규칙 빈칸 (오프라인 HTML)</p>
     <span class="env env-both" data-ko="PC+폰 통합 · 브라우저" data-en="PC + Mobile · Browser">PC+폰 통합 · 브라우저</span>
     <div class="cfoot">
+      <a class="seclink" href="security.html" aria-label="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-ko="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-en="Security check — 0 external sends from this site, SHA-256 published"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-lock"/></svg><span data-ko="외부 전송 0 · SHA-256" data-en="0 sends · SHA-256">외부 전송 0 · SHA-256</span></a>
       <a class="go" href="https://ctee.kr/item/store/139255" target="_blank" rel="noopener noreferrer"><span data-ko="바로 가기" data-en="Open">바로 가기</span> <span aria-hidden="true">→</span></a>
     </div>
   </div>
@@ -961,6 +1054,7 @@ main{max-width:1220px;margin:0 auto;padding:0 14px 44px}
     <p class="csum">대사·음성으로 입모양 표 만들기 (오프라인 HTML)</p>
     <span class="env env-both" data-ko="PC+폰 통합 · 브라우저" data-en="PC + Mobile · Browser">PC+폰 통합 · 브라우저</span>
     <div class="cfoot">
+      <a class="seclink" href="security.html" aria-label="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-ko="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-en="Security check — 0 external sends from this site, SHA-256 published"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-lock"/></svg><span data-ko="외부 전송 0 · SHA-256" data-en="0 sends · SHA-256">외부 전송 0 · SHA-256</span></a>
       <a class="go" href="https://ctee.kr/item/store/139290" target="_blank" rel="noopener noreferrer"><span data-ko="바로 가기" data-en="Open">바로 가기</span> <span aria-hidden="true">→</span></a>
     </div>
   </div>
@@ -976,6 +1070,7 @@ main{max-width:1220px;margin:0 auto;padding:0 14px 44px}
     <p class="csum">할 일·자료 민감도 고르면 1→2→3순위 연결표 (오프라인 HTML)</p>
     <span class="env env-both" data-ko="PC+폰 통합 · 브라우저" data-en="PC + Mobile · Browser">PC+폰 통합 · 브라우저</span>
     <div class="cfoot">
+      <a class="seclink" href="security.html" aria-label="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-ko="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-en="Security check — 0 external sends from this site, SHA-256 published"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-lock"/></svg><span data-ko="외부 전송 0 · SHA-256" data-en="0 sends · SHA-256">외부 전송 0 · SHA-256</span></a>
       <a class="go" href="https://ctee.kr/item/store/139437" target="_blank" rel="noopener noreferrer"><span data-ko="바로 가기" data-en="Open">바로 가기</span> <span aria-hidden="true">→</span></a>
     </div>
   </div>
@@ -991,6 +1086,7 @@ main{max-width:1220px;margin:0 auto;padding:0 14px 44px}
     <p class="csum">AI 도구 124개를 3색 딱지로 먼저 보기 (오프라인 HTML)</p>
     <span class="env env-both" data-ko="PC+폰 통합 · 브라우저" data-en="PC + Mobile · Browser">PC+폰 통합 · 브라우저</span>
     <div class="cfoot">
+      <a class="seclink" href="security.html" aria-label="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-ko="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-en="Security check — 0 external sends from this site, SHA-256 published"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-lock"/></svg><span data-ko="외부 전송 0 · SHA-256" data-en="0 sends · SHA-256">외부 전송 0 · SHA-256</span></a>
       <a class="go" href="https://ctee.kr/item/store/140785" target="_blank" rel="noopener noreferrer"><span data-ko="바로 가기" data-en="Open">바로 가기</span> <span aria-hidden="true">→</span></a>
     </div>
   </div>
@@ -1006,6 +1102,7 @@ main{max-width:1220px;margin:0 auto;padding:0 14px 44px}
     <p class="csum">유료 도구 고르면 0원 대체 47장·연간 절약 한 줄 (오프라인 HTML)</p>
     <span class="env env-both" data-ko="PC+폰 통합 · 브라우저" data-en="PC + Mobile · Browser">PC+폰 통합 · 브라우저</span>
     <div class="cfoot">
+      <a class="seclink" href="security.html" aria-label="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-ko="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-en="Security check — 0 external sends from this site, SHA-256 published"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-lock"/></svg><span data-ko="외부 전송 0 · SHA-256" data-en="0 sends · SHA-256">외부 전송 0 · SHA-256</span></a>
       <a class="go" href="https://ctee.kr/item/store/139431" target="_blank" rel="noopener noreferrer"><span data-ko="바로 가기" data-en="Open">바로 가기</span> <span aria-hidden="true">→</span></a>
     </div>
   </div>
@@ -1021,6 +1118,7 @@ main{max-width:1220px;margin:0 auto;padding:0 14px 44px}
     <p class="csum">큰 글씨 한 줄 가계부 엑셀 12개월</p>
     <span class="env env-pc" data-ko="PC 권장 · Excel" data-en="PC recommended · Excel">PC 권장 · Excel</span>
     <div class="cfoot">
+      <a class="seclink" href="security.html" aria-label="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-ko="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-en="Security check — 0 external sends from this site, SHA-256 published"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-lock"/></svg><span data-ko="외부 전송 0 · SHA-256" data-en="0 sends · SHA-256">외부 전송 0 · SHA-256</span></a>
       <a class="go" href="https://ctee.kr/item/store/121063" target="_blank" rel="noopener noreferrer"><span data-ko="바로 가기" data-en="Open">바로 가기</span> <span aria-hidden="true">→</span></a>
     </div>
   </div>
@@ -1036,6 +1134,7 @@ main{max-width:1220px;margin:0 auto;padding:0 14px 44px}
     <p class="csum">사양만 고르면 후보·라이선스·설치 순서</p>
     <span class="env env-both" data-ko="PC+폰 통합 · 브라우저" data-en="PC + Mobile · Browser">PC+폰 통합 · 브라우저</span>
     <div class="cfoot">
+      <a class="seclink" href="security.html" aria-label="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-ko="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-en="Security check — 0 external sends from this site, SHA-256 published"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-lock"/></svg><span data-ko="외부 전송 0 · SHA-256" data-en="0 sends · SHA-256">외부 전송 0 · SHA-256</span></a>
       <a class="go" href="https://ctee.kr/item/store/138451" target="_blank" rel="noopener noreferrer"><span data-ko="바로 가기" data-en="Open">바로 가기</span> <span aria-hidden="true">→</span></a>
     </div>
   </div>
@@ -1051,6 +1150,7 @@ main{max-width:1220px;margin:0 auto;padding:0 14px 44px}
     <p class="csum">견적서·청구서·회의록 (한글·엑셀·워드)</p>
     <span class="env env-pc" data-ko="PC 권장 · 한글·Excel" data-en="PC recommended · HWP·Excel">PC 권장 · 한글·Excel</span>
     <div class="cfoot">
+      <a class="seclink" href="security.html" aria-label="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-ko="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-en="Security check — 0 external sends from this site, SHA-256 published"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-lock"/></svg><span data-ko="외부 전송 0 · SHA-256" data-en="0 sends · SHA-256">외부 전송 0 · SHA-256</span></a>
       <a class="go" href="https://ctee.kr/item/store/138468" target="_blank" rel="noopener noreferrer"><span data-ko="바로 가기" data-en="Open">바로 가기</span> <span aria-hidden="true">→</span></a>
     </div>
   </div>
@@ -1066,6 +1166,7 @@ main{max-width:1220px;margin:0 auto;padding:0 14px 44px}
     <p class="csum">누르면 넘어가는 A4 60쪽 디지털 플래너</p>
     <span class="env env-both" data-ko="PC+폰 통합 · PDF" data-en="PC + Mobile · PDF">PC+폰 통합 · PDF</span>
     <div class="cfoot">
+      <a class="seclink" href="security.html" aria-label="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-ko="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-en="Security check — 0 external sends from this site, SHA-256 published"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-lock"/></svg><span data-ko="외부 전송 0 · SHA-256" data-en="0 sends · SHA-256">외부 전송 0 · SHA-256</span></a>
       <a class="go" href="https://ctee.kr/item/store/138463" target="_blank" rel="noopener noreferrer"><span data-ko="바로 가기" data-en="Open">바로 가기</span> <span aria-hidden="true">→</span></a>
     </div>
   </div>
@@ -1081,6 +1182,7 @@ main{max-width:1220px;margin:0 auto;padding:0 14px 44px}
     <p class="csum">한국어 견적서 한 장 엑셀</p>
     <span class="env env-pc" data-ko="PC 권장 · Excel" data-en="PC recommended · Excel">PC 권장 · Excel</span>
     <div class="cfoot">
+      <a class="seclink" href="security.html" aria-label="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-ko="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-en="Security check — 0 external sends from this site, SHA-256 published"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-lock"/></svg><span data-ko="외부 전송 0 · SHA-256" data-en="0 sends · SHA-256">외부 전송 0 · SHA-256</span></a>
       <a class="go" href="https://ctee.kr/item/store/121064" target="_blank" rel="noopener noreferrer"><span data-ko="바로 가기" data-en="Open">바로 가기</span> <span aria-hidden="true">→</span></a>
     </div>
   </div>
@@ -1096,6 +1198,7 @@ main{max-width:1220px;margin:0 auto;padding:0 14px 44px}
     <p class="csum">막힌 문장 한 칸이면 단어·쪼개기·내 말로·그림·도식 (오프라인 HTML)</p>
     <span class="env env-both" data-ko="PC+폰 통합 · 브라우저" data-en="PC + Mobile · Browser">PC+폰 통합 · 브라우저</span>
     <div class="cfoot">
+      <a class="seclink" href="security.html" aria-label="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-ko="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-en="Security check — 0 external sends from this site, SHA-256 published"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-lock"/></svg><span data-ko="외부 전송 0 · SHA-256" data-en="0 sends · SHA-256">외부 전송 0 · SHA-256</span></a>
       <a class="go" href="https://ctee.kr/item/store/141806" target="_blank" rel="noopener noreferrer"><span data-ko="바로 가기" data-en="Open">바로 가기</span> <span aria-hidden="true">→</span></a>
     </div>
   </div>
@@ -1111,6 +1214,7 @@ main{max-width:1220px;margin:0 auto;padding:0 14px 44px}
     <p class="csum">사진 1장·메뉴 한 줄로 12초 4컷 설계표 + Cinetic 4규칙 빈칸 (오프라인 HTML)</p>
     <span class="env env-both" data-ko="PC+폰 통합 · 브라우저" data-en="PC + Mobile · Browser">PC+폰 통합 · 브라우저</span>
     <div class="cfoot">
+      <a class="seclink" href="security.html" aria-label="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-ko="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-en="Security check — 0 external sends from this site, SHA-256 published"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-lock"/></svg><span data-ko="외부 전송 0 · SHA-256" data-en="0 sends · SHA-256">외부 전송 0 · SHA-256</span></a>
       <a class="go" href="https://ctee.kr/item/store/139296" target="_blank" rel="noopener noreferrer"><span data-ko="바로 가기" data-en="Open">바로 가기</span> <span aria-hidden="true">→</span></a>
     </div>
   </div>
@@ -1126,6 +1230,7 @@ main{max-width:1220px;margin:0 auto;padding:0 14px 44px}
     <p class="csum">대본 하나로 대본 검사·낭독 조판·장면표 + Cinetic 4규칙 빈칸 (오프라인 HTML)</p>
     <span class="env env-both" data-ko="PC+폰 통합 · 브라우저" data-en="PC + Mobile · Browser">PC+폰 통합 · 브라우저</span>
     <div class="cfoot">
+      <a class="seclink" href="security.html" aria-label="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-ko="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-en="Security check — 0 external sends from this site, SHA-256 published"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-lock"/></svg><span data-ko="외부 전송 0 · SHA-256" data-en="0 sends · SHA-256">외부 전송 0 · SHA-256</span></a>
       <a class="go" href="https://ctee.kr/item/store/139242" target="_blank" rel="noopener noreferrer"><span data-ko="바로 가기" data-en="Open">바로 가기</span> <span aria-hidden="true">→</span></a>
     </div>
   </div>
@@ -1141,6 +1246,7 @@ main{max-width:1220px;margin:0 auto;padding:0 14px 44px}
     <p class="csum">주제 한 줄로 8·10컷 장면표 + 자동 검사 10종 + Cinetic 4규칙 빈칸 (오프라인 HTML)</p>
     <span class="env env-both" data-ko="PC+폰 통합 · 브라우저" data-en="PC + Mobile · Browser">PC+폰 통합 · 브라우저</span>
     <div class="cfoot">
+      <a class="seclink" href="security.html" aria-label="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-ko="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-en="Security check — 0 external sends from this site, SHA-256 published"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-lock"/></svg><span data-ko="외부 전송 0 · SHA-256" data-en="0 sends · SHA-256">외부 전송 0 · SHA-256</span></a>
       <a class="go" href="https://ctee.kr/item/store/138453" target="_blank" rel="noopener noreferrer"><span data-ko="바로 가기" data-en="Open">바로 가기</span> <span aria-hidden="true">→</span></a>
     </div>
   </div>
@@ -1156,6 +1262,7 @@ main{max-width:1220px;margin:0 auto;padding:0 14px 44px}
     <p class="csum">상황 한 줄이면 5패턴 점검 + 여는 한마디 + 2초 침묵 질문 (오프라인 HTML)</p>
     <span class="env env-both" data-ko="PC+폰 통합 · 브라우저" data-en="PC + Mobile · Browser">PC+폰 통합 · 브라우저</span>
     <div class="cfoot">
+      <a class="seclink" href="security.html" aria-label="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-ko="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-en="Security check — 0 external sends from this site, SHA-256 published"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-lock"/></svg><span data-ko="외부 전송 0 · SHA-256" data-en="0 sends · SHA-256">외부 전송 0 · SHA-256</span></a>
       <a class="go" href="https://ctee.kr/item/store/140794" target="_blank" rel="noopener noreferrer"><span data-ko="바로 가기" data-en="Open">바로 가기</span> <span aria-hidden="true">→</span></a>
     </div>
   </div>
@@ -1171,6 +1278,7 @@ main{max-width:1220px;margin:0 auto;padding:0 14px 44px}
     <p class="csum">막힌 순간 한 줄이면 유형 판정 + 3처방 + 말할 틀 (오프라인 HTML)</p>
     <span class="env env-both" data-ko="PC+폰 통합 · 브라우저" data-en="PC + Mobile · Browser">PC+폰 통합 · 브라우저</span>
     <div class="cfoot">
+      <a class="seclink" href="security.html" aria-label="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-ko="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-en="Security check — 0 external sends from this site, SHA-256 published"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-lock"/></svg><span data-ko="외부 전송 0 · SHA-256" data-en="0 sends · SHA-256">외부 전송 0 · SHA-256</span></a>
       <a class="go" href="https://ctee.kr/item/store/140790" target="_blank" rel="noopener noreferrer"><span data-ko="바로 가기" data-en="Open">바로 가기</span> <span aria-hidden="true">→</span></a>
     </div>
   </div>
@@ -1186,6 +1294,7 @@ main{max-width:1220px;margin:0 auto;padding:0 14px 44px}
     <p class="csum">기존 7칸 + v2 3칸(독자·매체·설명 수준) (오프라인 HTML)</p>
     <span class="env env-both" data-ko="PC+폰 통합 · 브라우저" data-en="PC + Mobile · Browser">PC+폰 통합 · 브라우저</span>
     <div class="cfoot">
+      <a class="seclink" href="security.html" aria-label="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-ko="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-en="Security check — 0 external sends from this site, SHA-256 published"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-lock"/></svg><span data-ko="외부 전송 0 · SHA-256" data-en="0 sends · SHA-256">외부 전송 0 · SHA-256</span></a>
       <a class="go" href="https://ctee.kr/item/store/141810" target="_blank" rel="noopener noreferrer"><span data-ko="바로 가기" data-en="Open">바로 가기</span> <span aria-hidden="true">→</span></a>
     </div>
   </div>
@@ -1201,6 +1310,7 @@ main{max-width:1220px;margin:0 auto;padding:0 14px 44px}
     <p class="csum">AI에게 일 맡기기 전에 빈 칸만 채우면 끝 (오프라인 HTML)</p>
     <span class="env env-both" data-ko="PC+폰 통합 · 브라우저" data-en="PC + Mobile · Browser">PC+폰 통합 · 브라우저</span>
     <div class="cfoot">
+      <a class="seclink" href="security.html" aria-label="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-ko="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-en="Security check — 0 external sends from this site, SHA-256 published"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-lock"/></svg><span data-ko="외부 전송 0 · SHA-256" data-en="0 sends · SHA-256">외부 전송 0 · SHA-256</span></a>
       <a class="go" href="https://ctee.kr/item/store/140239" target="_blank" rel="noopener noreferrer"><span data-ko="바로 가기" data-en="Open">바로 가기</span> <span aria-hidden="true">→</span></a>
     </div>
   </div>
@@ -1216,6 +1326,7 @@ main{max-width:1220px;margin:0 auto;padding:0 14px 44px}
     <p class="csum">링크 더미 중복 제거·주제 9묶음 분류 (오프라인)</p>
     <span class="env env-both" data-ko="PC+폰 통합 · 브라우저" data-en="PC + Mobile · Browser">PC+폰 통합 · 브라우저</span>
     <div class="cfoot">
+      <a class="seclink" href="security.html" aria-label="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-ko="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-en="Security check — 0 external sends from this site, SHA-256 published"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-lock"/></svg><span data-ko="외부 전송 0 · SHA-256" data-en="0 sends · SHA-256">외부 전송 0 · SHA-256</span></a>
       <a class="go" href="https://ctee.kr/item/store/138455" target="_blank" rel="noopener noreferrer"><span data-ko="바로 가기" data-en="Open">바로 가기</span> <span aria-hidden="true">→</span></a>
     </div>
   </div>
@@ -1231,6 +1342,7 @@ main{max-width:1220px;margin:0 auto;padding:0 14px 44px}
     <p class="csum">기기·할 일 두 칸으로 무료 실행 자리 설계표 (오프라인 HTML)</p>
     <span class="env env-both" data-ko="PC+폰 통합 · 브라우저" data-en="PC + Mobile · Browser">PC+폰 통합 · 브라우저</span>
     <div class="cfoot">
+      <a class="seclink" href="security.html" aria-label="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-ko="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-en="Security check — 0 external sends from this site, SHA-256 published"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-lock"/></svg><span data-ko="외부 전송 0 · SHA-256" data-en="0 sends · SHA-256">외부 전송 0 · SHA-256</span></a>
       <a class="go" href="https://ctee.kr/item/store/139304" target="_blank" rel="noopener noreferrer"><span data-ko="바로 가기" data-en="Open">바로 가기</span> <span aria-hidden="true">→</span></a>
     </div>
   </div>
@@ -1246,6 +1358,7 @@ main{max-width:1220px;margin:0 auto;padding:0 14px 44px}
     <p class="csum">만화 배경 6장 + 투명 소품 28종 PNG</p>
     <span class="env env-unknown" data-ko="판매처 확인" data-en="Check seller">판매처 확인</span>
     <div class="cfoot">
+      <a class="seclink" href="security.html" aria-label="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-ko="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-en="Security check — 0 external sends from this site, SHA-256 published"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-lock"/></svg><span data-ko="외부 전송 0 · SHA-256" data-en="0 sends · SHA-256">외부 전송 0 · SHA-256</span></a>
       <a class="go" href="https://haruhangaji.doppket.com/l/25d-iso-bg-prop" target="_blank" rel="noopener noreferrer"><span data-ko="바로 가기" data-en="Open">바로 가기</span> <span aria-hidden="true">→</span></a>
     </div>
   </div>
@@ -1261,6 +1374,7 @@ main{max-width:1220px;margin:0 auto;padding:0 14px 44px}
     <p class="csum">투명 PNG 2800px 스티커·다이어리</p>
     <span class="env env-unknown" data-ko="판매처 확인" data-en="Check seller">판매처 확인</span>
     <div class="cfoot">
+      <a class="seclink" href="security.html" aria-label="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-ko="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-en="Security check — 0 external sends from this site, SHA-256 published"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-lock"/></svg><span data-ko="외부 전송 0 · SHA-256" data-en="0 sends · SHA-256">외부 전송 0 · SHA-256</span></a>
       <a class="go" href="https://haruhangaji.doppket.com/l/hapumnyang-clipart-12" target="_blank" rel="noopener noreferrer"><span data-ko="바로 가기" data-en="Open">바로 가기</span> <span aria-hidden="true">→</span></a>
     </div>
   </div>
@@ -1276,6 +1390,7 @@ main{max-width:1220px;margin:0 auto;padding:0 14px 44px}
     <p class="csum">방송 대기 화면 OBS 배경 세트</p>
     <span class="env env-pc" data-ko="PC 권장 · OBS·방송 배경" data-en="PC recommended · OBS/stream">PC 권장 · OBS·방송 배경</span>
     <div class="cfoot">
+      <a class="seclink" href="security.html" aria-label="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-ko="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-en="Security check — 0 external sends from this site, SHA-256 published"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-lock"/></svg><span data-ko="외부 전송 0 · SHA-256" data-en="0 sends · SHA-256">외부 전송 0 · SHA-256</span></a>
       <a class="go" href="https://haruhangaji.doppket.com/l/loop-3scenes-1080p" target="_blank" rel="noopener noreferrer"><span data-ko="바로 가기" data-en="Open">바로 가기</span> <span aria-hidden="true">→</span></a>
     </div>
   </div>
@@ -1291,6 +1406,7 @@ main{max-width:1220px;margin:0 auto;padding:0 14px 44px}
     <p class="csum">한 달 생활비 가계부 엑셀 한 장(잔액 자동)</p>
     <span class="env env-pc" data-ko="PC 권장 · Excel" data-en="PC recommended · Excel">PC 권장 · Excel</span>
     <div class="cfoot">
+      <a class="seclink" href="security.html" aria-label="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-ko="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-en="Security check — 0 external sends from this site, SHA-256 published"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-lock"/></svg><span data-ko="외부 전송 0 · SHA-256" data-en="0 sends · SHA-256">외부 전송 0 · SHA-256</span></a>
       <a class="go" href="https://haruhangaji.doppket.com/l/onemonth-budget" target="_blank" rel="noopener noreferrer"><span data-ko="바로 가기" data-en="Open">바로 가기</span> <span aria-hidden="true">→</span></a>
     </div>
   </div>
@@ -1306,6 +1422,7 @@ main{max-width:1220px;margin:0 auto;padding:0 14px 44px}
     <p class="csum">채널 주제 한 줄이면 고정 카드 1장 + 역할 지시서 4장 (오프라인 HTML)</p>
     <span class="env env-both" data-ko="PC+폰 통합 · 브라우저" data-en="PC + Mobile · Browser">PC+폰 통합 · 브라우저</span>
     <div class="cfoot">
+      <a class="seclink" href="security.html" aria-label="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-ko="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-en="Security check — 0 external sends from this site, SHA-256 published"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-lock"/></svg><span data-ko="외부 전송 0 · SHA-256" data-en="0 sends · SHA-256">외부 전송 0 · SHA-256</span></a>
       <a class="go" href="https://haruhangaji.doppket.com/l/youtube-ai-team-card" target="_blank" rel="noopener noreferrer"><span data-ko="바로 가기" data-en="Open">바로 가기</span> <span aria-hidden="true">→</span></a>
     </div>
   </div>
@@ -1321,6 +1438,7 @@ main{max-width:1220px;margin:0 auto;padding:0 14px 44px}
     <p class="csum">2.5D 등각 배경 6장 · 투명 소품 28종 PNG</p>
     <span class="env env-unknown" data-ko="판매처 확인" data-en="Check seller">판매처 확인</span>
     <div class="cfoot">
+      <a class="seclink" href="security.html" aria-label="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-ko="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-en="Security check — 0 external sends from this site, SHA-256 published"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-lock"/></svg><span data-ko="외부 전송 0 · SHA-256" data-en="0 sends · SHA-256">외부 전송 0 · SHA-256</span></a>
       <a class="go" href="https://www.postype.com/@haruhangaji/post/23920457" target="_blank" rel="noopener noreferrer"><span data-ko="바로 가기" data-en="Open">바로 가기</span> <span aria-hidden="true">→</span></a>
     </div>
   </div>
@@ -1336,6 +1454,7 @@ main{max-width:1220px;margin:0 auto;padding:0 14px 44px}
     <p class="csum">하품냥 사계절 클리파트 투명 PNG 2800px</p>
     <span class="env env-unknown" data-ko="판매처 확인" data-en="Check seller">판매처 확인</span>
     <div class="cfoot">
+      <a class="seclink" href="security.html" aria-label="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-ko="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-en="Security check — 0 external sends from this site, SHA-256 published"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-lock"/></svg><span data-ko="외부 전송 0 · SHA-256" data-en="0 sends · SHA-256">외부 전송 0 · SHA-256</span></a>
       <a class="go" href="https://www.postype.com/@haruhangaji/post/23920358" target="_blank" rel="noopener noreferrer"><span data-ko="바로 가기" data-en="Open">바로 가기</span> <span aria-hidden="true">→</span></a>
     </div>
   </div>
@@ -1351,6 +1470,7 @@ main{max-width:1220px;margin:0 auto;padding:0 14px 44px}
     <p class="csum">한 달 네 장, 열두 달 (PDF 55쪽)</p>
     <span class="env env-both" data-ko="PC+폰 통합 · PDF" data-en="PC + Mobile · PDF">PC+폰 통합 · PDF</span>
     <div class="cfoot">
+      <a class="seclink" href="security.html" aria-label="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-ko="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-en="Security check — 0 external sends from this site, SHA-256 published"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-lock"/></svg><span data-ko="외부 전송 0 · SHA-256" data-en="0 sends · SHA-256">외부 전송 0 · SHA-256</span></a>
       <a class="go" href="https://www.postype.com/@haruhangaji/post/23804484" target="_blank" rel="noopener noreferrer"><span data-ko="바로 가기" data-en="Open">바로 가기</span> <span aria-hidden="true">→</span></a>
     </div>
   </div>
@@ -1366,6 +1486,7 @@ main{max-width:1220px;margin:0 auto;padding:0 14px 44px}
     <p class="csum">견적서·거래명세서·청구서 (한글·엑셀·워드)</p>
     <span class="env env-pc" data-ko="PC 권장 · 한글·Excel" data-en="PC recommended · HWP·Excel">PC 권장 · 한글·Excel</span>
     <div class="cfoot">
+      <a class="seclink" href="security.html" aria-label="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-ko="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-en="Security check — 0 external sends from this site, SHA-256 published"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-lock"/></svg><span data-ko="외부 전송 0 · SHA-256" data-en="0 sends · SHA-256">외부 전송 0 · SHA-256</span></a>
       <a class="go" href="https://www.postype.com/@haruhangaji/post/23804510" target="_blank" rel="noopener noreferrer"><span data-ko="바로 가기" data-en="Open">바로 가기</span> <span aria-hidden="true">→</span></a>
     </div>
   </div>
@@ -1381,6 +1502,7 @@ main{max-width:1220px;margin:0 auto;padding:0 14px 44px}
     <p class="csum">계좌 정보·금액·고객명 가리는 HTML 1개</p>
     <span class="env env-both" data-ko="PC+폰 통합 · 브라우저" data-en="PC + Mobile · Browser">PC+폰 통합 · 브라우저</span>
     <div class="cfoot">
+      <a class="seclink" href="security.html" aria-label="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-ko="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-en="Security check — 0 external sends from this site, SHA-256 published"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-lock"/></svg><span data-ko="외부 전송 0 · SHA-256" data-en="0 sends · SHA-256">외부 전송 0 · SHA-256</span></a>
       <a class="go" href="https://www.postype.com/@haruhangaji/post/23920666" target="_blank" rel="noopener noreferrer"><span data-ko="바로 가기" data-en="Open">바로 가기</span> <span aria-hidden="true">→</span></a>
     </div>
   </div>
@@ -1396,6 +1518,7 @@ main{max-width:1220px;margin:0 auto;padding:0 14px 44px}
     <p class="csum">2026년 귀속 연말정산 간소화 체크리스트, 큰 글씨 22장 (PDF)</p>
     <span class="env env-both" data-ko="PC+폰 통합 · PDF" data-en="PC + Mobile · PDF">PC+폰 통합 · PDF</span>
     <div class="cfoot">
+      <a class="seclink" href="security.html" aria-label="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-ko="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-en="Security check — 0 external sends from this site, SHA-256 published"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-lock"/></svg><span data-ko="외부 전송 0 · SHA-256" data-en="0 sends · SHA-256">외부 전송 0 · SHA-256</span></a>
       <a class="go" href="https://www.postype.com/@haruhangaji/post/23806159" target="_blank" rel="noopener noreferrer"><span data-ko="바로 가기" data-en="Open">바로 가기</span> <span aria-hidden="true">→</span></a>
     </div>
   </div>
@@ -1411,6 +1534,7 @@ main{max-width:1220px;margin:0 auto;padding:0 14px 44px}
     <p class="csum">3D print and CAD tolerance helper with warning decoder (offline HTML)</p>
     <span class="env env-both" data-ko="PC+폰 통합 · 브라우저" data-en="PC + Mobile · Browser">PC+폰 통합 · 브라우저</span>
     <div class="cfoot">
+      <a class="seclink" href="security.html" aria-label="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-ko="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-en="Security check — 0 external sends from this site, SHA-256 published"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-lock"/></svg><span data-ko="외부 전송 0 · SHA-256" data-en="0 sends · SHA-256">외부 전송 0 · SHA-256</span></a>
       <a class="go" href="https://poposugo.gumroad.com/l/3d-cad-tolerance-helper" target="_blank" rel="noopener noreferrer"><span data-ko="바로 가기" data-en="Open">바로 가기</span> <span aria-hidden="true">→</span></a>
     </div>
   </div>
@@ -1426,6 +1550,7 @@ main{max-width:1220px;margin:0 auto;padding:0 14px 44px}
     <p class="csum">AI audit scorecard — paste AI text or tables for a 13-check review (offline HTML)</p>
     <span class="env env-both" data-ko="PC+폰 통합 · 브라우저" data-en="PC + Mobile · Browser">PC+폰 통합 · 브라우저</span>
     <div class="cfoot">
+      <a class="seclink" href="security.html" aria-label="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-ko="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-en="Security check — 0 external sends from this site, SHA-256 published"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-lock"/></svg><span data-ko="외부 전송 0 · SHA-256" data-en="0 sends · SHA-256">외부 전송 0 · SHA-256</span></a>
       <a class="go" href="https://poposugo.gumroad.com/l/ai-audit-scorecard-pack" target="_blank" rel="noopener noreferrer"><span data-ko="바로 가기" data-en="Open">바로 가기</span> <span aria-hidden="true">→</span></a>
     </div>
   </div>
@@ -1441,6 +1566,7 @@ main{max-width:1220px;margin:0 auto;padding:0 14px 44px}
     <p class="csum">5-line call card for AI phone calls (offline HTML)</p>
     <span class="env env-both" data-ko="PC+폰 통합 · 브라우저" data-en="PC + Mobile · Browser">PC+폰 통합 · 브라우저</span>
     <div class="cfoot">
+      <a class="seclink" href="security.html" aria-label="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-ko="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-en="Security check — 0 external sends from this site, SHA-256 published"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-lock"/></svg><span data-ko="외부 전송 0 · SHA-256" data-en="0 sends · SHA-256">외부 전송 0 · SHA-256</span></a>
       <a class="go" href="https://poposugo.gumroad.com/l/ai-call-card-5" target="_blank" rel="noopener noreferrer"><span data-ko="바로 가기" data-en="Open">바로 가기</span> <span aria-hidden="true">→</span></a>
     </div>
   </div>
@@ -1456,6 +1582,7 @@ main{max-width:1220px;margin:0 auto;padding:0 14px 44px}
     <p class="csum">AI code and HTML risk scanner plus fix prompt, 16 rules (offline HTML)</p>
     <span class="env env-both" data-ko="PC+폰 통합 · 브라우저" data-en="PC + Mobile · Browser">PC+폰 통합 · 브라우저</span>
     <div class="cfoot">
+      <a class="seclink" href="security.html" aria-label="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-ko="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-en="Security check — 0 external sends from this site, SHA-256 published"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-lock"/></svg><span data-ko="외부 전송 0 · SHA-256" data-en="0 sends · SHA-256">외부 전송 0 · SHA-256</span></a>
       <a class="go" href="https://poposugo.gumroad.com/l/ai-code-vuln-fixer" target="_blank" rel="noopener noreferrer"><span data-ko="바로 가기" data-en="Open">바로 가기</span> <span aria-hidden="true">→</span></a>
     </div>
   </div>
@@ -1471,6 +1598,7 @@ main{max-width:1220px;margin:0 auto;padding:0 14px 44px}
     <p class="csum">12 checks and 12 disclosure templates (offline HTML)</p>
     <span class="env env-both" data-ko="PC+폰 통합 · 브라우저" data-en="PC + Mobile · Browser">PC+폰 통합 · 브라우저</span>
     <div class="cfoot">
+      <a class="seclink" href="security.html" aria-label="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-ko="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-en="Security check — 0 external sends from this site, SHA-256 published"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-lock"/></svg><span data-ko="외부 전송 0 · SHA-256" data-en="0 sends · SHA-256">외부 전송 0 · SHA-256</span></a>
       <a class="go" href="https://poposugo.gumroad.com/l/ai-label-ad-check" target="_blank" rel="noopener noreferrer"><span data-ko="바로 가기" data-en="Open">바로 가기</span> <span aria-hidden="true">→</span></a>
     </div>
   </div>
@@ -1486,6 +1614,7 @@ main{max-width:1220px;margin:0 auto;padding:0 14px 44px}
     <p class="csum">AI safety 18-check scorecard before you send data to an AI (offline HTML)</p>
     <span class="env env-both" data-ko="PC+폰 통합 · 브라우저" data-en="PC + Mobile · Browser">PC+폰 통합 · 브라우저</span>
     <div class="cfoot">
+      <a class="seclink" href="security.html" aria-label="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-ko="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-en="Security check — 0 external sends from this site, SHA-256 published"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-lock"/></svg><span data-ko="외부 전송 0 · SHA-256" data-en="0 sends · SHA-256">외부 전송 0 · SHA-256</span></a>
       <a class="go" href="https://poposugo.gumroad.com/l/ai-safety-18checks" target="_blank" rel="noopener noreferrer"><span data-ko="바로 가기" data-en="Open">바로 가기</span> <span aria-hidden="true">→</span></a>
     </div>
   </div>
@@ -1501,6 +1630,7 @@ main{max-width:1220px;margin:0 auto;padding:0 14px 44px}
     <p class="csum">paste your chat log and find them (offline HTML)</p>
     <span class="env env-both" data-ko="PC+폰 통합 · 브라우저" data-en="PC + Mobile · Browser">PC+폰 통합 · 브라우저</span>
     <div class="cfoot">
+      <a class="seclink" href="security.html" aria-label="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-ko="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-en="Security check — 0 external sends from this site, SHA-256 published"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-lock"/></svg><span data-ko="외부 전송 0 · SHA-256" data-en="0 sends · SHA-256">외부 전송 0 · SHA-256</span></a>
       <a class="go" href="https://poposugo.gumroad.com/l/ai-token-6checks" target="_blank" rel="noopener noreferrer"><span data-ko="바로 가기" data-en="Open">바로 가기</span> <span aria-hidden="true">→</span></a>
     </div>
   </div>
@@ -1516,6 +1646,7 @@ main{max-width:1220px;margin:0 auto;padding:0 14px 44px}
     <p class="csum">compare old and new AI answers before you switch (offline HTML)</p>
     <span class="env env-both" data-ko="PC+폰 통합 · 브라우저" data-en="PC + Mobile · Browser">PC+폰 통합 · 브라우저</span>
     <div class="cfoot">
+      <a class="seclink" href="security.html" aria-label="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-ko="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-en="Security check — 0 external sends from this site, SHA-256 published"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-lock"/></svg><span data-ko="외부 전송 0 · SHA-256" data-en="0 sends · SHA-256">외부 전송 0 · SHA-256</span></a>
       <a class="go" href="https://poposugo.gumroad.com/l/ai-version-diff" target="_blank" rel="noopener noreferrer"><span data-ko="바로 가기" data-en="Open">바로 가기</span> <span aria-hidden="true">→</span></a>
     </div>
   </div>
@@ -1531,6 +1662,7 @@ main{max-width:1220px;margin:0 auto;padding:0 14px 44px}
     <p class="csum">AI video credit pre-check and shot plan (offline HTML)</p>
     <span class="env env-both" data-ko="PC+폰 통합 · 브라우저" data-en="PC + Mobile · Browser">PC+폰 통합 · 브라우저</span>
     <div class="cfoot">
+      <a class="seclink" href="security.html" aria-label="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-ko="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-en="Security check — 0 external sends from this site, SHA-256 published"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-lock"/></svg><span data-ko="외부 전송 0 · SHA-256" data-en="0 sends · SHA-256">외부 전송 0 · SHA-256</span></a>
       <a class="go" href="https://poposugo.gumroad.com/l/ai-video-credit-precheck" target="_blank" rel="noopener noreferrer"><span data-ko="바로 가기" data-en="Open">바로 가기</span> <span aria-hidden="true">→</span></a>
     </div>
   </div>
@@ -1546,6 +1678,7 @@ main{max-width:1220px;margin:0 auto;padding:0 14px 44px}
     <p class="csum">AI VTuber setup and 2D lip-sync pack (offline HTML)</p>
     <span class="env env-both" data-ko="PC+폰 통합 · 브라우저" data-en="PC + Mobile · Browser">PC+폰 통합 · 브라우저</span>
     <div class="cfoot">
+      <a class="seclink" href="security.html" aria-label="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-ko="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-en="Security check — 0 external sends from this site, SHA-256 published"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-lock"/></svg><span data-ko="외부 전송 0 · SHA-256" data-en="0 sends · SHA-256">외부 전송 0 · SHA-256</span></a>
       <a class="go" href="https://poposugo.gumroad.com/l/ai-vtuber-lipsync-pack" target="_blank" rel="noopener noreferrer"><span data-ko="바로 가기" data-en="Open">바로 가기</span> <span aria-hidden="true">→</span></a>
     </div>
   </div>
@@ -1561,6 +1694,7 @@ main{max-width:1220px;margin:0 auto;padding:0 14px 44px}
     <p class="csum">Cafe and shop 1-photo promo pack (offline HTML)</p>
     <span class="env env-both" data-ko="PC+폰 통합 · 브라우저" data-en="PC + Mobile · Browser">PC+폰 통합 · 브라우저</span>
     <div class="cfoot">
+      <a class="seclink" href="security.html" aria-label="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-ko="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-en="Security check — 0 external sends from this site, SHA-256 published"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-lock"/></svg><span data-ko="외부 전송 0 · SHA-256" data-en="0 sends · SHA-256">외부 전송 0 · SHA-256</span></a>
       <a class="go" href="https://poposugo.gumroad.com/l/cafe-shop-1photo-promo" target="_blank" rel="noopener noreferrer"><span data-ko="바로 가기" data-en="Open">바로 가기</span> <span aria-hidden="true">→</span></a>
     </div>
   </div>
@@ -1576,6 +1710,7 @@ main{max-width:1220px;margin:0 auto;padding:0 14px 44px}
     <p class="csum">12 Wallpapers + 60 Icons</p>
     <span class="env env-mobile" data-ko="폰용 · 배경화면" data-en="Mobile · Wallpaper">폰용 · 배경화면</span>
     <div class="cfoot">
+      <a class="seclink" href="security.html" aria-label="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-ko="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-en="Security check — 0 external sends from this site, SHA-256 published"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-lock"/></svg><span data-ko="외부 전송 0 · SHA-256" data-en="0 sends · SHA-256">외부 전송 0 · SHA-256</span></a>
       <a class="go" href="https://poposugo.gumroad.com/l/calm-phone-wallpapers" target="_blank" rel="noopener noreferrer"><span data-ko="바로 가기" data-en="Open">바로 가기</span> <span aria-hidden="true">→</span></a>
     </div>
   </div>
@@ -1591,6 +1726,7 @@ main{max-width:1220px;margin:0 auto;padding:0 14px 44px}
     <p class="csum">96 PNGs with a clear background</p>
     <span class="env env-unknown" data-ko="판매처 확인" data-en="Check seller">판매처 확인</span>
     <div class="cfoot">
+      <a class="seclink" href="security.html" aria-label="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-ko="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-en="Security check — 0 external sends from this site, SHA-256 published"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-lock"/></svg><span data-ko="외부 전송 0 · SHA-256" data-en="0 sends · SHA-256">외부 전송 0 · SHA-256</span></a>
       <a class="go" href="https://poposugo.gumroad.com/l/comic-parts-pack" target="_blank" rel="noopener noreferrer"><span data-ko="바로 가기" data-en="Open">바로 가기</span> <span aria-hidden="true">→</span></a>
     </div>
   </div>
@@ -1606,6 +1742,7 @@ main{max-width:1220px;margin:0 auto;padding:0 14px 44px}
     <p class="csum">Free AI router and fallback planner (offline HTML)</p>
     <span class="env env-both" data-ko="PC+폰 통합 · 브라우저" data-en="PC + Mobile · Browser">PC+폰 통합 · 브라우저</span>
     <div class="cfoot">
+      <a class="seclink" href="security.html" aria-label="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-ko="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-en="Security check — 0 external sends from this site, SHA-256 published"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-lock"/></svg><span data-ko="외부 전송 0 · SHA-256" data-en="0 sends · SHA-256">외부 전송 0 · SHA-256</span></a>
       <a class="go" href="https://poposugo.gumroad.com/l/free-ai-router-planner" target="_blank" rel="noopener noreferrer"><span data-ko="바로 가기" data-en="Open">바로 가기</span> <span aria-hidden="true">→</span></a>
     </div>
   </div>
@@ -1621,6 +1758,7 @@ main{max-width:1220px;margin:0 auto;padding:0 14px 44px}
     <p class="csum">Free, limited, paid badge checklist for AI tools (offline HTML)</p>
     <span class="env env-both" data-ko="PC+폰 통합 · 브라우저" data-en="PC + Mobile · Browser">PC+폰 통합 · 브라우저</span>
     <div class="cfoot">
+      <a class="seclink" href="security.html" aria-label="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-ko="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-en="Security check — 0 external sends from this site, SHA-256 published"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-lock"/></svg><span data-ko="외부 전송 0 · SHA-256" data-en="0 sends · SHA-256">외부 전송 0 · SHA-256</span></a>
       <a class="go" href="https://poposugo.gumroad.com/l/free-limit-paid-badge" target="_blank" rel="noopener noreferrer"><span data-ko="바로 가기" data-en="Open">바로 가기</span> <span aria-hidden="true">→</span></a>
     </div>
   </div>
@@ -1636,6 +1774,7 @@ main{max-width:1220px;margin:0 auto;padding:0 14px 44px}
     <p class="csum">Free tool swap helper — a paid tool becomes a free alternative (offline HTML)</p>
     <span class="env env-both" data-ko="PC+폰 통합 · 브라우저" data-en="PC + Mobile · Browser">PC+폰 통합 · 브라우저</span>
     <div class="cfoot">
+      <a class="seclink" href="security.html" aria-label="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-ko="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-en="Security check — 0 external sends from this site, SHA-256 published"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-lock"/></svg><span data-ko="외부 전송 0 · SHA-256" data-en="0 sends · SHA-256">외부 전송 0 · SHA-256</span></a>
       <a class="go" href="https://poposugo.gumroad.com/l/free-tool-swap-helper" target="_blank" rel="noopener noreferrer"><span data-ko="바로 가기" data-en="Open">바로 가기</span> <span aria-hidden="true">→</span></a>
     </div>
   </div>
@@ -1651,6 +1790,7 @@ main{max-width:1220px;margin:0 auto;padding:0 14px 44px}
     <p class="csum">the fields the law asks for</p>
     <span class="env env-pc" data-ko="PC 권장 · Excel" data-en="PC recommended · Excel">PC 권장 · Excel</span>
     <div class="cfoot">
+      <a class="seclink" href="security.html" aria-label="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-ko="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-en="Security check — 0 external sends from this site, SHA-256 published"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-lock"/></svg><span data-ko="외부 전송 0 · SHA-256" data-en="0 sends · SHA-256">외부 전송 0 · SHA-256</span></a>
       <a class="go" href="https://poposugo.gumroad.com/l/gst-invoice-tracker" target="_blank" rel="noopener noreferrer"><span data-ko="바로 가기" data-en="Open">바로 가기</span> <span aria-hidden="true">→</span></a>
     </div>
   </div>
@@ -1666,6 +1806,7 @@ main{max-width:1220px;margin:0 auto;padding:0 14px 44px}
     <p class="csum">through the Korean seasons (PNG, clear background)</p>
     <span class="env env-unknown" data-ko="판매처 확인" data-en="Check seller">판매처 확인</span>
     <div class="cfoot">
+      <a class="seclink" href="security.html" aria-label="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-ko="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-en="Security check — 0 external sends from this site, SHA-256 published"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-lock"/></svg><span data-ko="외부 전송 0 · SHA-256" data-en="0 sends · SHA-256">외부 전송 0 · SHA-256</span></a>
       <a class="go" href="https://poposugo.gumroad.com/l/rdbgk" target="_blank" rel="noopener noreferrer"><span data-ko="바로 가기" data-en="Open">바로 가기</span> <span aria-hidden="true">→</span></a>
     </div>
   </div>
@@ -1681,6 +1822,7 @@ main{max-width:1220px;margin:0 auto;padding:0 14px 44px}
     <p class="csum">one Excel file</p>
     <span class="env env-pc" data-ko="PC 권장 · Excel" data-en="PC recommended · Excel">PC 권장 · Excel</span>
     <div class="cfoot">
+      <a class="seclink" href="security.html" aria-label="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-ko="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-en="Security check — 0 external sends from this site, SHA-256 published"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-lock"/></svg><span data-ko="외부 전송 0 · SHA-256" data-en="0 sends · SHA-256">외부 전송 0 · SHA-256</span></a>
       <a class="go" href="https://poposugo.gumroad.com/l/freelance-invoice-tax-tracker" target="_blank" rel="noopener noreferrer"><span data-ko="바로 가기" data-en="Open">바로 가기</span> <span aria-hidden="true">→</span></a>
     </div>
   </div>
@@ -1696,6 +1838,7 @@ main{max-width:1220px;margin:0 auto;padding:0 14px 44px}
     <p class="csum">paste one in and it sits right (PNG)</p>
     <span class="env env-unknown" data-ko="판매처 확인" data-en="Check seller">판매처 확인</span>
     <div class="cfoot">
+      <a class="seclink" href="security.html" aria-label="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-ko="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-en="Security check — 0 external sends from this site, SHA-256 published"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-lock"/></svg><span data-ko="외부 전송 0 · SHA-256" data-en="0 sends · SHA-256">외부 전송 0 · SHA-256</span></a>
       <a class="go" href="https://poposugo.gumroad.com/l/comic-rooms-and-props" target="_blank" rel="noopener noreferrer"><span data-ko="바로 가기" data-en="Open">바로 가기</span> <span aria-hidden="true">→</span></a>
     </div>
   </div>
@@ -1711,6 +1854,7 @@ main{max-width:1220px;margin:0 auto;padding:0 14px 44px}
     <p class="csum">A Hex-Grid Roguelite Deck-Builder (Web App)</p>
     <span class="env env-both" data-ko="PC+폰 통합 · 브라우저" data-en="PC + Mobile · Browser">PC+폰 통합 · 브라우저</span>
     <div class="cfoot">
+      <a class="seclink" href="security.html" aria-label="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-ko="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-en="Security check — 0 external sends from this site, SHA-256 published"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-lock"/></svg><span data-ko="외부 전송 0 · SHA-256" data-en="0 sends · SHA-256">외부 전송 0 · SHA-256</span></a>
       <a class="go" href="https://poposugo.gumroad.com/l/kernel-crown" target="_blank" rel="noopener noreferrer"><span data-ko="바로 가기" data-en="Open">바로 가기</span> <span aria-hidden="true">→</span></a>
     </div>
   </div>
@@ -1726,6 +1870,7 @@ main{max-width:1220px;margin:0 auto;padding:0 14px 44px}
     <p class="csum">Offline HTML that hides Korean resident numbers, bank accounts and won amounts before you send a contract</p>
     <span class="env env-both" data-ko="PC+폰 통합 · 브라우저" data-en="PC + Mobile · Browser">PC+폰 통합 · 브라우저</span>
     <div class="cfoot">
+      <a class="seclink" href="security.html" aria-label="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-ko="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-en="Security check — 0 external sends from this site, SHA-256 published"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-lock"/></svg><span data-ko="외부 전송 0 · SHA-256" data-en="0 sends · SHA-256">외부 전송 0 · SHA-256</span></a>
       <a class="go" href="https://poposugo.gumroad.com/l/korean-contract-redactor" target="_blank" rel="noopener noreferrer"><span data-ko="바로 가기" data-en="Open">바로 가기</span> <span aria-hidden="true">→</span></a>
     </div>
   </div>
@@ -1741,6 +1886,7 @@ main{max-width:1220px;margin:0 auto;padding:0 14px 44px}
     <p class="csum">10 checks and a short written report in 2 business days</p>
     <span class="env env-pc" data-ko="PC 권장 · 로봇 데이터" data-en="PC recommended · Robot data">PC 권장 · 로봇 데이터</span>
     <div class="cfoot">
+      <a class="seclink" href="security.html" aria-label="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-ko="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-en="Security check — 0 external sends from this site, SHA-256 published"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-lock"/></svg><span data-ko="외부 전송 0 · SHA-256" data-en="0 sends · SHA-256">외부 전송 0 · SHA-256</span></a>
       <a class="go" href="https://poposugo.gumroad.com/l/robot-data-check" target="_blank" rel="noopener noreferrer"><span data-ko="바로 가기" data-en="Open">바로 가기</span> <span aria-hidden="true">→</span></a>
     </div>
   </div>
@@ -1756,6 +1902,7 @@ main{max-width:1220px;margin:0 auto;padding:0 14px 44px}
     <p class="csum">pick your specs, get a fit table (offline HTML)</p>
     <span class="env env-both" data-ko="PC+폰 통합 · 브라우저" data-en="PC + Mobile · Browser">PC+폰 통합 · 브라우저</span>
     <div class="cfoot">
+      <a class="seclink" href="security.html" aria-label="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-ko="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-en="Security check — 0 external sends from this site, SHA-256 published"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-lock"/></svg><span data-ko="외부 전송 0 · SHA-256" data-en="0 sends · SHA-256">외부 전송 0 · SHA-256</span></a>
       <a class="go" href="https://poposugo.gumroad.com/l/local-ai-fit-table" target="_blank" rel="noopener noreferrer"><span data-ko="바로 가기" data-en="Open">바로 가기</span> <span aria-hidden="true">→</span></a>
     </div>
   </div>
@@ -1771,6 +1918,7 @@ main{max-width:1220px;margin:0 auto;padding:0 14px 44px}
     <p class="csum">silent background video for your stream</p>
     <span class="env env-pc" data-ko="PC 권장 · OBS·방송 배경" data-en="PC recommended · OBS/stream">PC 권장 · OBS·방송 배경</span>
     <div class="cfoot">
+      <a class="seclink" href="security.html" aria-label="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-ko="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-en="Security check — 0 external sends from this site, SHA-256 published"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-lock"/></svg><span data-ko="외부 전송 0 · SHA-256" data-en="0 sends · SHA-256">외부 전송 0 · SHA-256</span></a>
       <a class="go" href="https://poposugo.gumroad.com/l/quiet-loop-scenes" target="_blank" rel="noopener noreferrer"><span data-ko="바로 가기" data-en="Open">바로 가기</span> <span aria-hidden="true">→</span></a>
     </div>
   </div>
@@ -1786,6 +1934,7 @@ main{max-width:1220px;margin:0 auto;padding:0 14px 44px}
     <p class="csum">tap a date and it jumps to that week (PDF, US Letter)</p>
     <span class="env env-both" data-ko="PC+폰 통합 · PDF" data-en="PC + Mobile · PDF">PC+폰 통합 · PDF</span>
     <div class="cfoot">
+      <a class="seclink" href="security.html" aria-label="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-ko="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-en="Security check — 0 external sends from this site, SHA-256 published"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-lock"/></svg><span data-ko="외부 전송 0 · SHA-256" data-en="0 sends · SHA-256">외부 전송 0 · SHA-256</span></a>
       <a class="go" href="https://poposugo.gumroad.com/l/2027-digital-planner" target="_blank" rel="noopener noreferrer"><span data-ko="바로 가기" data-en="Open">바로 가기</span> <span aria-hidden="true">→</span></a>
     </div>
   </div>
@@ -1801,6 +1950,7 @@ main{max-width:1220px;margin:0 auto;padding:0 14px 44px}
     <p class="csum">script check, voice pacing &amp; scene sheet (offline HTML)</p>
     <span class="env env-both" data-ko="PC+폰 통합 · 브라우저" data-en="PC + Mobile · Browser">PC+폰 통합 · 브라우저</span>
     <div class="cfoot">
+      <a class="seclink" href="security.html" aria-label="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-ko="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-en="Security check — 0 external sends from this site, SHA-256 published"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-lock"/></svg><span data-ko="외부 전송 0 · SHA-256" data-en="0 sends · SHA-256">외부 전송 0 · SHA-256</span></a>
       <a class="go" href="https://poposugo.gumroad.com/l/shorts-allinone-kit" target="_blank" rel="noopener noreferrer"><span data-ko="바로 가기" data-en="Open">바로 가기</span> <span aria-hidden="true">→</span></a>
     </div>
   </div>
@@ -1816,6 +1966,7 @@ main{max-width:1220px;margin:0 auto;padding:0 14px 44px}
     <p class="csum">one topic line, 8 or 10 cuts, 10 automatic checks (offline HTML)</p>
     <span class="env env-both" data-ko="PC+폰 통합 · 브라우저" data-en="PC + Mobile · Browser">PC+폰 통합 · 브라우저</span>
     <div class="cfoot">
+      <a class="seclink" href="security.html" aria-label="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-ko="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-en="Security check — 0 external sends from this site, SHA-256 published"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-lock"/></svg><span data-ko="외부 전송 0 · SHA-256" data-en="0 sends · SHA-256">외부 전송 0 · SHA-256</span></a>
       <a class="go" href="https://poposugo.gumroad.com/l/shorts-scene-sheet" target="_blank" rel="noopener noreferrer"><span data-ko="바로 가기" data-en="Open">바로 가기</span> <span aria-hidden="true">→</span></a>
     </div>
   </div>
@@ -1831,6 +1982,7 @@ main{max-width:1220px;margin:0 auto;padding:0 14px 44px}
     <p class="csum">20 Sound Effects + 2 Loops (48 kHz WAV + MP3)</p>
     <span class="env env-unknown" data-ko="판매처 확인" data-en="Check seller">판매처 확인</span>
     <div class="cfoot">
+      <a class="seclink" href="security.html" aria-label="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-ko="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-en="Security check — 0 external sends from this site, SHA-256 published"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-lock"/></svg><span data-ko="외부 전송 0 · SHA-256" data-en="0 sends · SHA-256">외부 전송 0 · SHA-256</span></a>
       <a class="go" href="https://poposugo.gumroad.com/l/shorts-sfx-starter-pack" target="_blank" rel="noopener noreferrer"><span data-ko="바로 가기" data-en="Open">바로 가기</span> <span aria-hidden="true">→</span></a>
     </div>
   </div>
@@ -1846,6 +1998,7 @@ main{max-width:1220px;margin:0 auto;padding:0 14px 44px}
     <p class="csum">A Cozy Night-Garden Brick Breaker (Web App)</p>
     <span class="env env-both" data-ko="PC+폰 통합 · 브라우저" data-en="PC + Mobile · Browser">PC+폰 통합 · 브라우저</span>
     <div class="cfoot">
+      <a class="seclink" href="security.html" aria-label="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-ko="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-en="Security check — 0 external sends from this site, SHA-256 published"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-lock"/></svg><span data-ko="외부 전송 0 · SHA-256" data-en="0 sends · SHA-256">외부 전송 0 · SHA-256</span></a>
       <a class="go" href="https://poposugo.gumroad.com/l/starlight-garden" target="_blank" rel="noopener noreferrer"><span data-ko="바로 가기" data-en="Open">바로 가기</span> <span aria-hidden="true">→</span></a>
     </div>
   </div>
@@ -1861,6 +2014,7 @@ main{max-width:1220px;margin:0 auto;padding:0 14px 44px}
     <p class="csum">5 talk-killing patterns to opening line card (offline HTML)</p>
     <span class="env env-both" data-ko="PC+폰 통합 · 브라우저" data-en="PC + Mobile · Browser">PC+폰 통합 · 브라우저</span>
     <div class="cfoot">
+      <a class="seclink" href="security.html" aria-label="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-ko="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-en="Security check — 0 external sends from this site, SHA-256 published"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-lock"/></svg><span data-ko="외부 전송 0 · SHA-256" data-en="0 sends · SHA-256">외부 전송 0 · SHA-256</span></a>
       <a class="go" href="https://poposugo.gumroad.com/l/talk-5pattern-opener-cards" target="_blank" rel="noopener noreferrer"><span data-ko="바로 가기" data-en="Open">바로 가기</span> <span aria-hidden="true">→</span></a>
     </div>
   </div>
@@ -1876,6 +2030,7 @@ main{max-width:1220px;margin:0 auto;padding:0 14px 44px}
     <p class="csum">Speech block 3-type to 3-fix card (offline HTML)</p>
     <span class="env env-both" data-ko="PC+폰 통합 · 브라우저" data-en="PC + Mobile · Browser">PC+폰 통합 · 브라우저</span>
     <div class="cfoot">
+      <a class="seclink" href="security.html" aria-label="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-ko="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-en="Security check — 0 external sends from this site, SHA-256 published"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-lock"/></svg><span data-ko="외부 전송 0 · SHA-256" data-en="0 sends · SHA-256">외부 전송 0 · SHA-256</span></a>
       <a class="go" href="https://poposugo.gumroad.com/l/talk-block-3-cards" target="_blank" rel="noopener noreferrer"><span data-ko="바로 가기" data-en="Open">바로 가기</span> <span aria-hidden="true">→</span></a>
     </div>
   </div>
@@ -1891,6 +2046,7 @@ main{max-width:1220px;margin:0 auto;padding:0 14px 44px}
     <p class="csum">Task brief 7-slot checker before you hand work to an AI (offline HTML)</p>
     <span class="env env-both" data-ko="PC+폰 통합 · 브라우저" data-en="PC + Mobile · Browser">PC+폰 통합 · 브라우저</span>
     <div class="cfoot">
+      <a class="seclink" href="security.html" aria-label="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-ko="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-en="Security check — 0 external sends from this site, SHA-256 published"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-lock"/></svg><span data-ko="외부 전송 0 · SHA-256" data-en="0 sends · SHA-256">외부 전송 0 · SHA-256</span></a>
       <a class="go" href="https://poposugo.gumroad.com/l/task-brief-7-slots" target="_blank" rel="noopener noreferrer"><span data-ko="바로 가기" data-en="Open">바로 가기</span> <span aria-hidden="true">→</span></a>
     </div>
   </div>
@@ -1906,6 +2062,7 @@ main{max-width:1220px;margin:0 auto;padding:0 14px 44px}
     <p class="csum">한 권 정리 (전자책)</p>
     <span class="env env-both" data-ko="PC+폰 통합 · ePub" data-en="PC + Mobile · ePub">PC+폰 통합 · ePub</span>
     <div class="cfoot">
+      <a class="seclink" href="security.html" aria-label="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-ko="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-en="Security check — 0 external sends from this site, SHA-256 published"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-lock"/></svg><span data-ko="외부 전송 0 · SHA-256" data-en="0 sends · SHA-256">외부 전송 0 · SHA-256</span></a>
       <a class="go" href="https://poposugo.gumroad.com/l/ttego-sseugo-naeneun-seoryu" target="_blank" rel="noopener noreferrer"><span data-ko="바로 가기" data-en="Open">바로 가기</span> <span aria-hidden="true">→</span></a>
     </div>
   </div>
@@ -1921,6 +2078,7 @@ main{max-width:1220px;margin:0 auto;padding:0 14px 44px}
     <p class="csum">turn a link dump into one sorted CSV table (offline HTML)</p>
     <span class="env env-both" data-ko="PC+폰 통합 · 브라우저" data-en="PC + Mobile · Browser">PC+폰 통합 · 브라우저</span>
     <div class="cfoot">
+      <a class="seclink" href="security.html" aria-label="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-ko="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-en="Security check — 0 external sends from this site, SHA-256 published"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-lock"/></svg><span data-ko="외부 전송 0 · SHA-256" data-en="0 sends · SHA-256">외부 전송 0 · SHA-256</span></a>
       <a class="go" href="https://poposugo.gumroad.com/l/youtube-link-ledger" target="_blank" rel="noopener noreferrer"><span data-ko="바로 가기" data-en="Open">바로 가기</span> <span aria-hidden="true">→</span></a>
     </div>
   </div>
@@ -1936,6 +2094,7 @@ main{max-width:1220px;margin:0 auto;padding:0 14px 44px}
     <p class="csum">Zero-cost 24h automation planner (offline HTML)</p>
     <span class="env env-both" data-ko="PC+폰 통합 · 브라우저" data-en="PC + Mobile · Browser">PC+폰 통합 · 브라우저</span>
     <div class="cfoot">
+      <a class="seclink" href="security.html" aria-label="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-ko="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-en="Security check — 0 external sends from this site, SHA-256 published"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-lock"/></svg><span data-ko="외부 전송 0 · SHA-256" data-en="0 sends · SHA-256">외부 전송 0 · SHA-256</span></a>
       <a class="go" href="https://poposugo.gumroad.com/l/zero-cost-24h-automation" target="_blank" rel="noopener noreferrer"><span data-ko="바로 가기" data-en="Open">바로 가기</span> <span aria-hidden="true">→</span></a>
     </div>
   </div>
@@ -1951,6 +2110,7 @@ main{max-width:1220px;margin:0 auto;padding:0 14px 44px}
     <p class="csum">SafeSave, Shop &amp; Leaderboard (Luau Kit)</p>
     <span class="env env-pc" data-ko="PC 권장 · Roblox Studio" data-en="PC recommended · Roblox Studio">PC 권장 · Roblox Studio</span>
     <div class="cfoot">
+      <a class="seclink" href="security.html" aria-label="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-ko="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-en="Security check — 0 external sends from this site, SHA-256 published"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-lock"/></svg><span data-ko="외부 전송 0 · SHA-256" data-en="0 sends · SHA-256">외부 전송 0 · SHA-256</span></a>
       <a class="go" href="https://haruhangaji.itch.io/roblox-starter-core-luau-kit" target="_blank" rel="noopener noreferrer"><span data-ko="바로 가기" data-en="Open">바로 가기</span> <span aria-hidden="true">→</span></a>
     </div>
   </div>
@@ -1966,6 +2126,7 @@ main{max-width:1220px;margin:0 auto;padding:0 14px 44px}
     <p class="csum">20 Sound Effects + 2 Loops (48 kHz WAV + MP3)</p>
     <span class="env env-unknown" data-ko="판매처 확인" data-en="Check seller">판매처 확인</span>
     <div class="cfoot">
+      <a class="seclink" href="security.html" aria-label="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-ko="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-en="Security check — 0 external sends from this site, SHA-256 published"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-lock"/></svg><span data-ko="외부 전송 0 · SHA-256" data-en="0 sends · SHA-256">외부 전송 0 · SHA-256</span></a>
       <a class="go" href="https://haruhangaji.itch.io/shorts-sfx-starter-pack" target="_blank" rel="noopener noreferrer"><span data-ko="바로 가기" data-en="Open">바로 가기</span> <span aria-hidden="true">→</span></a>
     </div>
   </div>
@@ -1981,6 +2142,7 @@ main{max-width:1220px;margin:0 auto;padding:0 14px 44px}
     <p class="csum">US, EU and India (3 Excel files)</p>
     <span class="env env-pc" data-ko="PC 권장 · Excel" data-en="PC recommended · Excel">PC 권장 · Excel</span>
     <div class="cfoot">
+      <a class="seclink" href="security.html" aria-label="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-ko="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-en="Security check — 0 external sends from this site, SHA-256 published"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-lock"/></svg><span data-ko="외부 전송 0 · SHA-256" data-en="0 sends · SHA-256">외부 전송 0 · SHA-256</span></a>
       <a class="go" href="https://payhip.com/b/rcxU6" target="_blank" rel="noopener noreferrer"><span data-ko="바로 가기" data-en="Open">바로 가기</span> <span aria-hidden="true">→</span></a>
     </div>
   </div>
@@ -1996,6 +2158,7 @@ main{max-width:1220px;margin:0 auto;padding:0 14px 44px}
     <p class="csum">one white cat through the Korean seasons (PNG, clear background)</p>
     <span class="env env-unknown" data-ko="판매처 확인" data-en="Check seller">판매처 확인</span>
     <div class="cfoot">
+      <a class="seclink" href="security.html" aria-label="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-ko="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-en="Security check — 0 external sends from this site, SHA-256 published"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-lock"/></svg><span data-ko="외부 전송 0 · SHA-256" data-en="0 sends · SHA-256">외부 전송 0 · SHA-256</span></a>
       <a class="go" href="https://payhip.com/b/TBfos" target="_blank" rel="noopener noreferrer"><span data-ko="바로 가기" data-en="Open">바로 가기</span> <span aria-hidden="true">→</span></a>
     </div>
   </div>
@@ -2011,6 +2174,7 @@ main{max-width:1220px;margin:0 auto;padding:0 14px 44px}
     <p class="csum">6 rooms and 28 things to put in them</p>
     <span class="env env-unknown" data-ko="판매처 확인" data-en="Check seller">판매처 확인</span>
     <div class="cfoot">
+      <a class="seclink" href="security.html" aria-label="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-ko="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-en="Security check — 0 external sends from this site, SHA-256 published"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-lock"/></svg><span data-ko="외부 전송 0 · SHA-256" data-en="0 sends · SHA-256">외부 전송 0 · SHA-256</span></a>
       <a class="go" href="https://payhip.com/b/PC1w9" target="_blank" rel="noopener noreferrer"><span data-ko="바로 가기" data-en="Open">바로 가기</span> <span aria-hidden="true">→</span></a>
     </div>
   </div>
@@ -2026,6 +2190,7 @@ main{max-width:1220px;margin:0 auto;padding:0 14px 44px}
     <p class="csum">LeRobot v2.1 or v3.0, 10 checks, a short written report</p>
     <span class="env env-pc" data-ko="PC 권장 · 로봇 데이터" data-en="PC recommended · Robot data">PC 권장 · 로봇 데이터</span>
     <div class="cfoot">
+      <a class="seclink" href="security.html" aria-label="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-ko="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-en="Security check — 0 external sends from this site, SHA-256 published"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-lock"/></svg><span data-ko="외부 전송 0 · SHA-256" data-en="0 sends · SHA-256">외부 전송 0 · SHA-256</span></a>
       <a class="go" href="https://payhip.com/b/9E0qu" target="_blank" rel="noopener noreferrer"><span data-ko="바로 가기" data-en="Open">바로 가기</span> <span aria-hidden="true">→</span></a>
     </div>
   </div>
@@ -2041,6 +2206,7 @@ main{max-width:1220px;margin:0 auto;padding:0 14px 44px}
     <p class="csum">background video for your stream</p>
     <span class="env env-pc" data-ko="PC 권장 · OBS·방송 배경" data-en="PC recommended · OBS/stream">PC 권장 · OBS·방송 배경</span>
     <div class="cfoot">
+      <a class="seclink" href="security.html" aria-label="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-ko="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-en="Security check — 0 external sends from this site, SHA-256 published"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-lock"/></svg><span data-ko="외부 전송 0 · SHA-256" data-en="0 sends · SHA-256">외부 전송 0 · SHA-256</span></a>
       <a class="go" href="https://payhip.com/b/TuG6b" target="_blank" rel="noopener noreferrer"><span data-ko="바로 가기" data-en="Open">바로 가기</span> <span aria-hidden="true">→</span></a>
     </div>
   </div>
@@ -2056,6 +2222,7 @@ main{max-width:1220px;margin:0 auto;padding:0 14px 44px}
     <p class="csum">日付をタップするとその週へ飛ぶ、A4のPDF手帳</p>
     <span class="env env-both" data-ko="PC+폰 통합 · PDF" data-en="PC + Mobile · PDF">PC+폰 통합 · PDF</span>
     <div class="cfoot">
+      <a class="seclink" href="security.html" aria-label="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-ko="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-en="Security check — 0 external sends from this site, SHA-256 published"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-lock"/></svg><span data-ko="외부 전송 0 · SHA-256" data-en="0 sends · SHA-256">외부 전송 0 · SHA-256</span></a>
       <a class="go" href="https://payhip.com/b/5Tb8Y" target="_blank" rel="noopener noreferrer"><span data-ko="바로 가기" data-en="Open">바로 가기</span> <span aria-hidden="true">→</span></a>
     </div>
   </div>
@@ -2071,6 +2238,7 @@ main{max-width:1220px;margin:0 auto;padding:0 14px 44px}
     <p class="csum">hide the bank account, the amounts and the client&#x27;s name</p>
     <span class="env env-both" data-ko="PC+폰 통합 · 브라우저" data-en="PC + Mobile · Browser">PC+폰 통합 · 브라우저</span>
     <div class="cfoot">
+      <a class="seclink" href="security.html" aria-label="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-ko="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-en="Security check — 0 external sends from this site, SHA-256 published"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-lock"/></svg><span data-ko="외부 전송 0 · SHA-256" data-en="0 sends · SHA-256">외부 전송 0 · SHA-256</span></a>
       <a class="go" href="https://payhip.com/b/XSvJh" target="_blank" rel="noopener noreferrer"><span data-ko="바로 가기" data-en="Open">바로 가기</span> <span aria-hidden="true">→</span></a>
     </div>
   </div>
@@ -2086,6 +2254,7 @@ main{max-width:1220px;margin:0 auto;padding:0 14px 44px}
     <p class="csum">save, shop and high-score board, ready to use</p>
     <span class="env env-pc" data-ko="PC 권장 · Roblox Studio" data-en="PC recommended · Roblox Studio">PC 권장 · Roblox Studio</span>
     <div class="cfoot">
+      <a class="seclink" href="security.html" aria-label="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-ko="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-en="Security check — 0 external sends from this site, SHA-256 published"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-lock"/></svg><span data-ko="외부 전송 0 · SHA-256" data-en="0 sends · SHA-256">외부 전송 0 · SHA-256</span></a>
       <a class="go" href="https://payhip.com/b/OW7Cx" target="_blank" rel="noopener noreferrer"><span data-ko="바로 가기" data-en="Open">바로 가기</span> <span aria-hidden="true">→</span></a>
     </div>
   </div>
@@ -2101,6 +2270,7 @@ main{max-width:1220px;margin:0 auto;padding:0 14px 44px}
     <p class="csum">部屋と街6点＋小物28点、同じ角度で置くだけ</p>
     <span class="env env-unknown" data-ko="판매처 확인" data-en="Check seller">판매처 확인</span>
     <div class="cfoot">
+      <a class="seclink" href="security.html" aria-label="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-ko="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-en="Security check — 0 external sends from this site, SHA-256 published"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-lock"/></svg><span data-ko="외부 전송 0 · SHA-256" data-en="0 sends · SHA-256">외부 전송 0 · SHA-256</span></a>
       <a class="go" href="https://haruhangaji.booth.pm/items/9330856" target="_blank" rel="noopener noreferrer"><span data-ko="바로 가기" data-en="Open">바로 가기</span> <span aria-hidden="true">→</span></a>
     </div>
   </div>
@@ -2116,6 +2286,7 @@ main{max-width:1220px;margin:0 auto;padding:0 14px 44px}
     <p class="csum">雨の夜の机・夜明け前の窓辺・暖炉のそば（音なし）</p>
     <span class="env env-pc" data-ko="PC 권장 · OBS·방송 배경" data-en="PC recommended · OBS/stream">PC 권장 · OBS·방송 배경</span>
     <div class="cfoot">
+      <a class="seclink" href="security.html" aria-label="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-ko="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-en="Security check — 0 external sends from this site, SHA-256 published"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-lock"/></svg><span data-ko="외부 전송 0 · SHA-256" data-en="0 sends · SHA-256">외부 전송 0 · SHA-256</span></a>
       <a class="go" href="https://haruhangaji.booth.pm/items/9416801" target="_blank" rel="noopener noreferrer"><span data-ko="바로 가기" data-en="Open">바로 가기</span> <span aria-hidden="true">→</span></a>
     </div>
   </div>
@@ -2131,6 +2302,7 @@ main{max-width:1220px;margin:0 auto;padding:0 14px 44px}
     <p class="csum">ダーク・モノ・冬</p>
     <span class="env env-mobile" data-ko="폰용 · 배경화면" data-en="Mobile · Wallpaper">폰용 · 배경화면</span>
     <div class="cfoot">
+      <a class="seclink" href="security.html" aria-label="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-ko="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-en="Security check — 0 external sends from this site, SHA-256 published"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-lock"/></svg><span data-ko="외부 전송 0 · SHA-256" data-en="0 sends · SHA-256">외부 전송 0 · SHA-256</span></a>
       <a class="go" href="https://haruhangaji.booth.pm/items/9320893" target="_blank" rel="noopener noreferrer"><span data-ko="바로 가기" data-en="Open">바로 가기</span> <span aria-hidden="true">→</span></a>
     </div>
   </div>
@@ -2146,6 +2318,7 @@ main{max-width:1220px;margin:0 auto;padding:0 14px 44px}
     <p class="csum">コマ割り16種・吹き出し18種・効果線14種</p>
     <span class="env env-unknown" data-ko="판매처 확인" data-en="Check seller">판매처 확인</span>
     <div class="cfoot">
+      <a class="seclink" href="security.html" aria-label="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-ko="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-en="Security check — 0 external sends from this site, SHA-256 published"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-lock"/></svg><span data-ko="외부 전송 0 · SHA-256" data-en="0 sends · SHA-256">외부 전송 0 · SHA-256</span></a>
       <a class="go" href="https://haruhangaji.booth.pm/items/9327384" target="_blank" rel="noopener noreferrer"><span data-ko="바로 가기" data-en="Open">바로 가기</span> <span aria-hidden="true">→</span></a>
     </div>
   </div>
@@ -2161,6 +2334,7 @@ main{max-width:1220px;margin:0 auto;padding:0 14px 44px}
     <p class="csum">繰り返す14秒の動画（待機画面・作業用背景に）</p>
     <span class="env env-pc" data-ko="PC 권장 · OBS·방송 배경" data-en="PC recommended · OBS/stream">PC 권장 · OBS·방송 배경</span>
     <div class="cfoot">
+      <a class="seclink" href="security.html" aria-label="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-ko="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-en="Security check — 0 external sends from this site, SHA-256 published"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-lock"/></svg><span data-ko="외부 전송 0 · SHA-256" data-en="0 sends · SHA-256">외부 전송 0 · SHA-256</span></a>
       <a class="go" href="https://haruhangaji.booth.pm/items/9372311" target="_blank" rel="noopener noreferrer"><span data-ko="바로 가기" data-en="Open">바로 가기</span> <span aria-hidden="true">→</span></a>
     </div>
   </div>
@@ -2176,6 +2350,7 @@ main{max-width:1220px;margin:0 auto;padding:0 14px 44px}
     <p class="csum">表情6・季節5・ハート</p>
     <span class="env env-unknown" data-ko="판매처 확인" data-en="Check seller">판매처 확인</span>
     <div class="cfoot">
+      <a class="seclink" href="security.html" aria-label="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-ko="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-en="Security check — 0 external sends from this site, SHA-256 published"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-lock"/></svg><span data-ko="외부 전송 0 · SHA-256" data-en="0 sends · SHA-256">외부 전송 0 · SHA-256</span></a>
       <a class="go" href="https://haruhangaji.booth.pm/items/9346066" target="_blank" rel="noopener noreferrer"><span data-ko="바로 가기" data-en="Open">바로 가기</span> <span aria-hidden="true">→</span></a>
     </div>
   </div>
@@ -2191,6 +2366,7 @@ main{max-width:1220px;margin:0 auto;padding:0 14px 44px}
     <p class="csum">品目と単価を入れるだけで、消費税・源泉徴収・未入金まで自動</p>
     <span class="env env-pc" data-ko="PC 권장 · Excel" data-en="PC recommended · Excel">PC 권장 · Excel</span>
     <div class="cfoot">
+      <a class="seclink" href="security.html" aria-label="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-ko="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-en="Security check — 0 external sends from this site, SHA-256 published"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-lock"/></svg><span data-ko="외부 전송 0 · SHA-256" data-en="0 sends · SHA-256">외부 전송 0 · SHA-256</span></a>
       <a class="go" href="https://haruhangaji.booth.pm/items/9315514" target="_blank" rel="noopener noreferrer"><span data-ko="바로 가기" data-en="Open">바로 가기</span> <span aria-hidden="true">→</span></a>
     </div>
   </div>
@@ -2206,6 +2382,7 @@ main{max-width:1220px;margin:0 auto;padding:0 14px 44px}
     <p class="csum">日付をタップするとその週へ飛ぶ、A4 60ページ</p>
     <span class="env env-both" data-ko="PC+폰 통합 · PDF" data-en="PC + Mobile · PDF">PC+폰 통합 · PDF</span>
     <div class="cfoot">
+      <a class="seclink" href="security.html" aria-label="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-ko="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-en="Security check — 0 external sends from this site, SHA-256 published"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-lock"/></svg><span data-ko="외부 전송 0 · SHA-256" data-en="0 sends · SHA-256">외부 전송 0 · SHA-256</span></a>
       <a class="go" href="https://haruhangaji.booth.pm/items/9314226" target="_blank" rel="noopener noreferrer"><span data-ko="바로 가기" data-en="Open">바로 가기</span> <span aria-hidden="true">→</span></a>
     </div>
   </div>
@@ -2221,6 +2398,7 @@ main{max-width:1220px;margin:0 auto;padding:0 14px 44px}
     <p class="csum">夜でもまぶしくない暗い配色、A4 60ページ</p>
     <span class="env env-both" data-ko="PC+폰 통합 · PDF" data-en="PC + Mobile · PDF">PC+폰 통합 · PDF</span>
     <div class="cfoot">
+      <a class="seclink" href="security.html" aria-label="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-ko="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-en="Security check — 0 external sends from this site, SHA-256 published"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-lock"/></svg><span data-ko="외부 전송 0 · SHA-256" data-en="0 sends · SHA-256">외부 전송 0 · SHA-256</span></a>
       <a class="go" href="https://haruhangaji.booth.pm/items/9318340" target="_blank" rel="noopener noreferrer"><span data-ko="바로 가기" data-en="Open">바로 가기</span> <span aria-hidden="true">→</span></a>
     </div>
   </div>
@@ -2236,6 +2414,7 @@ main{max-width:1220px;margin:0 auto;padding:0 14px 44px}
     <p class="csum">白黒で印刷、インク代も節約</p>
     <span class="env env-both" data-ko="PC+폰 통합 · PDF" data-en="PC + Mobile · PDF">PC+폰 통합 · PDF</span>
     <div class="cfoot">
+      <a class="seclink" href="security.html" aria-label="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-ko="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-en="Security check — 0 external sends from this site, SHA-256 published"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-lock"/></svg><span data-ko="외부 전송 0 · SHA-256" data-en="0 sends · SHA-256">외부 전송 0 · SHA-256</span></a>
       <a class="go" href="https://haruhangaji.booth.pm/items/9318362" target="_blank" rel="noopener noreferrer"><span data-ko="바로 가기" data-en="Open">바로 가기</span> <span aria-hidden="true">→</span></a>
     </div>
   </div>
@@ -2251,6 +2430,7 @@ main{max-width:1220px;margin:0 auto;padding:0 14px 44px}
     <p class="csum">1週1ページで書き込める、A4 86ページ</p>
     <span class="env env-both" data-ko="PC+폰 통합 · PDF" data-en="PC + Mobile · PDF">PC+폰 통합 · PDF</span>
     <div class="cfoot">
+      <a class="seclink" href="security.html" aria-label="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-ko="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-en="Security check — 0 external sends from this site, SHA-256 published"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-lock"/></svg><span data-ko="외부 전송 0 · SHA-256" data-en="0 sends · SHA-256">외부 전송 0 · SHA-256</span></a>
       <a class="go" href="https://haruhangaji.booth.pm/items/9318383" target="_blank" rel="noopener noreferrer"><span data-ko="바로 가기" data-en="Open">바로 가기</span> <span aria-hidden="true">→</span></a>
     </div>
   </div>
@@ -2266,6 +2446,7 @@ main{max-width:1220px;margin:0 auto;padding:0 14px 44px}
     <p class="csum">판매 중 (스토어 38523371)</p>
     <span class="env env-mobile" data-ko="폰용 · LINE 스티커" data-en="Mobile · LINE sticker">폰용 · LINE 스티커</span>
     <div class="cfoot">
+      <a class="seclink" href="security.html" aria-label="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-ko="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-en="Security check — 0 external sends from this site, SHA-256 published"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-lock"/></svg><span data-ko="외부 전송 0 · SHA-256" data-en="0 sends · SHA-256">외부 전송 0 · SHA-256</span></a>
       <a class="go" href="https://line.me/S/sticker/38523371" target="_blank" rel="noopener noreferrer"><span data-ko="바로 가기" data-en="Open">바로 가기</span> <span aria-hidden="true">→</span></a>
     </div>
   </div>
@@ -2281,6 +2462,7 @@ main{max-width:1220px;margin:0 auto;padding:0 14px 44px}
     <p class="csum">Cute White Cat in Space (design 103502022)</p>
     <span class="env env-unknown" data-ko="판매처 확인" data-en="Check seller">판매처 확인</span>
     <div class="cfoot">
+      <a class="seclink" href="security.html" aria-label="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-ko="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-en="Security check — 0 external sends from this site, SHA-256 published"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-lock"/></svg><span data-ko="외부 전송 0 · SHA-256" data-en="0 sends · SHA-256">외부 전송 0 · SHA-256</span></a>
       <a class="go" href="https://www.teepublic.com/t-shirt/103502022-astronaut-cat-cute-white-cat-in-space" target="_blank" rel="noopener noreferrer"><span data-ko="바로 가기" data-en="Open">바로 가기</span> <span aria-hidden="true">→</span></a>
     </div>
   </div>
@@ -2296,6 +2478,7 @@ main{max-width:1220px;margin:0 auto;padding:0 14px 44px}
     <p class="csum">Excel &amp; Google Sheets, 6 Tabs</p>
     <span class="env env-pc" data-ko="PC 권장 · Excel" data-en="PC recommended · Excel">PC 권장 · Excel</span>
     <div class="cfoot">
+      <a class="seclink" href="security.html" aria-label="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-ko="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-en="Security check — 0 external sends from this site, SHA-256 published"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-lock"/></svg><span data-ko="외부 전송 0 · SHA-256" data-en="0 sends · SHA-256">외부 전송 0 · SHA-256</span></a>
       <a class="go" href="https://masterbundles.com/hapumnyang/invoice-template-for-freelancers-payment-tax-tracker-excel-google-sheets-6-tabs/" target="_blank" rel="noopener noreferrer"><span data-ko="바로 가기" data-en="Open">바로 가기</span> <span aria-hidden="true">→</span></a>
     </div>
   </div>
@@ -2311,6 +2494,7 @@ main{max-width:1220px;margin:0 auto;padding:0 14px 44px}
     <p class="csum">A Field Manual for Korean Online Sellers</p>
     <span class="env env-both" data-ko="PC+폰 통합 · PDF" data-en="PC + Mobile · PDF">PC+폰 통합 · PDF</span>
     <div class="cfoot">
+      <a class="seclink" href="security.html" aria-label="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-ko="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-en="Security check — 0 external sends from this site, SHA-256 published"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-lock"/></svg><span data-ko="외부 전송 0 · SHA-256" data-en="0 sends · SHA-256">외부 전송 0 · SHA-256</span></a>
       <a class="go" href="https://leanpub.com/3-second-profit-calculator" target="_blank" rel="noopener noreferrer"><span data-ko="바로 가기" data-en="Open">바로 가기</span> <span aria-hidden="true">→</span></a>
     </div>
   </div>
@@ -2326,6 +2510,7 @@ main{max-width:1220px;margin:0 auto;padding:0 14px 44px}
     <p class="csum">A Field Manual for Korean Online Sellers — Lulu Bookstore e-book (English)</p>
     <span class="env env-both" data-ko="PC+폰 통합 · PDF" data-en="PC + Mobile · PDF">PC+폰 통합 · PDF</span>
     <div class="cfoot">
+      <a class="seclink" href="security.html" aria-label="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-ko="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-en="Security check — 0 external sends from this site, SHA-256 published"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-lock"/></svg><span data-ko="외부 전송 0 · SHA-256" data-en="0 sends · SHA-256">외부 전송 0 · SHA-256</span></a>
       <a class="go" href="https://www.lulu.com/shop/minhyeong-han/the-3-second-profit-calculator-a-field-manual-for-korean-online-sellers/ebook/product-657zj99.html" target="_blank" rel="noopener noreferrer"><span data-ko="바로 가기" data-en="Open">바로 가기</span> <span aria-hidden="true">→</span></a>
     </div>
   </div>
@@ -2341,6 +2526,7 @@ main{max-width:1220px;margin:0 auto;padding:0 14px 44px}
     <p class="csum">엑셀 수식 오류 수정 서비스</p>
     <span class="env env-pc" data-ko="PC 권장 · Excel" data-en="PC recommended · Excel">PC 권장 · Excel</span>
     <div class="cfoot">
+      <a class="seclink" href="security.html" aria-label="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-ko="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-en="Security check — 0 external sends from this site, SHA-256 published"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-lock"/></svg><span data-ko="외부 전송 0 · SHA-256" data-en="0 sends · SHA-256">외부 전송 0 · SHA-256</span></a>
       <a class="go" href="https://kmong.com/gig/954833" target="_blank" rel="noopener noreferrer"><span data-ko="바로 가기" data-en="Open">바로 가기</span> <span aria-hidden="true">→</span></a>
     </div>
   </div>
@@ -2356,6 +2542,7 @@ main{max-width:1220px;margin:0 auto;padding:0 14px 44px}
     <p class="csum">구글시트 간트차트 서비스</p>
     <span class="env env-pc" data-ko="PC 권장 · Google Sheets" data-en="PC recommended · Google Sheets">PC 권장 · Google Sheets</span>
     <div class="cfoot">
+      <a class="seclink" href="security.html" aria-label="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-ko="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-en="Security check — 0 external sends from this site, SHA-256 published"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-lock"/></svg><span data-ko="외부 전송 0 · SHA-256" data-en="0 sends · SHA-256">외부 전송 0 · SHA-256</span></a>
       <a class="go" href="https://kmong.com/gig/963805" target="_blank" rel="noopener noreferrer"><span data-ko="바로 가기" data-en="Open">바로 가기</span> <span aria-hidden="true">→</span></a>
     </div>
   </div>
@@ -2371,6 +2558,7 @@ main{max-width:1220px;margin:0 auto;padding:0 14px 44px}
     <p class="csum">큰 글씨 가계부 엑셀 제작 서비스</p>
     <span class="env env-pc" data-ko="PC 권장 · Excel" data-en="PC recommended · Excel">PC 권장 · Excel</span>
     <div class="cfoot">
+      <a class="seclink" href="security.html" aria-label="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-ko="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-en="Security check — 0 external sends from this site, SHA-256 published"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-lock"/></svg><span data-ko="외부 전송 0 · SHA-256" data-en="0 sends · SHA-256">외부 전송 0 · SHA-256</span></a>
       <a class="go" href="https://kmong.com/gig/895528" target="_blank" rel="noopener noreferrer"><span data-ko="바로 가기" data-en="Open">바로 가기</span> <span aria-hidden="true">→</span></a>
     </div>
   </div>
@@ -2386,6 +2574,7 @@ main{max-width:1220px;margin:0 auto;padding:0 14px 44px}
     <p class="csum">한글 HWP·PDF 표 오류 수정 서비스</p>
     <span class="env env-pc" data-ko="PC 권장 · 한글(HWP)" data-en="PC recommended · HWP">PC 권장 · 한글(HWP)</span>
     <div class="cfoot">
+      <a class="seclink" href="security.html" aria-label="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-ko="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-en="Security check — 0 external sends from this site, SHA-256 published"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-lock"/></svg><span data-ko="외부 전송 0 · SHA-256" data-en="0 sends · SHA-256">외부 전송 0 · SHA-256</span></a>
       <a class="go" href="https://kmong.com/gig/958070" target="_blank" rel="noopener noreferrer"><span data-ko="바로 가기" data-en="Open">바로 가기</span> <span aria-hidden="true">→</span></a>
     </div>
   </div>
@@ -2401,6 +2590,7 @@ main{max-width:1220px;margin:0 auto;padding:0 14px 44px}
     <p class="csum">프리랜서 청구서·세금 자동 계산 엑셀 제작 서비스</p>
     <span class="env env-pc" data-ko="PC 권장 · Excel" data-en="PC recommended · Excel">PC 권장 · Excel</span>
     <div class="cfoot">
+      <a class="seclink" href="security.html" aria-label="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-ko="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-en="Security check — 0 external sends from this site, SHA-256 published"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-lock"/></svg><span data-ko="외부 전송 0 · SHA-256" data-en="0 sends · SHA-256">외부 전송 0 · SHA-256</span></a>
       <a class="go" href="https://kmong.com/gig/896051" target="_blank" rel="noopener noreferrer"><span data-ko="바로 가기" data-en="Open">바로 가기</span> <span aria-hidden="true">→</span></a>
     </div>
   </div>
@@ -2416,6 +2606,7 @@ main{max-width:1220px;margin:0 auto;padding:0 14px 44px}
     <p class="csum">로봇 학습 데이터 변환·검사 서비스</p>
     <span class="env env-pc" data-ko="PC 권장 · 로봇 데이터" data-en="PC recommended · Robot data">PC 권장 · 로봇 데이터</span>
     <div class="cfoot">
+      <a class="seclink" href="security.html" aria-label="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-ko="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-en="Security check — 0 external sends from this site, SHA-256 published"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-lock"/></svg><span data-ko="외부 전송 0 · SHA-256" data-en="0 sends · SHA-256">외부 전송 0 · SHA-256</span></a>
       <a class="go" href="https://kmong.com/gig/922354" target="_blank" rel="noopener noreferrer"><span data-ko="바로 가기" data-en="Open">바로 가기</span> <span aria-hidden="true">→</span></a>
     </div>
   </div>
@@ -2431,6 +2622,7 @@ main{max-width:1220px;margin:0 auto;padding:0 14px 44px}
     <p class="csum">미수금·연체일 점검 시트 서비스</p>
     <span class="env env-pc" data-ko="PC 권장 · Excel+HTML" data-en="PC recommended · Excel + HTML">PC 권장 · Excel+HTML</span>
     <div class="cfoot">
+      <a class="seclink" href="security.html" aria-label="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-ko="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-en="Security check — 0 external sends from this site, SHA-256 published"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-lock"/></svg><span data-ko="외부 전송 0 · SHA-256" data-en="0 sends · SHA-256">외부 전송 0 · SHA-256</span></a>
       <a class="go" href="https://kmong.com/gig/908983" target="_blank" rel="noopener noreferrer"><span data-ko="바로 가기" data-en="Open">바로 가기</span> <span aria-hidden="true">→</span></a>
     </div>
   </div>
@@ -2446,6 +2638,7 @@ main{max-width:1220px;margin:0 auto;padding:0 14px 44px}
     <p class="csum">업무서식 14종 세트 제작 서비스</p>
     <span class="env env-pc" data-ko="PC 권장 · 한글·Excel" data-en="PC recommended · HWP·Excel">PC 권장 · 한글·Excel</span>
     <div class="cfoot">
+      <a class="seclink" href="security.html" aria-label="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-ko="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-en="Security check — 0 external sends from this site, SHA-256 published"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-lock"/></svg><span data-ko="외부 전송 0 · SHA-256" data-en="0 sends · SHA-256">외부 전송 0 · SHA-256</span></a>
       <a class="go" href="https://kmong.com/gig/894088" target="_blank" rel="noopener noreferrer"><span data-ko="바로 가기" data-en="Open">바로 가기</span> <span aria-hidden="true">→</span></a>
     </div>
   </div>
@@ -2461,6 +2654,7 @@ main{max-width:1220px;margin:0 auto;padding:0 14px 44px}
     <p class="csum">2027 계획표 플래너 제작 서비스</p>
     <span class="env env-both" data-ko="PC+폰 통합 · PDF" data-en="PC + Mobile · PDF">PC+폰 통합 · PDF</span>
     <div class="cfoot">
+      <a class="seclink" href="security.html" aria-label="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-ko="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-en="Security check — 0 external sends from this site, SHA-256 published"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-lock"/></svg><span data-ko="외부 전송 0 · SHA-256" data-en="0 sends · SHA-256">외부 전송 0 · SHA-256</span></a>
       <a class="go" href="https://kmong.com/gig/897745" target="_blank" rel="noopener noreferrer"><span data-ko="바로 가기" data-en="Open">바로 가기</span> <span aria-hidden="true">→</span></a>
     </div>
   </div>
@@ -2476,6 +2670,7 @@ main{max-width:1220px;margin:0 auto;padding:0 14px 44px}
     <p class="csum">스마트스토어·쿠팡 손익계산기 HTML 서비스</p>
     <span class="env env-both" data-ko="PC+폰 통합 · 브라우저" data-en="PC + Mobile · Browser">PC+폰 통합 · 브라우저</span>
     <div class="cfoot">
+      <a class="seclink" href="security.html" aria-label="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-ko="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-en="Security check — 0 external sends from this site, SHA-256 published"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-lock"/></svg><span data-ko="외부 전송 0 · SHA-256" data-en="0 sends · SHA-256">외부 전송 0 · SHA-256</span></a>
       <a class="go" href="https://kmong.com/gig/962489" target="_blank" rel="noopener noreferrer"><span data-ko="바로 가기" data-en="Open">바로 가기</span> <span aria-hidden="true">→</span></a>
     </div>
   </div>
@@ -2491,6 +2686,7 @@ main{max-width:1220px;margin:0 auto;padding:0 14px 44px}
     <p class="csum">위성사진 비교 지도 정리 서비스</p>
     <span class="env env-pc" data-ko="PC 권장 · 데이터 정리" data-en="PC recommended · Data">PC 권장 · 데이터 정리</span>
     <div class="cfoot">
+      <a class="seclink" href="security.html" aria-label="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-ko="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-en="Security check — 0 external sends from this site, SHA-256 published"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-lock"/></svg><span data-ko="외부 전송 0 · SHA-256" data-en="0 sends · SHA-256">외부 전송 0 · SHA-256</span></a>
       <a class="go" href="https://kmong.com/gig/911057" target="_blank" rel="noopener noreferrer"><span data-ko="바로 가기" data-en="Open">바로 가기</span> <span aria-hidden="true">→</span></a>
     </div>
   </div>
@@ -2506,6 +2702,7 @@ main{max-width:1220px;margin:0 auto;padding:0 14px 44px}
     <p class="csum">바이브코딩 HTML·파이썬 오류 수정 서비스</p>
     <span class="env env-pc" data-ko="PC 권장 · 코드·웹앱" data-en="PC recommended · Code/Web app">PC 권장 · 코드·웹앱</span>
     <div class="cfoot">
+      <a class="seclink" href="security.html" aria-label="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-ko="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-en="Security check — 0 external sends from this site, SHA-256 published"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-lock"/></svg><span data-ko="외부 전송 0 · SHA-256" data-en="0 sends · SHA-256">외부 전송 0 · SHA-256</span></a>
       <a class="go" href="https://kmong.com/gig/969300" target="_blank" rel="noopener noreferrer"><span data-ko="바로 가기" data-en="Open">바로 가기</span> <span aria-hidden="true">→</span></a>
     </div>
   </div>
@@ -2521,6 +2718,7 @@ main{max-width:1220px;margin:0 auto;padding:0 14px 44px}
     <p class="csum">바이브코딩 출시 전 점검 서비스</p>
     <span class="env env-pc" data-ko="PC 권장 · 코드·웹앱" data-en="PC recommended · Code/Web app">PC 권장 · 코드·웹앱</span>
     <div class="cfoot">
+      <a class="seclink" href="security.html" aria-label="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-ko="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-en="Security check — 0 external sends from this site, SHA-256 published"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-lock"/></svg><span data-ko="외부 전송 0 · SHA-256" data-en="0 sends · SHA-256">외부 전송 0 · SHA-256</span></a>
       <a class="go" href="https://kmong.com/gig/984514" target="_blank" rel="noopener noreferrer"><span data-ko="바로 가기" data-en="Open">바로 가기</span> <span aria-hidden="true">→</span></a>
     </div>
   </div>
@@ -2553,7 +2751,7 @@ main{max-width:1220px;margin:0 auto;padding:0 14px 44px}
         <p data-ko="AI 도우미와 검색엔진이 이 진열대의 목록을 그대로 읽을 수 있게 공개한 파일입니다. robots.txt는 모든 크롤러와 AI 봇에게 열려 있습니다." data-en="Public files that let AI assistants and search engines read this catalog. robots.txt is open to every crawler, including AI bots.">AI 도우미와 검색엔진이 이 진열대의 목록을 그대로 읽을 수 있게 공개한 파일입니다. robots.txt는 모든 크롤러와 AI 봇에게 열려 있습니다.</p>
         <ul class="flist">
           <li><a href="llms.txt">llms.txt</a><span data-ko="짧게 고른 목록 (llmstxt.org 형식)" data-en="Short curated index (llmstxt.org format)">짧게 고른 목록 (llmstxt.org 형식)</span></li>
-          <li><a href="llms-full.txt">llms-full.txt</a><span data-ko="전체 140개 항목 — 제목·주소·플랫폼·무료 여부·형식" data-en="All 140 items — title, URL, platform, free or paid, medium">전체 140개 항목 — 제목·주소·플랫폼·무료 여부·형식</span></li>
+          <li><a href="llms-full.txt">llms-full.txt</a><span data-ko="전체 143개 항목 — 제목·주소·플랫폼·무료 여부·형식" data-en="All 143 items — title, URL, platform, free or paid, medium">전체 143개 항목 — 제목·주소·플랫폼·무료 여부·형식</span></li>
           <li><a href="ai_catalog.json">ai_catalog.json</a><span data-ko="기계가 바로 읽는 JSON 카탈로그 (143항목)" data-en="Machine-readable JSON catalog (143 items)">기계가 바로 읽는 JSON 카탈로그 (143항목)</span></li>
           <li><a href="robots.txt">robots.txt</a><span data-ko="모든 크롤러 허용 — AI 봇 차단 없음" data-en="All crawlers allowed — no AI bot blocking">모든 크롤러 허용 — AI 봇 차단 없음</span></li>
         </ul>
@@ -2575,9 +2773,10 @@ main{max-width:1220px;margin:0 auto;padding:0 14px 44px}
   </div>
   <a class="fb-go" href="https://docs.google.com/forms/d/e/1FAIpQLScXsTnNQJap8eHzWOrm0mZbi0qksIj5h_uJW50KG5BgjXkmKg/viewform" target="_blank" rel="noopener noreferrer" data-ko="의견 남기기 →" data-en="Send feedback →">의견 남기기 →</a>
 </section>
+    <p class="foot-sec"><span data-ko="보안·안전 확인: 이 사이트는 정적 HTML이라 외부 전송·추적 0, 공개 파일 SHA-256을 공개합니다." data-en="Security &amp; safety: this site is static HTML — 0 external sends or tracking; SHA-256 of public files is published.">보안·안전 확인: 이 사이트는 정적 HTML이라 외부 전송·추적 0, 공개 파일 SHA-256을 공개합니다.</span> <a href="security.html" data-ko="확인 방법" data-en="How to check">확인 방법</a><span class="sep" aria-hidden="true">·</span><a href="checksums.txt">checksums.txt</a></p>
     <p class="foot-ai" data-ko="AI 고지: 이 가게의 일부 콘텐츠는 생성형 AI와 함께 만들고 사람이 검토·수정했습니다. 가격은 각 판매 페이지에 표시된 값이 기준입니다." data-en="AI disclosure: some content here was made with generative AI, then reviewed and edited by a person. Prices shown on each seller page are the source of truth.">AI 고지: 이 가게의 일부 콘텐츠는 생성형 AI와 함께 만들고 사람이 검토·수정했습니다. 가격은 각 판매 페이지에 표시된 값이 기준입니다.</p>
-    <p class="foot-as" data-ko="A/S·환불: 파일 오류·깨진 링크·설명 불일치는 1~2영업일 내 수정본 재발송 · 다운로드 후 단순 변심 환불 불가(법·플랫폼 예외 제외) · 맞춤 개조 별도 | v2026.12.29 · 원본 출처 posugos-dev.github.io" data-en="A/S·refunds: file errors, broken links or description mismatches get a corrected copy within 1–2 business days · no change-of-mind refund after download (except where law or platform rules apply) · custom changes separate | v2026.12.29 · source: posugos-dev.github.io">A/S·환불: 파일 오류·깨진 링크·설명 불일치는 1~2영업일 내 수정본 재발송 · 다운로드 후 단순 변심 환불 불가(법·플랫폼 예외 제외) · 맞춤 개조 별도 | v2026.12.29 · 원본 출처 posugos-dev.github.io</p>
-    <p class="foot-copy" data-ko="© 2026 하루한가지 (Haruhangaji) · 최종 확인 2026-12-29 · 외부 CDN·광고·추적 0" data-en="© 2026 Haruhangaji · verified 2026-12-29 · no external CDN, ads or tracking">© 2026 하루한가지 (Haruhangaji) · 최종 확인 2026-12-29 · 외부 CDN·광고·추적 0</p>
+    <p class="foot-as" data-ko="A/S·환불: 파일 오류·깨진 링크·설명 불일치는 1~2영업일 내 수정본 재발송 · 다운로드 후 단순 변심 환불 불가(법·플랫폼 예외 제외) · 맞춤 개조 별도 | v2026.12.30 · 원본 출처 posugos-dev.github.io" data-en="A/S·refunds: file errors, broken links or description mismatches get a corrected copy within 1–2 business days · no change-of-mind refund after download (except where law or platform rules apply) · custom changes separate | v2026.12.30 · source: posugos-dev.github.io">A/S·환불: 파일 오류·깨진 링크·설명 불일치는 1~2영업일 내 수정본 재발송 · 다운로드 후 단순 변심 환불 불가(법·플랫폼 예외 제외) · 맞춤 개조 별도 | v2026.12.30 · 원본 출처 posugos-dev.github.io</p>
+    <p class="foot-copy" data-ko="© 2026 하루한가지 (Haruhangaji) · 최종 확인 2026-12-30 · 외부 CDN·광고·추적 0 · v2026.12.30" data-en="© 2026 Haruhangaji · verified 2026-12-30 · no external CDN, ads or tracking · v2026.12.30">© 2026 하루한가지 (Haruhangaji) · 최종 확인 2026-12-30 · 외부 CDN·광고·추적 0 · v2026.12.30</p>
   </div>
 </footer>
 

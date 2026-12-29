@@ -1,6 +1,6 @@
 # 하루 한 가지 쓸모 (One Useful Thing) — 전체 목록 (llms-full.txt)
 
-> llms.txt의 자세한 판. 2026-12-29 기준 실제로 열리는 공개 항목 140개 전부. 제목·URL·플랫폼·언어·무료 여부·가격 등급·한 줄 용도·AI 고지.
+> llms.txt의 자세한 판. 2026-12-29 기준 실제로 열리는 공개 항목 143개 전부. 제목·URL·플랫폼·언어·무료 여부·가격 등급·한 줄 용도·AI 고지.
 
 - 기준일: 2026-12-29 · 원장 정본: notes/서랍/01-돈세금/상품대장.json (고유 178줄 중 생존 확인·상품/도구만)
 - AI 활용: 일부를 생성형 AI의 도움으로 만들었고, 기획·검토·수정은 사람이 했습니다.
@@ -9,8 +9,10 @@
 - 무료 도구는 설치·가입 없이 브라우저에서 바로 쓰고, 넣은 숫자·사진은 기기 밖으로 보내지 않습니다.
 - 주의: posugo.tistory.com 페이지는 티스토리 플랫폼 robots.txt가 AI 크롤러를 막습니다(2026-12-29 실측).
 
-## 무료 도구 페이지 (free_tool_page) — 5개
+## 무료 도구 페이지 (free_tool_page) — 6개
 
+- **매출 한눈 대시보드** — CSV 파일을 고르면 브라우저 안에서 바로 다시 계산합니다. 샘플 40줄이 들어 있고, 파일 하나로 오프라인에서도 동작합니다.
+  - URL: https://posugos-dev.github.io/tools/dashboard.html · 플랫폼: local · 언어: ko · 무료 · 형식: offline-html · id: local-dashboard
 - **무료 도구 6종 — 설치 없이, 지금 이 화면에서 바로** — 3초 이익 계산기 · 깨진 표 정리기 · 엑셀 계산칸 3초 검사기 · 상품 사진 1초 정리기 · 영수증·서류 사진 1초 정리기 · 엑셀 표 → 발표용 PPT 변환기 — 6개 도구가 한 화면에, 설치·가입 없음
   - URL: https://posugo.tistory.com/pages/tools · 플랫폼: tistory · 언어: ko · 무료 · 형식: web-page · id: tistory-tools-page
 - **부가세 계산기 · 3.3% 원천징수 계산기** — 공급가액·부가세 10%·실수령액 — 금액 하나만 넣으면 바로 계산(3.3% 원천징수 포함)
@@ -27,8 +29,10 @@
 - **만든 것 전체 — 무료 체험과 상품 모음** — 무료 체험과 유료 상품 전체를 링크로 모은 허브 페이지
   - URL: https://posugo.tistory.com/pages/shop · 플랫폼: tistory · 언어: ko · 무료 · 형식: web-page · id: tistory-shop-page
 
-## 무료 상품 (free products) — 18개
+## 무료 상품 (free products) — 19개
 
+- **Attina's Night Walk — 아띠의 밤 산책** — 하늘을 나는 작은 고양이가 별을 줍는 무료 브라우저 게임. 설치 없이 이 사이트에서 바로 플레이합니다 (HTML5 · 한국어·영어).
+  - URL: https://posugos-dev.github.io/games/attinas-night-walk/index.html · 플랫폼: local · 언어: ko · 무료 · 형식: offline-html · id: local-attina
 - **무료 체험 진열대** — 우리가 파는 도구 26개를 분야별로 한눈에, 카드 누르면 판매처로 (오프라인 HTML)
   - URL: https://ctee.kr/item/store/140261 · 플랫폼: ctee · 언어: ko · 무료 · 형식: offline-html · id: ctee-free-trial-showcase
 - **큰 글씨 한 줄 가계부** — 무료 체험판 (1개월)
@@ -219,7 +223,7 @@
 - **Invoice Template for Freelancers + Payment & Tax Tracker** — Excel & Google Sheets, 6 Tabs
   - URL: https://masterbundles.com/hapumnyang/invoice-template-for-freelancers-payment-tax-tracker-excel-google-sheets-6-tabs/ · 플랫폼: masterbundles · 언어: en · 유료(낮음~중간) · 형식: spreadsheet · id: masterbundles-invoice-6tabs
 
-## 유료 상품 — 전자책·가이드 (paid: e-books) — 3개
+## 유료 상품 — 전자책·가이드 (paid: e-books) — 4개
 
 - **연말정산 간소화 체크리스트 2026년 귀속 — 큰 글씨 22장** — 2026년 귀속 연말정산 간소화 체크리스트, 큰 글씨 22장 (PDF)
   - URL: https://www.postype.com/@haruhangaji/post/23806159 · 플랫폼: postype · 언어: ko · 유료(낮음~중간) · 형식: pdf · id: postype-yearend-checklist
@@ -227,6 +231,8 @@
   - URL: https://poposugo.gumroad.com/l/ttego-sseugo-naeneun-seoryu · 플랫폼: gumroad · 언어: ko · 유료(낮음) · 형식: digital-file · id: gumroad-ttego
 - **The 3-Second Profit Calculator** — A Field Manual for Korean Online Sellers
   - URL: https://leanpub.com/3-second-profit-calculator · 플랫폼: leanpub · 언어: en · 유료(중간) · 형식: digital-file · id: leanpub-3-second-profit-calculator
+- **The 3-Second Profit Calculator — Lulu e-book** — A Field Manual for Korean Online Sellers — Lulu Bookstore e-book (English)
+  - URL: https://www.lulu.com/shop/minhyeong-han/the-3-second-profit-calculator-a-field-manual-for-korean-online-sellers/ebook/product-657zj99.html · 플랫폼: lulu · 언어: en · 유료(중간) · 형식: pdf · id: lulu-657zj99
 
 ## 유료 상품 — 게임·에셋 (paid: games, assets) — 25개
 

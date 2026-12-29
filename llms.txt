@@ -173,8 +173,10 @@ AI 고지: 이 가게의 도구·문서·상품은 일부를 생성형 AI의 도
 
 ## 전체 목록 (Full catalog)
 
-- [llms-full.txt](llms-full.txt): 전체 140개 항목의 자세한 목록(플랫폼·언어·무료 여부·가격 등급·용도)
-- [ai_catalog.json](ai_catalog.json): 143개 항목을 기계가 바로 파싱하는 JSON (위 140개 + 이 사이트 로컬 도구·게임 2개 + Lulu 1개 · 대표 항목은 "is_featured": true)
+- [llms-full.txt](llms-full.txt): 전체 143개 항목의 자세한 목록(플랫폼·언어·무료 여부·가격 등급·용도)
+- [ai_catalog.json](ai_catalog.json): 143개 항목을 기계가 바로 파싱하는 JSON (대표 항목은 "is_featured": true)
+- [security.html](security.html): 🔒 보안·안전 확인 — 서버·DB·로그인 없음, CSP connect-src 'none' 외부 전송 0, 소스 공개, SHA-256 체크섬·다운로드 안전 안내 (v2026.12.30)
+- [checksums.txt](checksums.txt): 공개 파일 11개 SHA-256 체크섬 (v2026.12.30, 무결성 대조용)
 - [만든 것 전체 — 무료 체험과 상품 모음](https://posugo.tistory.com/pages/shop): 사람이 보는 허브 페이지
 - [Gumroad 상점](https://poposugo.gumroad.com) · [itch.io](https://haruhangaji.itch.io) · [BOOTH](https://haruhangaji.booth.pm) · [도프켓](https://haruhangaji.doppket.com) · [크티](https://ctee.kr/store/haruhangaji) · [포스타입](https://www.postype.com/@haruhangaji)
 
