@@ -180,6 +180,8 @@ button,input{font:inherit}
 .searchbox{display:flex;align-items:center;gap:8px;height:54px;padding:0 6px 0 14px;background:#fff;border:2px solid var(--accent);border-radius:12px;min-width:0}
 .searchbox:focus-within{box-shadow:0 0 0 4px rgba(31,92,74,.16)}
 .searchwrap .ic-s{flex:0 0 auto;width:22px;height:22px;color:var(--accent)}
+.fb-mini{margin:6px 2px 0;text-align:right;font-size:13.5px;line-height:1.45}
+.fb-mini a{color:var(--accent);font-weight:800;text-underline-offset:3px}
 #q{flex:1 1 auto;min-width:0;height:100%;border:0;outline:0;background:transparent;font-size:17.5px;color:var(--ink);-webkit-appearance:none;appearance:none}
 #q::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none}
 #q::placeholder{color:#8a9099}
@@ -299,6 +301,7 @@ main{max-width:1220px;margin:0 auto;padding:0 14px 44px}
         <button type="button" id="clearQ" class="clear" hidden
                 data-aria-ko="검색어 지우기" data-aria-en="Clear search" aria-label="검색어 지우기">×</button>
       </div>
+      <p class="fb-mini"><a href="https://docs.google.com/forms/d/e/1FAIpQLScXsTnNQJap8eHzWOrm0mZbi0qksIj5h_uJW50KG5BgjXkmKg/viewform" target="_blank" rel="noopener noreferrer" data-ko="의견·요청 남기기 →" data-en="Send feedback →">의견·요청 남기기 →</a></p>
     </div>
     <div class="lang" role="group" aria-label="Language / 언어">
       <button type="button" class="langbtn" data-lang="ko" aria-pressed="true">한국어</button>
@@ -2388,6 +2391,22 @@ main{max-width:1220px;margin:0 auto;padding:0 14px 44px}
         </ul>
       </section>
     </div>
+    <style>
+.fb-box{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 18px;margin:24px 0 16px;padding:16px 18px;background:#1f3029;border:1px solid #355146;border-radius:12px}
+.fb-box h2{margin:0 0 4px;font-size:19px;color:#fff}
+.fb-box p{margin:0;max-width:52em;color:#c7d8ce;font-size:14.5px}
+.fb-go{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:46px;padding:11px 18px;border-radius:10px;background:var(--gold,#ffe9a8);color:#14201b;font-weight:800;font-size:15.5px;text-decoration:none;white-space:nowrap}
+.fb-go:hover{background:#fff2c4}
+.fb-go:focus-visible{outline:3px solid #ffe9a8;outline-offset:2px}
+@media (max-width:520px){.fb-go{width:100%}}
+</style>
+<section class="fb-box" aria-labelledby="fbTitle">
+  <div>
+    <h2 id="fbTitle" data-ko="의견·요청함" data-en="Feedback &amp; requests">의견·요청함</h2>
+    <p data-ko="필요한 도구·서식, 깨진 링크, 개선 의견을 10초 만에 남겨 주세요. 로그인 없이 익명으로 쓸 수 있습니다." data-en="Tell us what tool or template you need, report a broken link, or share an idea in about 10 seconds. No sign-in needed.">필요한 도구·서식, 깨진 링크, 개선 의견을 10초 만에 남겨 주세요. 로그인 없이 익명으로 쓸 수 있습니다.</p>
+  </div>
+  <a class="fb-go" href="https://docs.google.com/forms/d/e/1FAIpQLScXsTnNQJap8eHzWOrm0mZbi0qksIj5h_uJW50KG5BgjXkmKg/viewform" target="_blank" rel="noopener noreferrer" data-ko="의견 남기기 →" data-en="Send feedback →">의견 남기기 →</a>
+</section>
     <p class="foot-ai" data-ko="AI 고지: 이 가게의 일부 콘텐츠는 생성형 AI와 함께 만들고 사람이 검토·수정했습니다. 가격은 각 판매 페이지에 표시된 값이 기준입니다." data-en="AI disclosure: some content here was made with generative AI, then reviewed and edited by a person. Prices shown on each seller page are the source of truth.">AI 고지: 이 가게의 일부 콘텐츠는 생성형 AI와 함께 만들고 사람이 검토·수정했습니다. 가격은 각 판매 페이지에 표시된 값이 기준입니다.</p>
     <p class="foot-copy" data-ko="© 2026 하루한가지 (Haruhangaji) · 최종 확인 2026-12-29 · 외부 CDN·광고·추적 0" data-en="© 2026 Haruhangaji · verified 2026-12-29 · no external CDN, ads or tracking">© 2026 하루한가지 (Haruhangaji) · 최종 확인 2026-12-29 · 외부 CDN·광고·추적 0</p>
   </div>
