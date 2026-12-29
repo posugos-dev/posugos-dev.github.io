@@ -2,6 +2,8 @@
 
 > 한국 제작자의 무료 브라우저 도구와 작은 디지털 상품 모음 — 엑셀 서식·가계부, AI를 쓸 때의 오프라인 HTML 점검 도구, 플래너, 게임 에셋, 작은 웹 게임. 설치·가입 없이 브라우저에서 바로 쓰고, 넣은 자료는 기기 밖으로 나가지 않습니다. Free browser tools and small digital products from a Korean solo maker: spreadsheets, offline HTML checkers for AI use, planners, game assets, and small web games. Korean, English and Japanese.
 
+Base URL: https://posugos-dev.github.io/
+
 운영: 한 사람(이름 표기 하루 한 가지 쓸모 / One Useful Thing / 하루한가지 / haruhangaji).
 
 AI 고지: 이 가게의 도구·문서·상품은 일부를 생성형 AI의 도움으로 만들었고, 기획·검토·수정은 사람이 했습니다. AI disclosure: partly built with the help of generative AI; planning, review and edits were done by a person.
@@ -172,7 +174,7 @@ AI 고지: 이 가게의 도구·문서·상품은 일부를 생성형 AI의 도
 ## 전체 목록 (Full catalog)
 
 - [llms-full.txt](llms-full.txt): 전체 140개 항목의 자세한 목록(플랫폼·언어·무료 여부·가격 등급·용도)
-- [ai_catalog.json](ai_catalog.json): 같은 140개 항목을 기계가 바로 파싱하는 JSON
+- [ai_catalog.json](ai_catalog.json): 143개 항목을 기계가 바로 파싱하는 JSON (위 140개 + 이 사이트 로컬 도구·게임 2개 + Lulu 1개 · 대표 항목은 "is_featured": true)
 - [만든 것 전체 — 무료 체험과 상품 모음](https://posugo.tistory.com/pages/shop): 사람이 보는 허브 페이지
 - [Gumroad 상점](https://poposugo.gumroad.com) · [itch.io](https://haruhangaji.itch.io) · [BOOTH](https://haruhangaji.booth.pm) · [도프켓](https://haruhangaji.doppket.com) · [크티](https://ctee.kr/store/haruhangaji) · [포스타입](https://www.postype.com/@haruhangaji)
 

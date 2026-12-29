@@ -41,12 +41,12 @@
  "free_tool_note": "무료 도구는 설치·가입 없이 브라우저에서 바로 쓰고, 넣은 숫자·사진은 기기 밖으로 보내지 않습니다(페이지에 적힌 대로).",
  "crawl_note": "2026-12-29 실측: posugo.tistory.com(티스토리)의 robots.txt가 GPTBot·ClaudeBot·PerplexityBot·OAI-SearchBot·ChatGPT-User 등을 Disallow로 막습니다. 그래서 이 카탈로그에 각 페이지의 제목·주소·용도를 그대로 담았습니다.",
  "counts": {
-  "total_items": 140,
-  "products": 134,
-  "free_tool_pages": 5,
+  "total_items": 143,
+  "products": 136,
+  "free_tool_pages": 6,
   "hub_pages": 1,
-  "free_items": 24,
-  "paid_items": 116,
+  "free_items": 26,
+  "paid_items": 117,
   "by_platform": {
    "booth": 14,
    "ctee": 33,
@@ -58,6 +58,8 @@
    "kofi": 2,
    "leanpub": 1,
    "line": 1,
+   "local": 2,
+   "lulu": 1,
    "masterbundles": 1,
    "notion": 1,
    "payhip": 9,
@@ -68,6 +70,48 @@
   }
  },
  "items": [
+  {
+   "id": "local-dashboard",
+   "title": "매출 한눈 대시보드",
+   "summary": "CSV 파일을 고르면 브라우저 안에서 바로 다시 계산합니다. 샘플 40줄이 들어 있고, 파일 하나로 오프라인에서도 동작합니다.",
+   "url": "https://posugos-dev.github.io/tools/dashboard.html",
+   "platform": "local",
+   "group": "free_tool_page",
+   "branch": "1 업무·자동화",
+   "category": "업무 도구",
+   "language": "ko",
+   "is_free": true,
+   "price_tier": "무료",
+   "currency": "-",
+   "published": "2026-12-29",
+   "medium": "offline-html",
+   "ai_disclosure": "partial-generative-ai-human-reviewed",
+   "verified": {
+    "date": "2026-12-29",
+    "http": 200
+   }
+  },
+  {
+   "id": "local-attina",
+   "title": "Attina's Night Walk — 아띠의 밤 산책",
+   "summary": "하늘을 나는 작은 고양이가 별을 줍는 무료 브라우저 게임. 설치 없이 이 사이트에서 바로 플레이합니다 (HTML5 · 한국어·영어).",
+   "url": "https://posugos-dev.github.io/games/attinas-night-walk/index.html",
+   "platform": "local",
+   "group": "product",
+   "branch": "3 게임·에셋",
+   "category": "웹게임",
+   "language": "ko",
+   "is_free": true,
+   "price_tier": "무료",
+   "currency": "USD",
+   "published": "2026-12-29",
+   "medium": "offline-html",
+   "ai_disclosure": "partial-generative-ai-human-reviewed",
+   "verified": {
+    "date": "2026-12-29",
+    "http": 200
+   }
+  },
   {
    "id": "tistory-tools-page",
    "title": "무료 도구 6종 — 설치 없이, 지금 이 화면에서 바로",
@@ -87,7 +131,8 @@
    "verified": {
     "date": "2026-12-29",
     "http": 200
-   }
+   },
+   "is_featured": true
   },
   {
    "id": "tistory-vat-calculator-page",
@@ -108,7 +153,8 @@
    "verified": {
     "date": "2026-12-29",
     "http": 200
-   }
+   },
+   "is_featured": true
   },
   {
    "id": "tistory-csv-encoding-fixer-page",
@@ -1158,7 +1204,8 @@
    "verified": {
     "date": "2026-12-29",
     "http": 200
-   }
+   },
+   "is_featured": true
   },
   {
    "id": "notion-invoice-tracker",
@@ -2124,7 +2171,8 @@
    "verified": {
     "date": "2026-12-29",
     "http": 200
-   }
+   },
+   "is_featured": true
   },
   {
    "id": "kofi-calm-phone-wallpapers-free",
@@ -2739,6 +2787,27 @@
    "currency": "USD",
    "published": "2026-12-28",
    "medium": "digital-file",
+   "ai_disclosure": "partial-generative-ai-human-reviewed",
+   "verified": {
+    "date": "2026-12-29",
+    "http": 200
+   }
+  },
+  {
+   "id": "lulu-657zj99",
+   "title": "The 3-Second Profit Calculator — Lulu e-book",
+   "summary": "A Field Manual for Korean Online Sellers — Lulu Bookstore e-book (English)",
+   "url": "https://www.lulu.com/shop/minhyeong-han/the-3-second-profit-calculator-a-field-manual-for-korean-online-sellers/ebook/product-657zj99.html",
+   "platform": "lulu",
+   "group": "product",
+   "branch": "2 전자책·가이드",
+   "category": "전자책",
+   "language": "en",
+   "is_free": false,
+   "price_tier": "중간",
+   "currency": "USD",
+   "published": "2026-12-28",
+   "medium": "pdf",
    "ai_disclosure": "partial-generative-ai-human-reviewed",
    "verified": {
     "date": "2026-12-29",
