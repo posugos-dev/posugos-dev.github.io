@@ -1,0 +1,330 @@
+# 하루 한 가지 쓸모 (One Useful Thing) — 전체 목록 (llms-full.txt)
+
+> llms.txt의 자세한 판. 2026-12-29 기준 실제로 열리는 공개 항목 140개 전부. 제목·URL·플랫폼·언어·무료 여부·가격 등급·한 줄 용도·AI 고지.
+
+- 기준일: 2026-12-29 · 원장 정본: notes/서랍/01-돈세금/상품대장.json (고유 178줄 중 생존 확인·상품/도구만)
+- AI 활용: 일부를 생성형 AI의 도움으로 만들었고, 기획·검토·수정은 사람이 했습니다.
+- AI disclosure: partly built with the help of generative AI; planning, review and edits were done by a person.
+- 가격: 금액 수치는 적지 않았습니다. 무료 여부(is_free)와 가격 등급(price_tier)만 적었고, 실제 금액은 판매 페이지가 정본입니다.
+- 무료 도구는 설치·가입 없이 브라우저에서 바로 쓰고, 넣은 숫자·사진은 기기 밖으로 보내지 않습니다.
+- 주의: posugo.tistory.com 페이지는 티스토리 플랫폼 robots.txt가 AI 크롤러를 막습니다(2026-12-29 실측).
+
+## 무료 도구 페이지 (free_tool_page) — 5개
+
+- **무료 도구 6종 — 설치 없이, 지금 이 화면에서 바로** — 3초 이익 계산기 · 깨진 표 정리기 · 엑셀 계산칸 3초 검사기 · 상품 사진 1초 정리기 · 영수증·서류 사진 1초 정리기 · 엑셀 표 → 발표용 PPT 변환기 — 6개 도구가 한 화면에, 설치·가입 없음
+  - URL: https://posugo.tistory.com/pages/tools · 플랫폼: tistory · 언어: ko · 무료 · 형식: web-page · id: tistory-tools-page
+- **부가세 계산기 · 3.3% 원천징수 계산기** — 공급가액·부가세 10%·실수령액 — 금액 하나만 넣으면 바로 계산(3.3% 원천징수 포함)
+  - URL: https://posugo.tistory.com/pages/vat-calculator · 플랫폼: tistory · 언어: ko · 무료 · 형식: web-page · id: tistory-vat-calculator-page
+- **CSV 한글 깨짐 변환기** — 엑셀에서 한글이 깨진 CSV를 복원해 UTF-8·EUC-KR(CP949)로 다시 저장
+  - URL: https://posugo.tistory.com/pages/csv-encoding-fixer · 플랫폼: tistory · 언어: ko · 무료 · 형식: web-page · id: tistory-csv-encoding-fixer-page
+- **두 목록 비교기** — 두 명단의 공통·A에만·B에만·중복을 한 번에 골라 내기
+  - URL: https://posugo.tistory.com/pages/list-diff · 플랫폼: tistory · 언어: ko · 무료 · 형식: web-page · id: tistory-list-diff-page
+- **도장·서명 배경 지우기** — 도장·서명 사진의 흰 배경을 지워 투명 PNG로 저장
+  - URL: https://posugo.tistory.com/pages/stamp-bg-remover · 플랫폼: tistory · 언어: ko · 무료 · 형식: web-page · id: tistory-stamp-bg-remover-page
+
+## 허브 페이지 (hub_page) — 1개
+
+- **만든 것 전체 — 무료 체험과 상품 모음** — 무료 체험과 유료 상품 전체를 링크로 모은 허브 페이지
+  - URL: https://posugo.tistory.com/pages/shop · 플랫폼: tistory · 언어: ko · 무료 · 형식: web-page · id: tistory-shop-page
+
+## 무료 상품 (free products) — 18개
+
+- **무료 체험 진열대** — 우리가 파는 도구 26개를 분야별로 한눈에, 카드 누르면 판매처로 (오프라인 HTML)
+  - URL: https://ctee.kr/item/store/140261 · 플랫폼: ctee · 언어: ko · 무료 · 형식: offline-html · id: ctee-free-trial-showcase
+- **큰 글씨 한 줄 가계부** — 무료 체험판 (1개월)
+  - URL: https://ctee.kr/item/store/121102 · 플랫폼: ctee · 언어: ko · 무료 · 형식: digital-file · id: ctee-household-budget-free
+- **한 줄 가계부 체험판 (무료 · 1개월)** — 한 줄 가계부 무료 체험판(1개월)
+  - URL: https://haruhangaji.doppket.com/l/free-one-line-budget · 플랫폼: doppket · 언어: ko · 무료 · 형식: digital-file · id: doppket-free-one-line-budget
+- **무료 체험판 한 번에** — 보내기 전 점검 — 계좌 정보·전화번호·주민번호 찾기
+  - URL: https://www.postype.com/@haruhangaji/post/23920713 · 플랫폼: postype · 언어: ko · 무료 · 형식: digital-file · id: postype-presend-check-free
+- **Freelance Invoice Tracker** — 무료 템플릿 (표 1장 · 속성 5)
+  - URL: https://beneficial-sedum-2cb.notion.site/42f3553fc2328029b856c0f79ea1cd67 · 플랫폼: notion · 언어: en · 무료 · 형식: digital-file · id: notion-invoice-tracker
+- **Free Trial Showcase (offline HTML)** — Free trial showcase — the free samples in one offline HTML page
+  - URL: https://poposugo.gumroad.com/l/free-trial-showcase · 플랫폼: gumroad · 언어: en · 무료 · 형식: offline-html · id: gumroad-free-trial-showcase
+- **Free Invoice Template** — Excel & Google Sheets, One Page
+  - URL: https://poposugo.gumroad.com/l/free-invoice-template · 플랫폼: gumroad · 언어: en · 무료 · 형식: spreadsheet · id: gumroad-invoice-lite
+- **Free preview** — check one Korean document for ID numbers, phone and account numbers before you send it
+  - URL: https://poposugo.gumroad.com/l/korean-contract-redactor-free · 플랫폼: gumroad · 언어: en · 무료 · 형식: digital-file · id: gumroad-korean-contract-redactor-free
+- **Free 2027 planner sample** — January and the first week
+  - URL: https://poposugo.gumroad.com/l/2027-digital-planner-sample · 플랫폼: gumroad · 언어: en · 무료 · 형식: digital-file · id: gumroad-planner-en-2027-sample
+- **Roblox Leaderboard Lite** — Free OrderedDataStore Luau Sample
+  - URL: https://haruhangaji.itch.io/roblox-leaderboard-lite · 플랫폼: itch · 언어: en · 무료 · 형식: digital-file · id: itch-roblox-leaderboard-lite
+- **Kernel Crown** — A Hex-Grid Roguelite Deck-Builder (Playgama Qualification)
+  - URL: https://playgama.ai/play/w3swe6g6563mya · 플랫폼: playgama · 언어: en · 무료 · 형식: digital-file · id: playgama-kernel-crown
+- **Attina's Night Walk** — 60-Second Idle Cat Star-Catcher (Free, HTML5)
+  - URL: https://gamejolt.com/games/attinas-night-walk/1127293 · 플랫폼: gamejolt · 언어: ko · 무료 · 형식: offline-html · id: gamejolt-attina-night-walk
+- **3 Free Calm Phone Wallpapers** — 휴대폰 배경화면 3장 무료
+  - URL: https://ko-fi.com/s/d3438e7168 · 플랫폼: kofi · 언어: en · 무료 · 형식: digital-file · id: kofi-calm-phone-wallpapers-free
+- **Free One-Page Invoice (Excel + PDF)** — 무료 1페이지 인보이스(Excel + PDF)
+  - URL: https://ko-fi.com/s/4f6823cd38 · 플랫폼: kofi · 언어: en · 무료 · 형식: spreadsheet · id: kofi-free-invoice
+- **Free try** — before you send a document, hide the ID number, phone number and account number
+  - URL: https://payhip.com/b/KIiHg · 플랫폼: payhip · 언어: en · 무료 · 형식: digital-file · id: payhip-presend-preview
+- **【無料】Attina's Night Walk** — 夜空を飛ぶ小さな猫のブラウザゲーム（英語・韓国語）
+  - URL: https://haruhangaji.booth.pm/items/9504790 · 플랫폼: booth · 언어: ja · 무료 · 형식: digital-file · id: booth-attina-night-walk
+- **無料：請求書テンプレート** — 品目と単価で合計まで計算、A4 1枚
+  - URL: https://haruhangaji.booth.pm/items/9320503 · 플랫폼: booth · 언어: ja · 무료 · 형식: digital-file · id: booth-invoice-lite-jp-2026
+- **無料お試し：2027年 デジタル手帳 1・2月分（7ページ）** — 2027년 디지털 수첩 1·2월분 무료 체험판 7쪽
+  - URL: https://haruhangaji.booth.pm/items/9314748 · 플랫폼: booth · 언어: ja · 무료 · 형식: digital-file · id: booth-planner2027-trial
+
+## 유료 상품 — 업무·문서·플래너 (paid: work, documents, planners) — 75개
+
+- **유튜브 AI 제작팀 카드** — 채널 주제 한 줄이면 고정 카드 1장 + 역할 지시서 4장 (오프라인 HTML)
+  - URL: https://ctee.kr/item/store/142624 · 플랫폼: ctee · 언어: ko · 유료(중상) · 형식: offline-html · id: ctee-142624
+- **3D 치수·틈(공차) 계산표 & 경고 해석팩** — 재질·끼움·노즐 고르면 구멍·핀 치수 (오프라인 HTML)
+  - URL: https://ctee.kr/item/store/139392 · 플랫폼: ctee · 언어: ko · 유료(중상) · 형식: offline-html · id: ctee-3d-cad-tolerance-helper
+- **AI 검산 성적표** — AI 글·표 붙여넣으면 13칸 검산·130점 신호등 + 광고 실패 3검사·팔기 전 한 줄 고지 (오프라인 HTML)
+  - URL: https://ctee.kr/item/store/139444 · 플랫폼: ctee · 언어: ko · 유료(중상) · 형식: offline-html · id: ctee-ai-audit-scorecard
+- **AI 전화 대행 5줄 카드** — 전화 전에 상황만 적으면 복사할 통화 카드가 나옵니다 (오프라인 HTML)
+  - URL: https://ctee.kr/item/store/140265 · 플랫폼: ctee · 언어: ko · 유료(중상) · 형식: offline-html · id: ctee-ai-call-card-5-lines
+- **AI 코드·HTML 구멍 점검 & 수리 지시문 생성기** — 16규칙 정적 점검·복붙용 AI 수리 지시문 (오프라인 HTML)
+  - URL: https://ctee.kr/item/store/139542 · 플랫폼: ctee · 언어: ko · 유료(중상) · 형식: offline-html · id: ctee-ai-code-vuln-fixer
+- **AI 대화 흐름 8노드 설계표** — 손님 말 한 칸이면 Listen~Function 8노드 설계표 (오프라인 HTML)
+  - URL: https://ctee.kr/item/store/141813 · 플랫폼: ctee · 언어: ko · 유료(중상) · 형식: offline-html · id: ctee-ai-flow-8-node
+- **팔기 전 AI 표기·광고 점검 12칸** — 붙여넣으면 안전·주의·위험 (오프라인 HTML)
+  - URL: https://ctee.kr/item/store/139136 · 플랫폼: ctee · 언어: ko · 유료(중상) · 형식: offline-html · id: ctee-ai-label-ad-check
+- **AI 안전점검표 18칸 합본** — AI에 보내기 전 가릴 것·지킬 것·요금·로컬 대안 (오프라인 HTML)
+  - URL: https://ctee.kr/item/store/139536 · 플랫폼: ctee · 언어: ko · 유료(중상) · 형식: offline-html · id: ctee-ai-safety-18checks
+- **AI 스킬·안전 12칸 점검표** — 붙여넣으면 통과·주의·차단 (오프라인 HTML)
+  - URL: https://ctee.kr/item/store/138494 · 플랫폼: ctee · 언어: ko · 유료(중상) · 형식: offline-html · id: ctee-ai-skill-safety-12checks
+- **AI 토큰·요금 새는 곳 6검문** — 챗봇·무료 API 점검 (오프라인 HTML)
+  - URL: https://ctee.kr/item/store/138449 · 플랫폼: ctee · 언어: ko · 유료(중상) · 형식: offline-html · id: ctee-ai-token-6checks
+- **AI 버전 교체 전 비교 성적표** — 옛 답·새 답 붙여넣으면 회귀 경고·차이 요약 (오프라인 HTML)
+  - URL: https://ctee.kr/item/store/139546 · 플랫폼: ctee · 언어: ko · 유료(중상) · 형식: offline-html · id: ctee-ai-version-diff
+- **AI 영상 크레딧 사전검사 + 샷 설계팩** — 넣기 전에 낭비 8검사·비용 비교 + Cinetic 4규칙 빈칸 (오프라인 HTML)
+  - URL: https://ctee.kr/item/store/139255 · 플랫폼: ctee · 언어: ko · 유료(중상) · 형식: offline-html · id: ctee-ai-video-credit-precheck
+- **AI 버튜버 세팅 설계팩 + 2D 입모양 타임라인** — 대사·음성으로 입모양 표 만들기 (오프라인 HTML)
+  - URL: https://ctee.kr/item/store/139290 · 플랫폼: ctee · 언어: ko · 유료(중상) · 형식: offline-html · id: ctee-ai-vtuber-lipsync-kit
+- **무료 AI 문 조합 설계팩** — 할 일·자료 민감도 고르면 1→2→3순위 연결표 (오프라인 HTML)
+  - URL: https://ctee.kr/item/store/139437 · 플랫폼: ctee · 언어: ko · 유료(중상) · 형식: offline-html · id: ctee-free-ai-router-kit
+- **무료·한도·유료 딱지 점검표** — AI 도구 124개를 3색 딱지로 먼저 보기 (오프라인 HTML)
+  - URL: https://ctee.kr/item/store/140785 · 플랫폼: ctee · 언어: ko · 유료(중상) · 형식: offline-html · id: ctee-free-limit-paid-badge
+- **0원 도구 대체 맞춤표** — 유료 도구 고르면 0원 대체 47장·연간 절약 한 줄 (오프라인 HTML)
+  - URL: https://ctee.kr/item/store/139431 · 플랫폼: ctee · 언어: ko · 유료(중상) · 형식: offline-html · id: ctee-free-tool-swap-helper
+- **큰 글씨 한 줄 가계부 (엑셀 · 12개월)** — 큰 글씨 한 줄 가계부 엑셀 12개월
+  - URL: https://ctee.kr/item/store/121063 · 플랫폼: ctee · 언어: ko · 유료(낮음~중간) · 형식: spreadsheet · id: ctee-household-budget-12m
+- **내 PC·폰 무료 로컬 AI 맞춤표** — 사양만 고르면 후보·라이선스·설치 순서
+  - URL: https://ctee.kr/item/store/138451 · 플랫폼: ctee · 언어: ko · 유료(중상) · 형식: digital-file · id: ctee-local-ai-fit-table
+- **회사 양식 14종** — 견적서·청구서·회의록 (한글·엑셀·워드)
+  - URL: https://ctee.kr/item/store/138468 · 플랫폼: ctee · 언어: ko · 유료(중간) · 형식: spreadsheet · id: ctee-office-14-forms
+- **2027 한 해 계획표** — 누르면 넘어가는 A4 60쪽 디지털 플래너
+  - URL: https://ctee.kr/item/store/138463 · 플랫폼: ctee · 언어: ko · 유료(중간) · 형식: digital-file · id: ctee-planner-2027-a4-60
+- **견적서 한 장 (엑셀 · 한국어)** — 한국어 견적서 한 장 엑셀
+  - URL: https://ctee.kr/item/store/121064 · 플랫폼: ctee · 언어: ko · 유료(낮음) · 형식: spreadsheet · id: ctee-quote-one-page
+- **읽다 막힌 글 5단계 처방** — 막힌 문장 한 칸이면 단어·쪼개기·내 말로·그림·도식 (오프라인 HTML)
+  - URL: https://ctee.kr/item/store/141806 · 플랫폼: ctee · 언어: ko · 유료(중상) · 형식: offline-html · id: ctee-read-block-5-steps
+- **동네 가게 사진 1장 광고 영상 설계팩** — 사진 1장·메뉴 한 줄로 12초 4컷 설계표 + Cinetic 4규칙 빈칸 (오프라인 HTML)
+  - URL: https://ctee.kr/item/store/139296 · 플랫폼: ctee · 언어: ko · 유료(중상) · 형식: offline-html · id: ctee-shop-1photo-promo-kit
+- **쇼츠 올인원 제작 팩** — 대본 하나로 대본 검사·낭독 조판·장면표 + Cinetic 4규칙 빈칸 (오프라인 HTML)
+  - URL: https://ctee.kr/item/store/139242 · 플랫폼: ctee · 언어: ko · 유료(중상) · 형식: offline-html · id: ctee-shorts-allinone-kit
+- **쇼츠 장면표 생성기** — 주제 한 줄로 8·10컷 장면표 + 자동 검사 10종 + Cinetic 4규칙 빈칸 (오프라인 HTML)
+  - URL: https://ctee.kr/item/store/138453 · 플랫폼: ctee · 언어: ko · 유료(중상) · 형식: offline-html · id: ctee-shorts-scene-sheet
+- **대화 망치는 5패턴 → 여는 한마디 카드** — 상황 한 줄이면 5패턴 점검 + 여는 한마디 + 2초 침묵 질문 (오프라인 HTML)
+  - URL: https://ctee.kr/item/store/140794 · 플랫폼: ctee · 언어: ko · 유료(중상) · 형식: offline-html · id: ctee-talk-5pattern-opening-card
+- **말 막힘 3유형 → 3처방 카드** — 막힌 순간 한 줄이면 유형 판정 + 3처방 + 말할 틀 (오프라인 HTML)
+  - URL: https://ctee.kr/item/store/140790 · 플랫폼: ctee · 언어: ko · 유료(중상) · 형식: offline-html · id: ctee-talk-block-3-fix-card
+- **일 맡기기 지시서 7칸 v2 (10칸)** — 기존 7칸 + v2 3칸(독자·매체·설명 수준) (오프라인 HTML)
+  - URL: https://ctee.kr/item/store/141810 · 플랫폼: ctee · 언어: ko · 유료(중상) · 형식: offline-html · id: ctee-task-brief-10-v2
+- **일 맡기기 지시서 7칸** — AI에게 일 맡기기 전에 빈 칸만 채우면 끝 (오프라인 HTML)
+  - URL: https://ctee.kr/item/store/140239 · 플랫폼: ctee · 언어: ko · 유료(중상) · 형식: offline-html · id: ctee-task-brief-7-slots
+- **유튜브 링크 정리표** — 링크 더미 중복 제거·주제 9묶음 분류 (오프라인)
+  - URL: https://ctee.kr/item/store/138455 · 플랫폼: ctee · 언어: ko · 유료(중상) · 형식: digital-file · id: ctee-youtube-link-ledger
+- **0원 24시간 자동화 운영 설계팩** — 기기·할 일 두 칸으로 무료 실행 자리 설계표 (오프라인 HTML)
+  - URL: https://ctee.kr/item/store/139304 · 플랫폼: ctee · 언어: ko · 유료(중상) · 형식: offline-html · id: ctee-zero-cost-auto-kit
+- **한 달 생활비 가계부 (엑셀 한 장 · 잔액 자동)** — 한 달 생활비 가계부 엑셀 한 장(잔액 자동)
+  - URL: https://haruhangaji.doppket.com/l/onemonth-budget · 플랫폼: doppket · 언어: ko · 유료(낮음) · 형식: spreadsheet · id: doppket-onemonth-budget
+- **유튜브 AI 제작팀 카드** — 채널 주제 한 줄이면 고정 카드 1장 + 역할 지시서 4장 (오프라인 HTML)
+  - URL: https://haruhangaji.doppket.com/l/youtube-ai-team-card · 플랫폼: doppket · 언어: ko · 유료(중상) · 형식: offline-html · id: doppket-youtube-ai-team-card
+- **큰 글씨 가계부** — 한 달 네 장, 열두 달 (PDF 55쪽)
+  - URL: https://www.postype.com/@haruhangaji/post/23804484 · 플랫폼: postype · 언어: ko · 유료(낮음~중간) · 형식: pdf · id: postype-household-budget
+- **업무 서식 14종** — 견적서·거래명세서·청구서 (한글·엑셀·워드)
+  - URL: https://www.postype.com/@haruhangaji/post/23804510 · 플랫폼: postype · 언어: ko · 유료(낮음~중간) · 형식: spreadsheet · id: postype-office-14
+- **보내기 전 점검 한 번에** — 계좌 정보·금액·고객명 가리는 HTML 1개
+  - URL: https://www.postype.com/@haruhangaji/post/23920666 · 플랫폼: postype · 언어: ko · 유료(낮음~중간) · 형식: offline-html · id: postype-presend-check
+- **3D Print & Free CAD Tolerance Helper (offline HTML)** — 3D print and CAD tolerance helper with warning decoder (offline HTML)
+  - URL: https://poposugo.gumroad.com/l/3d-cad-tolerance-helper · 플랫폼: gumroad · 언어: en · 유료(낮음) · 형식: offline-html · id: gumroad-3d-cad-tolerance-helper
+- **AI Audit Scorecard (offline HTML)** — AI audit scorecard — paste AI text or tables for a 13-check review (offline HTML)
+  - URL: https://poposugo.gumroad.com/l/ai-audit-scorecard-pack · 플랫폼: gumroad · 언어: en · 유료(낮음) · 형식: offline-html · id: gumroad-ai-audit-scorecard-pack
+- **5-Line Call Card for AI Calls (offline HTML)** — 5-line call card for AI phone calls (offline HTML)
+  - URL: https://poposugo.gumroad.com/l/ai-call-card-5 · 플랫폼: gumroad · 언어: en · 유료(낮음) · 형식: offline-html · id: gumroad-ai-call-card-5
+- **AI Code & HTML Risk Scanner + Fix Prompt (offline HTML)** — AI code and HTML risk scanner plus fix prompt, 16 rules (offline HTML)
+  - URL: https://poposugo.gumroad.com/l/ai-code-vuln-fixer · 플랫폼: gumroad · 언어: en · 유료(낮음) · 형식: offline-html · id: gumroad-ai-code-vuln-fixer
+- **Pre-publish AI label & ad check** — 12 checks and 12 disclosure templates (offline HTML)
+  - URL: https://poposugo.gumroad.com/l/ai-label-ad-check · 플랫폼: gumroad · 언어: en · 유료(낮음) · 형식: offline-html · id: gumroad-ai-label-ad-check
+- **AI Safety 18-Check Scorecard (offline HTML)** — AI safety 18-check scorecard before you send data to an AI (offline HTML)
+  - URL: https://poposugo.gumroad.com/l/ai-safety-18checks · 플랫폼: gumroad · 언어: en · 유료(낮음) · 형식: offline-html · id: gumroad-ai-safety-18checks
+- **Six places your AI bill leaks** — paste your chat log and find them (offline HTML)
+  - URL: https://poposugo.gumroad.com/l/ai-token-6checks · 플랫폼: gumroad · 언어: en · 유료(낮음) · 형식: offline-html · id: gumroad-ai-token-6checks
+- **AI Version Regression Diff** — compare old and new AI answers before you switch (offline HTML)
+  - URL: https://poposugo.gumroad.com/l/ai-version-diff · 플랫폼: gumroad · 언어: en · 유료(낮음) · 형식: offline-html · id: gumroad-ai-version-diff
+- **AI Video Credit Pre-Check & Shot Plan (offline HTML)** — AI video credit pre-check and shot plan (offline HTML)
+  - URL: https://poposugo.gumroad.com/l/ai-video-credit-precheck · 플랫폼: gumroad · 언어: en · 유료(낮음) · 형식: offline-html · id: gumroad-ai-video-credit-precheck
+- **AI VTuber Setup & 2D Lip-Sync Pack (offline HTML)** — AI VTuber setup and 2D lip-sync pack (offline HTML)
+  - URL: https://poposugo.gumroad.com/l/ai-vtuber-lipsync-pack · 플랫폼: gumroad · 언어: en · 유료(낮음) · 형식: offline-html · id: gumroad-ai-vtuber-lipsync-pack
+- **Cafe & Shop 1-Photo Promo Pack (offline HTML)** — Cafe and shop 1-photo promo pack (offline HTML)
+  - URL: https://poposugo.gumroad.com/l/cafe-shop-1photo-promo · 플랫폼: gumroad · 언어: en · 유료(낮음) · 형식: offline-html · id: gumroad-cafe-shop-1photo-promo
+- **Free AI Router & Fallback Planner (offline HTML)** — Free AI router and fallback planner (offline HTML)
+  - URL: https://poposugo.gumroad.com/l/free-ai-router-planner · 플랫폼: gumroad · 언어: en · 유료(낮음) · 형식: offline-html · id: gumroad-free-ai-router-planner
+- **Free · Limited · Paid Badge Checklist (offline HTML)** — Free, limited, paid badge checklist for AI tools (offline HTML)
+  - URL: https://poposugo.gumroad.com/l/free-limit-paid-badge · 플랫폼: gumroad · 언어: en · 유료(낮음) · 형식: offline-html · id: gumroad-free-limit-paid-badge
+- **Free Tool Swap Helper (offline HTML)** — Free tool swap helper — a paid tool becomes a free alternative (offline HTML)
+  - URL: https://poposugo.gumroad.com/l/free-tool-swap-helper · 플랫폼: gumroad · 언어: en · 유료(낮음) · 형식: offline-html · id: gumroad-free-tool-swap-helper
+- **GST invoice sheet for Indian freelancers** — the fields the law asks for
+  - URL: https://poposugo.gumroad.com/l/gst-invoice-tracker · 플랫폼: gumroad · 언어: en · 유료(낮음) · 형식: digital-file · id: gumroad-gst-invoice
+- **Freelance invoice and payment tracker** — one Excel file
+  - URL: https://poposugo.gumroad.com/l/freelance-invoice-tax-tracker · 플랫폼: gumroad · 언어: en · 유료(낮음) · 형식: spreadsheet · id: gumroad-invoice
+- **Hide the ID numbers, bank account and amounts before you send a Korean contract** — Offline HTML that hides Korean resident numbers, bank accounts and won amounts before you send a contract
+  - URL: https://poposugo.gumroad.com/l/korean-contract-redactor · 플랫폼: gumroad · 언어: en · 유료(낮음) · 형식: offline-html · id: gumroad-korean-contract-redactor
+- **Send one robot data link** — 10 checks and a short written report in 2 business days
+  - URL: https://poposugo.gumroad.com/l/robot-data-check · 플랫폼: gumroad · 언어: en · 유료(중간) · 형식: digital-file · id: gumroad-lerobot-dataset-check
+- **Free local AI for your phone or PC** — pick your specs, get a fit table (offline HTML)
+  - URL: https://poposugo.gumroad.com/l/local-ai-fit-table · 플랫폼: gumroad · 언어: en · 유료(낮음) · 형식: offline-html · id: gumroad-local-ai-fit-table
+- **2027 planner** — tap a date and it jumps to that week (PDF, US Letter)
+  - URL: https://poposugo.gumroad.com/l/2027-digital-planner · 플랫폼: gumroad · 언어: en · 유료(중간) · 형식: pdf · id: gumroad-planner-en-2027
+- **Shorts All-in-One Kit** — script check, voice pacing & scene sheet (offline HTML)
+  - URL: https://poposugo.gumroad.com/l/shorts-allinone-kit · 플랫폼: gumroad · 언어: en · 유료(중간) · 형식: offline-html · id: gumroad-shorts-allinone-kit
+- **Shorts scene sheet generator** — one topic line, 8 or 10 cuts, 10 automatic checks (offline HTML)
+  - URL: https://poposugo.gumroad.com/l/shorts-scene-sheet · 플랫폼: gumroad · 언어: en · 유료(낮음) · 형식: offline-html · id: gumroad-shorts-scene-sheet
+- **5 Talk-Killing Patterns → Opening Line Card (offline HTML)** — 5 talk-killing patterns to opening line card (offline HTML)
+  - URL: https://poposugo.gumroad.com/l/talk-5pattern-opener-cards · 플랫폼: gumroad · 언어: en · 유료(낮음) · 형식: offline-html · id: gumroad-talk-5pattern-opener-cards
+- **Speech Block 3-Type → 3-Fix Card (offline HTML)** — Speech block 3-type to 3-fix card (offline HTML)
+  - URL: https://poposugo.gumroad.com/l/talk-block-3-cards · 플랫폼: gumroad · 언어: en · 유료(낮음) · 형식: offline-html · id: gumroad-talk-block-3-cards
+- **Task Brief 7-Slot Checker (offline HTML)** — Task brief 7-slot checker before you hand work to an AI (offline HTML)
+  - URL: https://poposugo.gumroad.com/l/task-brief-7-slots · 플랫폼: gumroad · 언어: en · 유료(낮음) · 형식: offline-html · id: gumroad-task-brief-7-slots
+- **YouTube link ledger** — turn a link dump into one sorted CSV table (offline HTML)
+  - URL: https://poposugo.gumroad.com/l/youtube-link-ledger · 플랫폼: gumroad · 언어: en · 유료(낮음) · 형식: offline-html · id: gumroad-youtube-link-ledger
+- **Zero-Cost 24h Automation Planner (offline HTML)** — Zero-cost 24h automation planner (offline HTML)
+  - URL: https://poposugo.gumroad.com/l/zero-cost-24h-automation · 플랫폼: gumroad · 언어: en · 유료(낮음) · 형식: offline-html · id: gumroad-zero-cost-24h-automation
+- **Roblox Starter Core** — SafeSave, Shop & Leaderboard (Luau Kit)
+  - URL: https://haruhangaji.itch.io/roblox-starter-core-luau-kit · 플랫폼: itch · 언어: en · 유료(유료) · 형식: digital-file · id: itch-roblox-starter-core-luau-kit
+- **One invoice and tax sheet for three countries** — US, EU and India (3 Excel files)
+  - URL: https://payhip.com/b/rcxU6 · 플랫폼: payhip · 언어: en · 유료(중간) · 형식: spreadsheet · id: payhip-3country-invoice
+- **Robot training data check** — LeRobot v2.1 or v3.0, 10 checks, a short written report
+  - URL: https://payhip.com/b/9E0qu · 플랫폼: payhip · 언어: en · 유료(중간) · 형식: digital-file · id: payhip-lerobot-dataset-check
+- **2027年 手帳** — 日付をタップするとその週へ飛ぶ、A4のPDF手帳
+  - URL: https://payhip.com/b/5Tb8Y · 플랫폼: payhip · 언어: ja · 유료(중간) · 형식: pdf · id: payhip-planner2027-jp
+- **Before you send it** — hide the bank account, the amounts and the client's name
+  - URL: https://payhip.com/b/XSvJh · 플랫폼: payhip · 언어: en · 유료(낮음) · 형식: digital-file · id: payhip-presend-v02
+- **Roblox game starter** — save, shop and high-score board, ready to use
+  - URL: https://payhip.com/b/OW7Cx · 플랫폼: payhip · 언어: en · 유료(낮음) · 형식: digital-file · id: payhip-roblox-starter-core-luau-kit
+- **請求書テンプレート** — 品目と単価を入れるだけで、消費税・源泉徴収・未入金まで自動
+  - URL: https://haruhangaji.booth.pm/items/9315514 · 플랫폼: booth · 언어: ja · 유료(낮음~중간) · 형식: digital-file · id: booth-invoice-jp-2026
+- **2027年 デジタル手帳** — 日付をタップするとその週へ飛ぶ、A4 60ページ
+  - URL: https://haruhangaji.booth.pm/items/9314226 · 플랫폼: booth · 언어: ja · 유료(중간) · 형식: digital-file · id: booth-planner2027
+- **2027年 デジタル手帳 ダーク** — 夜でもまぶしくない暗い配色、A4 60ページ
+  - URL: https://haruhangaji.booth.pm/items/9318340 · 플랫폼: booth · 언어: ja · 유료(중간) · 형식: digital-file · id: booth-planner2027-dark
+- **2027年 デジタル手帳 モノクロ印刷版** — 白黒で印刷、インク代も節約
+  - URL: https://haruhangaji.booth.pm/items/9318362 · 플랫폼: booth · 언어: ja · 유료(중간) · 형식: digital-file · id: booth-planner2027-mono
+- **2027年 デジタル手帳 週間集中** — 1週1ページで書き込める、A4 86ページ
+  - URL: https://haruhangaji.booth.pm/items/9318383 · 플랫폼: booth · 언어: ja · 유료(중간) · 형식: digital-file · id: booth-planner2027-weekly
+- **Invoice Template for Freelancers + Payment & Tax Tracker** — Excel & Google Sheets, 6 Tabs
+  - URL: https://masterbundles.com/hapumnyang/invoice-template-for-freelancers-payment-tax-tracker-excel-google-sheets-6-tabs/ · 플랫폼: masterbundles · 언어: en · 유료(낮음~중간) · 형식: spreadsheet · id: masterbundles-invoice-6tabs
+
+## 유료 상품 — 전자책·가이드 (paid: e-books) — 3개
+
+- **연말정산 간소화 체크리스트 2026년 귀속 — 큰 글씨 22장** — 2026년 귀속 연말정산 간소화 체크리스트, 큰 글씨 22장 (PDF)
+  - URL: https://www.postype.com/@haruhangaji/post/23806159 · 플랫폼: postype · 언어: ko · 유료(낮음~중간) · 형식: pdf · id: postype-yearend-checklist
+- **관공서 서류, 어디서 떼서 어떤 순서로 낼까** — 한 권 정리 (전자책)
+  - URL: https://poposugo.gumroad.com/l/ttego-sseugo-naeneun-seoryu · 플랫폼: gumroad · 언어: ko · 유료(낮음) · 형식: digital-file · id: gumroad-ttego
+- **The 3-Second Profit Calculator** — A Field Manual for Korean Online Sellers
+  - URL: https://leanpub.com/3-second-profit-calculator · 플랫폼: leanpub · 언어: en · 유료(중간) · 형식: digital-file · id: leanpub-3-second-profit-calculator
+
+## 유료 상품 — 게임·에셋 (paid: games, assets) — 25개
+
+- **2.5D 등각 배경·소품 34종** — 만화 배경 6장 + 투명 소품 28종 PNG
+  - URL: https://haruhangaji.doppket.com/l/25d-iso-bg-prop · 플랫폼: doppket · 언어: ko · 유료(낮음) · 형식: png · id: doppket-25d-iso-bg-prop
+- **하품냥 사계절 고양이 클리파트 12장** — 투명 PNG 2800px 스티커·다이어리
+  - URL: https://haruhangaji.doppket.com/l/hapumnyang-clipart-12 · 플랫폼: doppket · 언어: ko · 유료(낮음) · 형식: png · id: doppket-hapumnyang-clipart
+- **3장면 루프 영상 1080p 무음 14초** — 방송 대기 화면 OBS 배경 세트
+  - URL: https://haruhangaji.doppket.com/l/loop-3scenes-1080p · 플랫폼: doppket · 언어: ko · 유료(중간) · 형식: digital-file · id: doppket-loop-3scenes-set
+- **만화 배경 34종 한 번에** — 2.5D 등각 배경 6장 · 투명 소품 28종 PNG
+  - URL: https://www.postype.com/@haruhangaji/post/23920457 · 플랫폼: postype · 언어: ko · 유료(낮음~중간) · 형식: png · id: postype-25d-iso-bg-prop-pack
+- **고양이 스티커 12장 한 번에** — 하품냥 사계절 클리파트 투명 PNG 2800px
+  - URL: https://www.postype.com/@haruhangaji/post/23920358 · 플랫폼: postype · 언어: ko · 유료(낮음~중간) · 형식: png · id: postype-hapumnyang-clipart
+- **Calm Phone Wallpapers** — 12 Wallpapers + 60 Icons
+  - URL: https://poposugo.gumroad.com/l/calm-phone-wallpapers · 플랫폼: gumroad · 언어: en · 유료(낮음) · 형식: digital-file · id: gumroad-calm-phone-wallpapers
+- **Comic panels, speech bubbles and action lines** — 96 PNGs with a clear background
+  - URL: https://poposugo.gumroad.com/l/comic-parts-pack · 플랫폼: gumroad · 언어: en · 유료(낮음) · 형식: png · id: gumroad-comic-parts-pack
+- **12 white cat stickers** — through the Korean seasons (PNG, clear background)
+  - URL: https://poposugo.gumroad.com/l/rdbgk · 플랫폼: gumroad · 언어: en · 유료(낮음) · 형식: png · id: gumroad-hapumnyang12
+- **Six comic rooms and 28 props** — paste one in and it sits right (PNG)
+  - URL: https://poposugo.gumroad.com/l/comic-rooms-and-props · 플랫폼: gumroad · 언어: en · 유료(낮음) · 형식: png · id: gumroad-iso-bg-prop-pack
+- **Kernel Crown** — A Hex-Grid Roguelite Deck-Builder (Web App)
+  - URL: https://poposugo.gumroad.com/l/kernel-crown · 플랫폼: gumroad · 언어: en · 유료(낮음) · 형식: web-app · id: gumroad-kernel-crown
+- **Three quiet rooms that loop nonstop** — silent background video for your stream
+  - URL: https://poposugo.gumroad.com/l/quiet-loop-scenes · 플랫폼: gumroad · 언어: en · 유료(중간) · 형식: digital-file · id: gumroad-loop-3scenes-set
+- **Shorts SFX Starter Pack** — 20 Sound Effects + 2 Loops (48 kHz WAV + MP3)
+  - URL: https://poposugo.gumroad.com/l/shorts-sfx-starter-pack · 플랫폼: gumroad · 언어: en · 유료(낮음) · 형식: audio · id: gumroad-shorts-sfx-starter-pack
+- **Starlight Garden** — A Cozy Night-Garden Brick Breaker (Web App)
+  - URL: https://poposugo.gumroad.com/l/starlight-garden · 플랫폼: gumroad · 언어: en · 유료(낮음) · 형식: web-app · id: gumroad-starlight-garden
+- **Shorts SFX Starter Pack** — 20 Sound Effects + 2 Loops (48 kHz WAV + MP3)
+  - URL: https://haruhangaji.itch.io/shorts-sfx-starter-pack · 플랫폼: itch · 언어: en · 유료(유료) · 형식: audio · id: itch-shorts-sfx-starter-pack
+- **12 cute cat stickers** — one white cat through the Korean seasons (PNG, clear background)
+  - URL: https://payhip.com/b/TBfos · 플랫폼: payhip · 언어: en · 유료(낮음) · 형식: png · id: payhip-hapumnyang-korean-season-clipart
+- **Cartoon room backgrounds and props** — 6 rooms and 28 things to put in them
+  - URL: https://payhip.com/b/PC1w9 · 플랫폼: payhip · 언어: en · 유료(낮음) · 형식: digital-file · id: payhip-iso-bg-prop-pack
+- **3 quiet scenes that loop all day** — background video for your stream
+  - URL: https://payhip.com/b/TuG6b · 플랫폼: payhip · 언어: en · 유료(중간) · 형식: digital-file · id: payhip-loop-3scenes-set
+- **漫画の背景セット** — 部屋と街6点＋小物28点、同じ角度で置くだけ
+  - URL: https://haruhangaji.booth.pm/items/9330856 · 플랫폼: booth · 언어: ja · 유료(낮음) · 형식: digital-file · id: booth-2p5d-iso-background
+- **3場面セット 繰り返し動画** — 雨の夜の机・夜明け前の窓辺・暖炉のそば（音なし）
+  - URL: https://haruhangaji.booth.pm/items/9416801 · 플랫폼: booth · 언어: ja · 유료(중간) · 형식: digital-file · id: booth-9416801
+- **スマホ壁紙12枚＋アイコン60個** — ダーク・モノ・冬
+  - URL: https://haruhangaji.booth.pm/items/9320893 · 플랫폼: booth · 언어: ja · 유료(낮음) · 형식: digital-file · id: booth-calm-phone-wallpapers
+- **マンガ素材 96枚** — コマ割り16種・吹き出し18種・効果線14種
+  - URL: https://haruhangaji.booth.pm/items/9327384 · 플랫폼: booth · 언어: ja · 유료(낮음) · 형식: digital-file · id: booth-comic-parts-pack
+- **雨の夜の机** — 繰り返す14秒の動画（待機画面・作業用背景に）
+  - URL: https://haruhangaji.booth.pm/items/9372311 · 플랫폼: booth · 언어: ja · 유료(단품) · 형식: digital-file · id: booth-cozy-desk-loop
+- **ハプムニャン 韓国四季ねこ ステッカー12枚** — 表情6・季節5・ハート
+  - URL: https://haruhangaji.booth.pm/items/9346066 · 플랫폼: booth · 언어: ja · 유료(중간) · 형식: sticker · id: booth-hapumnyang12
+- **라인 스티커 1호** — 판매 중 (스토어 38523371)
+  - URL: https://line.me/S/sticker/38523371 · 플랫폼: line · 언어: ko · 유료(낮음) · 형식: sticker · id: line-sticker-1
+- **Astronaut Cat** — Cute White Cat in Space (design 103502022)
+  - URL: https://www.teepublic.com/t-shirt/103502022-astronaut-cat-cute-white-cat-in-space · 플랫폼: teepublic · 언어: en · 유료(낮음) · 형식: digital-file · id: teepublic-astronaut-cat
+
+## 서비스 — 크몽 (services) — 13개
+
+- **엑셀에 이상한 영어 에러 - 오늘 바로 고쳐 드립니다** — 엑셀 수식 오류 수정 서비스
+  - URL: https://kmong.com/gig/954833 · 플랫폼: kmong · 언어: ko · 유료(3단) · 형식: spreadsheet · id: kmong-excel-formula-fix
+- **구글시트 간트차트 - 매크로 없이 자동 진척 관리** — 구글시트 간트차트 서비스
+  - URL: https://kmong.com/gig/963805 · 플랫폼: kmong · 언어: ko · 유료(3단) · 형식: digital-file · id: kmong-gantt-google-sheets
+- **큰 글씨 가계부 - 하루 한 줄 세 칸만 적으면 끝** — 큰 글씨 가계부 엑셀 제작 서비스
+  - URL: https://kmong.com/gig/895528 · 플랫폼: kmong · 언어: ko · 유료(미기록) · 형식: spreadsheet · id: kmong-household-budget
+- **한글 HWP PDF 표 오류 1건 당일 수정 - 양식** — 한글 HWP·PDF 표 오류 수정 서비스
+  - URL: https://kmong.com/gig/958070 · 플랫폼: kmong · 언어: ko · 유료(3단) · 형식: pdf · id: kmong-hwp-pdf-edit
+- **프리랜서 청구서 - 세금 뗀 돈 자동 계산 엑셀** — 프리랜서 청구서·세금 자동 계산 엑셀 제작 서비스
+  - URL: https://kmong.com/gig/896051 · 플랫폼: kmong · 언어: ko · 유료(중간) · 형식: spreadsheet · id: kmong-invoice-tax
+- **로봇 학습 데이터 옮기기 - 틀린 곳 먼저 찾기** — 로봇 학습 데이터 변환·검사 서비스
+  - URL: https://kmong.com/gig/922354 · 플랫폼: kmong · 언어: ko · 유료(단품) · 형식: digital-file · id: kmong-lerobot-v3
+- **못 받은 돈 놓치면 손해 - 클릭 몇 번에 연체일 찾기 (미수금 시트 v1.1 + 연체 1초 점검 HTML)** — 미수금·연체일 점검 시트 서비스
+  - URL: https://kmong.com/gig/908983 · 플랫폼: kmong · 언어: ko · 유료(미기록) · 형식: offline-html · id: kmong-misu-receivable
+- **업무서식 14종 세트** — 업무서식 14종 세트 제작 서비스
+  - URL: https://kmong.com/gig/894088 · 플랫폼: kmong · 언어: ko · 유료(미기록) · 형식: digital-file · id: kmong-office-14
+- **2027 한 해 계획표 - 누르면 넘어가는 A4 60쪽** — 2027 계획표 플래너 제작 서비스
+  - URL: https://kmong.com/gig/897745 · 플랫폼: kmong · 언어: ko · 유료(미기록) · 형식: digital-file · id: kmong-planner-2027
+- **스마트스토어 쿠팡 3초 손익계산기 - HTML 1파일** — 스마트스토어·쿠팡 손익계산기 HTML 서비스
+  - URL: https://kmong.com/gig/962489 · 플랫폼: kmong · 언어: ko · 유료(3단) · 형식: offline-html · id: kmong-profit-calc-3s
+- **10년 전과 지금 위성사진 - 달라진 땅 지도로 정리** — 위성사진 비교 지도 정리 서비스
+  - URL: https://kmong.com/gig/911057 · 플랫폼: kmong · 언어: ko · 유료(3단) · 형식: digital-file · id: kmong-satellite-change
+- **바이브코딩 HTML/파이썬 오류 1건 당일 수정** — 바이브코딩 HTML·파이썬 오류 수정 서비스
+  - URL: https://kmong.com/gig/969300 · 플랫폼: kmong · 언어: ko · 유료(3단) · 형식: offline-html · id: kmong-vibe-coding-fix
+- **바이브코딩 출시 전 점검 성적표 - HTML 웹앱** — 바이브코딩 출시 전 점검 서비스
+  - URL: https://kmong.com/gig/984514 · 플랫폼: kmong · 언어: ko · 유료(3단) · 형식: offline-html · id: kmong-vibe-precheck
+
+## 글·영상 (Articles and videos)
+
+- [무료 오프라인 음성인식 Ashampoo Voice Free, 한국어 지원 확인 결과](https://posugo.tistory.com/15)
+- [PDF 표 복붙·배송비 마진·엑셀 수식 오류, 무료 도구 3종으로 정리합니다](https://posugo.tistory.com/16)
+- [상품 사진·영수증·엑셀 표, 1초 만에 정리하는 무료 도구 3종](https://posugo.tistory.com/17)
+- [숨은 금융자산 찾기, 휴면예금은 찾아줌에서 은행 잔고는 어카운트인포에서](https://posugo.tistory.com/18)
+- [Three silent failures when you convert rosbag2/MCAP to LeRobotDataset v3](https://dev.to/posugosdev/three-silent-failures-when-you-convert-rosbag2mcap-to-lerobotdataset-v3-59b7)
+- [Free invoice template vs paid: what changes when a client pays](https://oneusefulthing-haru.blogspot.com/2026/12/free-invoice-template-vs-paid-what.html)
+- [How to invoice a deposit without billing twice](https://oneusefulthing-haru.blogspot.com/2026/12/how-to-invoice-deposit-and-final.html)
+- [GST invoice format for Indian freelancers: the Rule 46 checklist](https://oneusefulthing-haru.blogspot.com/2026/12/gst-invoice-format-for-indian.html)
+- [YouTube @poposugo — 하루 한 가지 쓸모](https://www.youtube.com/@poposugo)
+- [YouTube @bamiogijeon — 밤이 오기 전](https://www.youtube.com/@bamiogijeon)
+
+## 같은 목록의 다른 형식
+
+- llms.txt — 짧게 고른 목록
+- ai_catalog.json — 기계용 JSON (항목마다 id·title·summary·url·platform·language·is_free·price_tier·medium·ai_disclosure·verified)
+
