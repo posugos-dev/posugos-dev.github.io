@@ -1,0 +1,3116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Attina's Night Walk - fly a little cat freely across the night sky, catch falling stars, dodge storm clouds and sleep bubbles, unlock cloud pillows, magic wands, star boards, cat skins and companion friends with star points.">
+<meta name="theme-color" content="#0b1026">
+<meta name="color-scheme" content="dark">
+<title>Attina's Night Walk</title>
+<!-- Attina's Night Walk v5.0 (2026-12-19) - sky flight, mounts, skins, companions, wardrobe -->
+<!-- CrazyGames SDK v3: must be loaded before the game code -->
+<style>
+  :root{
+    font-size:18px;
+    --밤:#0b1026; --별:#ffe9a8; --글:#f2f3ff; --단추:#ffd166; --단추글:#20143a;
+    --보조:#c9cdf0; --금:#ffd166;
+  }
+  html[data-큰글씨="1"]{ font-size:22px; }
+  html[data-고대비="1"]{
+    --밤:#000000; --별:#ffffff; --글:#ffffff; --단추:#ffff00; --단추글:#000000; --보조:#ffffff; --금:#ffff00;
+  }
+  *{ box-sizing:border-box; }
+  html,body{ height:100%; margin:0; }
+  body{
+    background:var(--밤); color:var(--글);
+    font-family:"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR","Noto Sans CJK KR",system-ui,sans-serif;
+    overflow:hidden; -webkit-tap-highlight-color:transparent; overscroll-behavior:none;
+    -webkit-user-select:none; -moz-user-select:none; -ms-user-select:none; user-select:none;
+    -webkit-touch-callout:none;
+  }
+  #무대{
+    position:relative; width:100%; height:100dvh; min-height:100vh;
+    display:flex; flex-direction:column;
+    padding-top:env(safe-area-inset-top); padding-bottom:env(safe-area-inset-bottom);
+  }
+  #판{ display:block; width:100%; flex:1 1 auto; touch-action:none; }
+  #머리말{
+    position:absolute; top:calc(10px + env(safe-area-inset-top)); left:0; right:0;
+    display:flex; justify-content:space-between; align-items:flex-start;
+    padding:0 16px; pointer-events:none; text-shadow:0 2px 6px #000a;
+  }
+  .묶음{ display:flex; flex-direction:column; gap:2px; }
+  .묶음.오른쪽{ align-items:flex-end; }
+  #레벨칸{ font-size:1.35rem; font-weight:900; line-height:1.1; color:var(--금); }
+  #점수{ font-size:1.15rem; font-weight:800; color:var(--글); line-height:1.2; }
+  #밤칸{ font-size:1rem; font-weight:800; line-height:1.15; }
+  #최고칸{ font-size:.9rem; font-weight:700; color:var(--보조); line-height:1.2; }
+  #레벨길{
+    position:absolute; top:calc(74px + env(safe-area-inset-top)); left:16px; right:16px;
+    height:6px; background:#ffffff26; border-radius:3px; overflow:hidden; pointer-events:none;
+  }
+  #레벨길 span{ display:block; height:100%; width:0; background:var(--금); border-radius:3px; }
+  #머리말[hidden], #아래단추들[hidden], #자동단추[hidden], #레벨길[hidden]{ display:none; }
+  #아래단추들{
+    position:absolute; right:10px; bottom:calc(10px + env(safe-area-inset-bottom));
+    display:flex; gap:8px;
+  }
+  #자동단추{
+    position:absolute; left:10px; bottom:calc(10px + env(safe-area-inset-bottom));
+    background:#ffffff22; color:var(--글); border:1px solid #ffffff66; font-size:.95rem;
+  }
+  #자동단추[aria-pressed="true"]{ background:var(--단추); color:var(--단추글); border-color:var(--단추); }
+  button{
+    min-height:48px; min-width:48px; font-size:1rem; font-weight:800;
+    border-radius:14px; border:0; padding:10px 16px;
+    background:var(--단추); color:var(--단추글); cursor:pointer;
+  }
+  button:focus-visible{ outline:3px solid #fff; outline-offset:2px; }
+  #아래단추들 button{
+    background:#ffffff22; color:var(--글); border:1px solid #ffffff55;
+    font-size:.92rem; padding:8px 12px;
+  }
+  .겹침{
+    position:absolute; inset:0; display:flex; flex-direction:column;
+    align-items:center; justify-content:center; gap:12px; padding:26px 24px;
+    text-align:center; background:color-mix(in srgb, var(--밤) 93%, transparent);
+    overflow-y:auto;
+  }
+  .겹침[hidden]{ display:none; }
+  h1{ font-size:clamp(1.6rem, 7vw, 2.2rem); margin:0; line-height:1.2; }
+  h2{ font-size:clamp(1.4rem, 6vw, 2rem); margin:0; line-height:1.2; }
+  p{ font-size:1.05rem; line-height:1.5; margin:0; max-width:24em; color:var(--글); }
+  .작게{ font-size:.9rem; color:var(--보조); }
+  .기록칩{
+    display:inline-block; font-size:.95rem; font-weight:800; color:var(--별);
+    background:#ffffff1a; border:1px solid #ffffff40; border-radius:999px; padding:6px 14px;
+    line-height:1.35;
+  }
+  #설정{ display:flex; gap:8px; flex-wrap:wrap; justify-content:center; }
+  #설정 button{ font-size:1rem; padding:8px 14px; background:#ffffff22; color:var(--글); border:1px solid #ffffff55; }
+  .글단추{ background:transparent; color:var(--보조); border:1px solid #ffffff33; font-size:.9rem; font-weight:700; }
+  #오류안내{
+    position:absolute; left:12px; right:12px; top:calc(100px + env(safe-area-inset-top));
+    padding:12px 14px; border-radius:12px; background:var(--단추); color:var(--단추글);
+    font-weight:800; font-size:1rem;
+  }
+  #오류안내[hidden]{ display:none; }
+  #알림{
+    position:absolute; left:0; right:0; top:calc(152px + env(safe-area-inset-top));
+    text-align:center; font-weight:900; font-size:1.1rem; color:var(--금);
+    text-shadow:0 2px 10px #000c; pointer-events:none; animation:알림떨림 .5s ease-out;
+  }
+  #알림[hidden]{ display:none; }
+  @keyframes 알림떨림{
+    0%{ transform:scale(.7); opacity:0; }
+    45%{ transform:scale(1.12); opacity:1; }
+    100%{ transform:scale(1); opacity:1; }
+  }
+  /* 데스크톱: 세로 게임을 가운데 기둥으로 (CrazyGames는 세로 게임을 양옆 여백과 함께 허용) */
+  @media (min-width:900px) and (min-aspect-ratio:5/4){
+    body{
+      background:
+        radial-gradient(130% 95% at 50% 28%, #19234f 0%, #0b1026 52%, #04060f 100%) fixed;
+    }
+    #무대{
+      width:min(100%, calc(100vh * 0.82));
+      width:min(100%, calc(100dvh * 0.82));
+      margin:0 auto;
+      background:var(--밤);
+      box-shadow:0 0 0 1px #ffffff12, 0 0 90px #000000b0;
+    }
+    .겹침{ padding-left:9%; padding-right:9%; }
+  }
+  @media (max-height:560px){
+    .겹침{ gap:8px; padding:14px; }
+    h1{ font-size:1.35rem; }
+    h2{ font-size:1.4rem; }
+    p{ font-size:1rem; }
+  }
+
+  /* v3: 별자리 목표 줄 · 콤보 · 첫 밤 안내 · 새벽 별자리 */
+  #별자리줄{
+    position:absolute; top:calc(88px + env(safe-area-inset-top)); left:16px; right:16px;
+    display:flex; align-items:center; gap:8px; font-size:.82rem; font-weight:800;
+    color:var(--보조); text-shadow:0 2px 6px #000a; pointer-events:none;
+  }
+  #별자리줄[hidden]{ display:none; }
+  #별자리명{ color:#bcd4ff; white-space:nowrap; }
+  #별자리길{ flex:1 1 auto; height:5px; background:#ffffff22; border-radius:3px; overflow:hidden; }
+  #별자리길 span{ display:block; height:100%; width:0; background:#9ec5ff; border-radius:3px; }
+  #별자리수치{ margin-left:0; color:var(--보조); white-space:nowrap; }
+  #콤보칸{
+    position:absolute; left:0; right:0; top:calc(118px + env(safe-area-inset-top));
+    text-align:center; font-size:1.3rem; font-weight:900; color:var(--금);
+    text-shadow:0 2px 10px #000c; pointer-events:none;
+  }
+  #콤보칸[hidden]{ display:none; }
+  #콤보칸.on{ animation:콤보튐 .22s ease-out; }
+  @keyframes 콤보튐{ from{ transform:scale(1.3); } to{ transform:scale(1); } }
+  #첫안내{
+    position:absolute; left:16px; right:16px; bottom:calc(150px + env(safe-area-inset-bottom));
+    display:flex; flex-direction:column; align-items:center; gap:6px;
+    padding:12px 14px; border-radius:16px; background:#101a3ee6;
+    border:1.5px solid #ffd166aa; box-shadow:0 6px 24px #000a; text-align:center;
+    pointer-events:none;
+  }
+  #첫안내[hidden]{ display:none; }
+  #첫안내 p{ font-size:1.02rem; font-weight:800; }
+  #첫안내 button{
+    min-height:44px; min-width:44px; background:transparent; color:var(--보조);
+    border:1px solid #ffffff55; font-size:.9rem; padding:8px 14px; pointer-events:auto;
+  }
+  #끝별자리칸{ display:flex; flex-direction:column; align-items:center; gap:4px; }
+  #끝별자리칸[hidden]{ display:none; }
+  #끝별자리그림{ width:120px; height:96px; }
+  #끝별자리글{ font-size:.92rem; }
+
+  /* v4: 서사 · 피버 · 별자리 배경 · 보물 상점 */
+  #서사{ font-size:1rem; line-height:1.5; color:#dfe6ff; max-width:24em; text-shadow:0 1px 8px #9ec5ff44; }
+  #첫서사{ font-size:.86rem; color:#c9cdf0; line-height:1.4; }
+  #피버칸{
+    position:absolute; left:0; right:0; top:calc(118px + env(safe-area-inset-top));
+    text-align:center; font-size:1.15rem; font-weight:900; color:#fff3b0;
+    text-shadow:0 0 14px #ffd166cc, 0 2px 8px #000c; pointer-events:none;
+  }
+  #피버칸[hidden]{ display:none; }
+  #별자리대사{
+    position:absolute; left:16px; right:16px; top:calc(188px + env(safe-area-inset-top));
+    text-align:center; font-size:.92rem; font-weight:700; color:#cfe0ff;
+    text-shadow:0 2px 8px #000c; pointer-events:none;
+  }
+  #별자리대사[hidden]{ display:none; }
+  #끝장소{ font-size:.9rem; }
+  #끝서사{ font-size:.98rem; color:#dfe6ff; }
+  #끝선물{ background:#ffd16622; border-color:#ffd16688; }
+  #끝별자리대사{ font-size:.88rem; color:#cfe0ff; max-width:22em; }
+  #광고피버{ background:#ffffff22; color:var(--글); border:1px solid #ffffff66; }
+  #상점목록{ display:flex; flex-direction:column; gap:10px; width:100%; max-width:26em; }
+  .상품링크{
+    display:block; padding:12px 14px; border-radius:14px; min-height:48px;
+    background:#ffffff14; border:1px solid #ffffff55; color:var(--글);
+    font-size:.96rem; font-weight:800; text-decoration:none; line-height:1.4;
+  }
+  .상품링크:hover, .상품링크:focus-visible{ background:#ffffff26; outline:2px solid #fff; }
+
+  /* v5: 하늘 비행 · 아띠 옷장 & 동료 */
+  #포인트칸{ font-size:.92rem; font-weight:800; color:#ffe9a8; line-height:1.2; }
+  #점수줄{ display:flex; gap:8px; align-items:baseline; white-space:nowrap; }
+  #옷장열기, #새벽옷장열기{ background:#9ef3c9; color:#0c2a20; }
+  #끝포인트{ font-size:.86rem; }
+  #옷장모달{ justify-content:flex-start; gap:10px; padding-top:18px; padding-bottom:28px; background:var(--밤); }
+  #새벽화면{ background:var(--밤); }
+  .옷장구역{ width:100%; max-width:26em; text-align:left; }
+  .옷장제목{ width:100%; max-width:26em; text-align:left; font-size:.98rem; font-weight:900; color:#ffe9a8; margin:8px 0 0; }
+  .옷장칸들{ display:flex; flex-direction:column; gap:8px; width:100%; }
+  .옷장카드{ display:flex; align-items:center; gap:10px; padding:8px 10px; border-radius:14px; background:#ffffff12; border:1.5px solid #ffffff38; }
+  .옷장카드.입는중{ border-color:#ffd166; background:#ffd1661f; }
+  .옷장그림{ width:66px; height:52px; flex:0 0 auto; border-radius:10px; background:#0a1028; border:1px solid #ffffff22; }
+  .옷장글{ flex:1 1 auto; min-width:0; display:flex; flex-direction:column; gap:2px; }
+  .옷장이름{ font-size:.95rem; font-weight:900; line-height:1.25; }
+  .옷장설명{ font-size:.74rem; color:var(--보조); line-height:1.3; }
+  .옷장단추{ flex:0 0 auto; font-size:.82rem; padding:8px 10px; min-height:42px; min-width:76px; border-radius:12px; }
+  .옷장단추:disabled{ opacity:.5; cursor:default; }
+  .옷장단추.입는중{ background:#ffd166; color:#20143a; opacity:1; }
+  .옷장단추.해금{ background:#9ef3c9; color:#0c2a20; }
+  #옷장포인트{ font-weight:900; color:#ffe9a8; font-size:1.08rem; }
+  #옷장성장{ font-size:.8rem; color:#cfe0ff; }
+  #옷장슬롯힌트{ width:100%; max-width:26em; text-align:left; margin:0; }
+  #옷장알림{ font-size:.86rem; }
+  #옷장상점자리{ width:100%; max-width:26em; }
+  #옷장상점자리 .상품링크{ margin-top:8px; }
+</style>
+</head>
+<body>
+<main id="무대">
+  <canvas id="판" aria-label="Night sky play area. Attina walks on her own; tap stars to help her."></canvas>
+
+  <div id="머리말">
+    <div class="묶음">
+      <span id="레벨칸">Lv 1</span>
+      <div id="점수줄"><span id="점수">Stars 0</span><span id="포인트칸">Points 0</span></div>
+    </div>
+    <div class="묶음 오른쪽">
+      <span id="밤칸">Night 1 - 60s</span>
+      <span id="최고칸">Best 0</span>
+    </div>
+  </div>
+  <div id="레벨길" aria-hidden="true"><span></span></div>
+  <div id="별자리줄" hidden>
+    <span id="별자리명"></span>
+    <div id="별자리길" aria-hidden="true"><span></span></div>
+    <span id="별자리수치"></span>
+  </div>
+  <div id="콤보칸" hidden aria-live="polite"></div>
+  <div id="피버칸" hidden aria-live="polite"></div>
+  <div id="별자리대사" hidden aria-live="polite"></div>
+
+  <div id="첫안내" hidden role="dialog" aria-live="polite">
+    <p id="첫안내글">Tap the falling stars!</p>
+    <p id="첫서사"></p>
+    <button id="첫안내건너뛰기">Skip</button>
+  </div>
+
+  <button id="자동단추" aria-label="Stop auto walk" aria-pressed="true">Stop auto walk</button>
+  <div id="아래단추들">
+    <button id="일시정지" aria-label="Pause">Pause</button>
+    <button id="음소거" aria-label="Turn sound off">Sound on</button>
+  </div>
+
+  <div id="알림" hidden>Level up</div>
+
+  <div id="시작화면" class="겹침">
+    <p class="기록칩" id="최고안내">Your best - none yet</p>
+    <h1>Attina's Night Walk</h1>
+    <p id="규칙">Move Attina by dragging, tapping a side, or using the arrow keys. Catch falling stars, dodge dark clouds and sleep bubbles, and chain catches into Star Fever!</p>
+    <p id="서사"></p>
+    <p class="작게" id="모은별">Lv 1 - 0 stars collected</p>
+    <button id="시작">Start the night walk</button>
+    <div id="설정">
+      <button id="큰글씨" aria-pressed="false">Large text</button>
+      <button id="고대비" aria-pressed="false">High contrast</button>
+      <button id="언어" aria-label="Language">한국어</button>
+    </div>
+    <button id="옷장열기">Attina's Wardrobe &amp; Friends</button>
+  </div>
+
+  <div id="새벽화면" class="겹침" hidden>
+    <p class="작게" id="끝인사">Night 1 is over</p>
+    <h2><span id="끝앞">Stars</span> <span id="끝점수">0</span><span id="끝뒤"></span></h2>
+    <p id="끝비교">Look up at the sky.</p>
+    <p class="작게" id="끝기록">Lv 1 - best 0</p>
+    <p id="끝장소" class="기록칩"></p>
+    <p id="끝서사"></p>
+    <p id="끝선물" class="기록칩"></p>
+    <p id="끝포인트" class="기록칩" hidden></p>
+    <div id="끝별자리칸" hidden>
+      <svg id="끝별자리그림" viewBox="0 0 100 80" aria-hidden="true"></svg>
+      <p id="끝별자리글" class="기록칩"></p>
+      <p id="끝별자리대사" class="작게"></p>
+    </div>
+    <div id="광고자리"></div>
+    <button id="광고보상" hidden>Watch a video - double tonight's stars</button>
+    <button id="광고피버" hidden>Watch a video - start the next night in Star Fever</button>
+    <button id="다시" aria-label="Next night">Next night</button>
+    <button id="새벽옷장열기">Attina's Wardrobe &amp; Friends</button>
+    <p class="작게" id="자동안내">Next night starts in 8s</p>
+    <button id="기록지우기" class="글단추">Reset best score</button>
+  </div>
+
+  <div id="멈춤화면" class="겹침" hidden>
+    <h2>Paused</h2>
+    <p id="멈춤점수">Stars 0</p>
+    <p class="작게">Breathe, then walk again.</p>
+    <button id="계속">Continue</button>
+  </div>
+
+  <!-- 옷장시작 -->
+  <div id="옷장모달" class="겹침" hidden role="dialog" aria-modal="true" aria-labelledby="옷장제목">
+    <h2 id="옷장제목">Attina's Wardrobe &amp; Friends</h2>
+    <p id="옷장포인트">Star points: 0</p>
+    <p id="옷장성장" class="작게"></p>
+    <p id="옷장알림" class="기록칩" hidden></p>
+    <p class="옷장제목" id="옷장탈것제목"></p>
+    <div class="옷장칸들" id="옷장탈것들"></div>
+    <p class="옷장제목" id="옷장스킨제목"></p>
+    <div class="옷장칸들" id="옷장스킨들"></div>
+    <p class="옷장제목" id="옷장동료제목"></p>
+    <p class="작게" id="옷장슬롯힌트"></p>
+    <div class="옷장칸들" id="옷장동료들"></div>
+    <div id="옷장상점자리"></div>
+    <button id="옷장닫기" class="글단추">Close</button>
+  </div>
+  <!-- 옷장끝 -->
+
+  <div id="오류안내" role="alert" hidden>Something went wrong. Please reload.</div>
+</main>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ============================================================
+     CrazyGames SDK v3 브리지 — SDK가 없거나 초기화에 실패해도
+     게임은 그대로 돌아간다(전부 try/catch, no-op 폴백).
+     ============================================================ */
+  var CG = (function () {
+    var sdk = null, ready = false, 강제음소거 = false, 로케일 = "", 기기 = "", 데이터 = false;
+    var 대기로딩시작 = false, 대기로딩끝 = false;
+    function 조용(fn) { return function () { try { return fn.apply(null, arguments); } catch (e) { return undefined; } }; }
+    return {
+      get ready() { return ready; },
+      get locale() { return 로케일; },
+      get device() { return 기기; },
+      get muted() { return 강제음소거; },
+      get dataOn() { return 데이터; },
+      init: function () {
+        try {
+          if (!window.CrazyGames || !window.CrazyGames.SDK) return Promise.resolve(false);
+          return window.CrazyGames.SDK.init().then(function () {
+            sdk = window.CrazyGames.SDK;
+            try {
+              var si = sdk.user && sdk.user.systemInfo;
+              if (si) { 로케일 = si.locale || ""; 기기 = (si.device && si.device.type) || ""; }
+            } catch (e) {}
+            try {
+              var st = sdk.game && sdk.game.settings;
+              강제음소거 = !!(st && st.muteAudio);
+              if (sdk.game && sdk.game.addSettingsChangeListener) {
+                sdk.game.addSettingsChangeListener(function (s) {
+                  강제음소거 = !!(s && s.muteAudio);
+                  if (typeof window.__cg음소거알림 === "function") window.__cg음소거알림();
+                });
+              }
+            } catch (e) {}
+            try { 데이터 = !!(sdk.data && sdk.data.getItem && sdk.data.setItem); } catch (e) { 데이터 = false; }
+            try { if (sdk.banner && typeof sdk.banner.isBannerAdsEnabled === "function") 광고가능 = !!sdk.banner.isBannerAdsEnabled(); } catch (e) { 광고가능 = true; }
+            try { if (대기로딩시작) sdk.game.loadingStart(); if (대기로딩끝) sdk.game.loadingStop(); 대기로딩시작 = 대기로딩끝 = false; } catch (e) {}
+            ready = true;
+            return true;
+          }).catch(function () { return false; });
+        } catch (e) { return Promise.resolve(false); }
+      },
+      loadingStart: 조용(function () { if (sdk && sdk.game) sdk.game.loadingStart(); else 대기로딩시작 = true; }),
+      loadingStop: 조용(function () { if (sdk && sdk.game) sdk.game.loadingStop(); else 대기로딩끝 = true; }),
+      gameplayStart: 조용(function () { if (sdk && sdk.game) sdk.game.gameplayStart(); }),
+      gameplayStop: 조용(function () { if (sdk && sdk.game) sdk.game.gameplayStop(); }),
+      읽기: function (키) {
+        try { if (데이터) return sdk.data.getItem(키); } catch (e) {}
+        try { return localStorage.getItem(키); } catch (e) { return null; }
+      },
+      쓰기: function (키, 값) {
+        try { if (데이터) { sdk.data.setItem(키, 값); return true; } } catch (e) {}
+        try { localStorage.setItem(키, 값); return true; } catch (e) { return false; }
+      },
+      지우기: function (키) {
+        try { if (데이터) sdk.data.removeItem(키); } catch (e) {}
+        try { localStorage.removeItem(키); } catch (e) {}
+      },
+      /* ── 광고 (정식 출시 판에서만 실제로 불린다) ── */
+      광고요청: function (종류, 콜백) {
+        if (!ready || !sdk || !sdk.ad || !sdk.ad.requestAd) { 콜백.실패 && 콜백.실패({ code: "unavailable" }); return; }
+        try {
+          sdk.ad.requestAd(종류, {
+            adStarted: 조용(function () { 콜백.시작 && 콜백.시작(); }),
+            adFinished: 조용(function () { 콜백.끝 && 콜백.끝(); }),
+            adError: 조용(function (e) { 콜백.실패 && 콜백.실패(e || {}); })
+          });
+        } catch (e) { 콜백.실패 && 콜백.실패({ code: "other" }); }
+      },
+      배너요청: function (칸id, 폭, 높이) {
+        if (!ready || !sdk || !sdk.banner || !sdk.banner.requestBanner) return Promise.reject(new Error("no banner"));
+        try {
+          return Promise.resolve(sdk.banner.requestBanner({ id: 칸id, width: 폭, height: 높이 }));
+        } catch (e) { return Promise.reject(e); }
+      }
+    };
+  })();
+
+  /* 상점자료 시작 — v6(CrazyGames용 사본): 외부 상점 링크 없음, 상점 꺼짐 */
+  var 상점켜기 = false;
+  var 상점상품 = [];
+  var 상점문구 = {
+    en: { 열기: "", 제목: "", 안내: "", 약관: "", 닫기: "Close", 링크: "" },
+    ko: { 열기: "", 제목: "", 안내: "", 약관: "", 닫기: "닫기", 링크: "" }
+  };
+  /* 상점자료 끝 */
+
+  /* ============================================================
+     언어 — CrazyGames는 영어를 기본으로 요구한다. locale이 ko면 한국어.
+     ============================================================ */
+  var 문구 = {
+    en: {
+      제목: "Attina's Night Walk",
+      최고없음: "Your best - none yet",
+      최고있음: "Your best - {0}",
+      규칙: "Fly Attina freely across the night sky: drag anywhere to steer, tap to fly to a spot, or use the arrow keys / WASD. Catch falling stars, dodge storm clouds and sleep bubbles, and chain catches into Star Fever!",
+      레벨줄: "Collected {1} stars",
+      해금까지: " - {0} more Lv to {1}",
+      해금끝: " - every unlock open",
+      시작: "Start the night walk",
+      큰글씨: "Large text",
+      고대비: "High contrast",
+      언어: "한국어",
+      별: "Stars {0}",
+      밤: "Night {0} - {1}s",
+      최고: "Best {0}",
+      자동끄기: "Stop auto flight",
+      자동켜기: "Start auto flight",
+      일시정지: "Pause",
+      소리켜짐: "Sound on",
+      소리꺼짐: "Sound off",
+      소리끄기: "Turn sound off",
+      소리켜기: "Turn sound on",
+      밤끝: "Night {0} is over",
+      별앞: "Stars",
+      별뒤: "",
+      새기록이전: "A new best! {0} more than last night's {1}.",
+      새기록첫: "Your first record: {0} stars tonight.",
+      지난보다많이: "That is {0} more than last night.",
+      지난보다적게: "That is {0} fewer than last night. Your best is {1}.",
+      그냥: "You gathered {0} stars while the night grew deep.",
+      기록줄: "Lv {0} - best {1}",
+      다음밤: "Next night starts in {0}s",
+      다시: "Next night",
+      지우기: "Reset best score",
+      멈춤: "Paused",
+      멈춤점수: "Stars {0}",
+      멈춤안내: "Breathe, then walk again.",
+      계속: "Continue",
+      해금됨: "Lv {0} - {1} unlocked!",
+      레벨달성: "Lv {0} reached!",
+      오류: "Something went wrong. Please reload.",
+      광고보상: "Watch a video - double tonight's stars",
+      광고없음: "No video available right now. Try again later.",
+      해금목도리: "Scarf",
+      해금동생: "Little cat",
+      해금등불: "Lantern",
+      해금은방울: "Silver bell",
+      해금반딧불: "Fireflies",
+      콤보: "COMBO x{0}",
+      별자리완료: "Constellation lit",
+      별자리다음: "{0} more stars to finish",
+      별자리끝: "Every constellation is lit",
+      별자리완성: "Constellation lit - {0}!",
+      튜토1: "Drag anywhere, tap a spot, or use the arrow keys / WASD to fly Attina through the sky - catch the falling stars!",
+      튜토2: "Nice! Don't touch storm clouds or sleep bubbles - they break your combo. Chain catches to start Star Fever!",
+      건너뛰기: "Skip",
+      소원: "Wish star",
+      소원알림: "Wish granted! +5",
+      서사: "To brighten her sleeping keeper's weary night, Attina gathers the lost constellations of dreams.",
+      피버: "STAR FEVER!",
+      피버시작: "Star Fever! Golden stars are falling!",
+      먹구름맞음: "Ouch - a storm cloud broke your combo!",
+      졸음방울맞음: "A sleep bubble broke your combo!",
+      광고피버: "Watch a video - start the next night in Star Fever",
+      피버예약알림: "Star Fever is booked for the next night!",
+      포인트: "Points {0}",
+      성장줄: "Lv {0} · flight speed +{1}% · companion slots {2} · rewards ×{3}",
+      속도혜택: "Flight speed +{0}%",
+      슬롯혜택: "Companion slot {0}",
+      보상혜택: "Rewards ×{0}",
+      성장알림: "Lv {0}! {1}",
+      옷장열기: "Attina's Wardrobe & Friends",
+      옷장제목: "Attina's Wardrobe & Friends",
+      옷장포인트: "Star points: {0}",
+      옷장탈것제목: "Mounts",
+      옷장스킨제목: "Cat skins",
+      옷장동료제목: "Companions",
+      옷장슬롯힌트: "Companion slots {0}/{1} - Lv 4 opens a 2nd slot, Lv 7 a 3rd",
+      해금: "Unlock {0}P",
+      입기: "Equip",
+      입는중: "Wearing",
+      동행: "Join",
+      빼기: "Rest",
+      슬롯가득: "Slots full",
+      포인트부족: "Not enough points",
+      해금완료: "{0} unlocked!",
+      입음알림: "{0} equipped!",
+      동료합류알림: "{0} joined you!",
+      동료쉬기알림: "{0} is resting.",
+      배지자석: "MAGNET",
+      배지방패: "SHIELD",
+      배지2배: "x2",
+      방어막알림: "Bbo blocked the hit!",
+      방어막준비완료: "Bbo's shield is ready again!",
+      옷장상점제목: "Keepsake shop (optional)",
+      끝포인트문: "Tonight {0} stars · Star points {1}"
+    },
+    ko: {
+      제목: "아띠의 밤 산책",
+      최고없음: "네 최고 기록 - 아직 없어요",
+      최고있음: "네 최고 기록 - {0}",
+      규칙: "하늘을 자유롭게 날아요 — 화면을 끌면 아띠가 손끝을 따라가고, 톡 누르면 그곳으로 날아가며, 방향키·WASD로도 움직여요. 떨어지는 별을 잡고 폭풍 구름과 졸음 방울을 피해 별빛 피버를 터뜨려요!",
+      레벨줄: "지금까지 모은 별 {1}개",
+      해금까지: " - {1}까지 {0}Lv",
+      해금끝: " - 모든 해금을 열었어요",
+      시작: "밤 산책 시작",
+      큰글씨: "큰 글씨",
+      고대비: "고대비",
+      언어: "English",
+      별: "별 {0}",
+      밤: "밤 {0} - {1}초",
+      최고: "최고 {0}",
+      자동끄기: "자동 비행 끄기",
+      자동켜기: "자동 비행 켜기",
+      일시정지: "일시정지",
+      소리켜짐: "소리 켜짐",
+      소리꺼짐: "소리 꺼짐",
+      소리끄기: "소리 끄기",
+      소리켜기: "소리 켜기",
+      밤끝: "{0}번째 밤이 저물었어요",
+      별앞: "별",
+      별뒤: "개",
+      새기록이전: "최고 기록이에요! 지난번 {1}개보다 {0}개 더 모았어요.",
+      새기록첫: "첫 기록을 남겼어요. {0}개를 모았어요.",
+      지난보다많이: "지난번보다 {0}개 더 모았어요.",
+      지난보다적게: "지난번보다 {0}개 적게 모았어요. 최고는 {1}개예요.",
+      그냥: "밤이 깊어가는 동안 {0}개를 모았어요.",
+      기록줄: "Lv {0} - 최고 {1}",
+      다음밤: "{0}초 뒤 다음 밤이 시작돼요",
+      다시: "다음 밤",
+      지우기: "최고 기록 지우기",
+      멈춤: "잠깐 멈춤",
+      멈춤점수: "별 {0}",
+      멈춤안내: "숨 고르고 다시 가요.",
+      계속: "계속",
+      해금됨: "Lv {0} - {1} 해금!",
+      레벨달성: "Lv {0} 달성!",
+      오류: "잠시 문제가 생겼어요. 다시 시작해 주세요.",
+      광고보상: "영상 보고 오늘 밤 별 두 배",
+      광고없음: "지금은 볼 수 있는 영상이 없어요. 이따 다시 해 보세요.",
+      해금목도리: "목도리",
+      해금동생: "동생 고양이",
+      해금등불: "등불",
+      해금은방울: "은방울",
+      해금반딧불: "반딧불",
+      콤보: "연속 x{0}",
+      별자리완료: "별자리 완성",
+      별자리다음: "완성까지 {0}개 남음",
+      별자리끝: "모든 별자리를 밝혔어요",
+      별자리완성: "별자리 완성 - {0}!",
+      튜토1: "화면을 끌거나 톡 누르거나 방향키·WASD로 아띠를 하늘에 날려, 떨어지는 별을 잡아 보세요!",
+      튜토2: "좋아요! 폭풍 구름·졸음 방울에 닿으면 연속이 끊겨요. 이어 잡으면 별빛 피버가 터져요!",
+      건너뛰기: "건너뛰기",
+      소원: "소원별",
+      소원알림: "소원 성취! +5",
+      서사: "잠든 집사의 지친 밤을 밝히기 위해, 아띠가 잃어버린 꿈의 별자리를 모아요.",
+      피버: "별빛 피버!",
+      피버시작: "별빛 피버! 황금별이 쏟아져요!",
+      먹구름맞음: "폭풍 구름에 걸려 연속이 끊겼어요!",
+      졸음방울맞음: "졸음 방울에 걸려 연속이 끊겼어요!",
+      광고피버: "영상 보고 다음 밤을 별빛 피버로 시작",
+      피버예약알림: "다음 밤은 별빛 피버로 시작해요!",
+      포인트: "포인트 {0}",
+      성장줄: "Lv {0} · 비행 속도 +{1}% · 동료 슬롯 {2}칸 · 보상 ×{3}",
+      속도혜택: "비행 속도 +{0}%",
+      슬롯혜택: "동료 슬롯 {0}칸",
+      보상혜택: "보상 ×{0}",
+      성장알림: "Lv {0} 달성! {1}",
+      옷장열기: "아띠 옷장 & 동료",
+      옷장제목: "아띠 옷장 & 동료",
+      옷장포인트: "별 포인트: {0}",
+      옷장탈것제목: "탈것",
+      옷장스킨제목: "고양이 스킨",
+      옷장동료제목: "동료",
+      옷장슬롯힌트: "동료 슬롯 {0}/{1} — Lv 4에 2칸, Lv 7에 3칸이 열려요",
+      해금: "해금 {0}P",
+      입기: "입기",
+      입는중: "입는 중",
+      동행: "동행",
+      빼기: "쉬기",
+      슬롯가득: "슬롯 가득",
+      포인트부족: "포인트 부족",
+      해금완료: "{0} 해금 완료!",
+      입음알림: "{0} 장착!",
+      동료합류알림: "{0} 동료 합류!",
+      동료쉬기알림: "{0} 동료 쉬는 중",
+      배지자석: "자석",
+      배지방패: "방어",
+      배지2배: "×2",
+      방어막알림: "뽀가 막아 줬어요!",
+      방어막준비완료: "뽀의 방어막이 다시 준비됐어요!",
+      옷장상점제목: "선택 소장 상품 (보물 상점)",
+      끝포인트문: "이번 밤 별 {0}개 · 지금 포인트 {1}P"
+    }
+  };
+  var 언어수동 = false;
+  function 브라우저언어() {
+    try {
+      var q = null;
+      try { q = new URLSearchParams(location.search).get("lang"); } catch (e) {}
+      if (q === "ko" || q === "en") { 언어수동 = true; return q; }
+      var l = (navigator.language || navigator.userLanguage || "en").toLowerCase();
+      return l.indexOf("ko") === 0 ? "ko" : "en";
+    } catch (e) { return "en"; }
+  }
+  var 언어 = 브라우저언어();
+  function t(키) {
+    var 표 = 문구[언어] || 문구.en;
+    var s = (표[키] !== undefined ? 표[키] : (문구.en[키] !== undefined ? 문구.en[키] : 키));
+    for (var i = 1; i < arguments.length; i++) s = s.split("{" + (i - 1) + "}").join(String(arguments[i]));
+    return s;
+  }
+  /* ── v5: 성장(레벨) — 비행 속도 · 동료 슬롯 · 보상 배수 ── */
+  function 속도배수lv(lv) { return 1 + Math.min(0.6, (lv - 1) * 0.03); }
+  function 보상배수lv(lv) { return Math.round((1 + Math.floor((lv - 1) / 3) * 0.1) * 100) / 100; }
+  function 슬롯수lv(lv) { return lv >= 7 ? 3 : (lv >= 4 ? 2 : 1); }
+  function 비행속도배수() { return 속도배수lv(레벨); }
+  function 보상배수() { return 보상배수lv(레벨); }
+  function 동료슬롯수() { return 슬롯수lv(레벨); }
+  function 성장문(lv) {
+    return t("성장줄", lv, Math.round((속도배수lv(lv) - 1) * 100), 슬롯수lv(lv), 보상배수lv(lv).toFixed(1));
+  }
+  function 성장변화문(이전lv, 새lv) {
+    var 조각 = [];
+    if (슬롯수lv(새lv) > 슬롯수lv(이전lv)) 조각.push(t("슬롯혜택", 슬롯수lv(새lv)));
+    if (보상배수lv(새lv) > 보상배수lv(이전lv) + 0.0001) 조각.push(t("보상혜택", 보상배수lv(새lv).toFixed(1)));
+    if (!조각.length) 조각.push(t("속도혜택", Math.round((속도배수lv(새lv) - 1) * 100)));
+    return 조각.join(" · ");
+  }
+
+  /* ── v5: 별 포인트로 여는 탈것 · 스킨 · 동료 ── */
+  var 탈것표 = [
+    { id: "wings", 값: 0, en: "Sky Wings", ko: "하늘 날개",
+      enD: "Soft feathered wings - always with you", koD: "가볍게 퍼덕이는 기본 날개" },
+    { id: "cloud", 값: 40, en: "Cloud Pillow", ko: "구름 베개",
+      enD: "Ride a fluffy cloud pillow", koD: "폭신한 구름 베개를 타고 둥실둥실" },
+    { id: "wand", 값: 90, en: "Magic Wand", ko: "마법 지팡이",
+      enD: "Glide on a sparkling star wand", koD: "별이 빛나는 지팡이를 타고 슈우웅" },
+    { id: "board", 값: 160, en: "Star Board", ko: "별 보드",
+      enD: "Surf the sky on a comet-tailed star board", koD: "별똥별 꼬리를 달고 하늘을 가르는 보드" }
+  ];
+  var 스킨표 = [
+    { id: "navy", 값: 0, en: "Navy Attina", ko: "남색 아띠",
+      enD: "Classic navy cat with a red neck scarf", koD: "빨간 목도리를 두른 기본 남색 아띠" },
+    { id: "cheese", 값: 50, en: "Cheese Cat", ko: "치즈냥",
+      enD: "Warm orange tabby with stripes", koD: "따뜻한 치즈빛 줄무늬 고양이" },
+    { id: "moon", 값: 120, en: "Moonlight Cloak", ko: "달빛 망토",
+      enD: "Silver fur and a crescent-moon cloak", koD: "은빛 털에 초승달 무늬 망토" }
+  ];
+  var 동료표 = [
+    { id: "fly", 값: 30, en: "Lumi the Firefly", ko: "노란 반딧불 루미",
+      enD: "MAGNET: pulls nearby stars to you", koD: "자석: 주변의 별을 끌어당겨요" },
+    { id: "bird", 값: 60, en: "Bbo the Little Bird", ko: "하얀 작은 새 뽀",
+      enD: "SHIELD: blocks one hit, then recharges", koD: "방어막: 적을 한 번 막아 주고 다시 충전돼요" },
+    { id: "fairy", 값: 100, en: "Miri the Star Fairy", ko: "민트 별요정 미리",
+      enD: "x2: doubles star points and score", koD: "×2: 별 포인트와 점수가 2배" }
+  ];
+  function 탈것찾기(id) { for (var i = 0; i < 탈것표.length; i++) if (탈것표[i].id === id) return 탈것표[i]; return null; }
+  function 스킨찾기(id) { for (var i = 0; i < 스킨표.length; i++) if (스킨표[i].id === id) return 스킨표[i]; return null; }
+  function 동료찾기(id) { for (var i = 0; i < 동료표.length; i++) if (동료표[i].id === id) return 동료표[i]; return null; }
+  function 항목이름(항) { return 언어 === "ko" ? 항.ko : 항.en; }
+  function 항목설명(항) { return 언어 === "ko" ? 항.koD : 항.enD; }
+
+  var 별포인트 = 0;
+  var 보유 = { 탈것: { wings: true }, 스킨: { navy: true }, 동료: {} };
+  var 입은탈것 = "wings", 입은스킨 = "navy", 입은동료 = [];
+  var 옷장열림 = false;
+  function 동료장착중(id) { for (var i = 0; i < 입은동료.length; i++) if (입은동료[i] === id) return true; return false; }
+
+  function 짐읽기() {
+    try {
+      var 보 = JSON.parse(CG.읽기("attina_owned") || "null");
+      보유 = { 탈것: { wings: true }, 스킨: { navy: true }, 동료: {} };
+      if (보 && typeof 보 === "object") {
+        if (보.탈것) for (var k in 보.탈것) if (보.탈것[k] && 탈것찾기(k)) 보유.탈것[k] = true;
+        if (보.스킨) for (var k2 in 보.스킨) if (보.스킨[k2] && 스킨찾기(k2)) 보유.스킨[k2] = true;
+        if (보.동료) for (var k3 in 보.동료) if (보.동료[k3] && 동료찾기(k3)) 보유.동료[k3] = true;
+      }
+      입은탈것 = "wings"; 입은스킨 = "navy"; 입은동료 = [];
+      var 장 = JSON.parse(CG.읽기("attina_equip") || "null");
+      if (장 && typeof 장 === "object") {
+        if (장.탈것 && 보유.탈것[장.탈것]) 입은탈것 = 장.탈것;
+        if (장.스킨 && 보유.스킨[장.스킨]) 입은스킨 = 장.스킨;
+        if (장.동료 && 장.동료.length) {
+          var 새 = [];
+          for (var i = 0; i < 장.동료.length; i++) {
+            var d = 장.동료[i];
+            if (보유.동료[d] && 새.indexOf(d) < 0) 새.push(d);
+          }
+          입은동료 = 새.slice(0, 동료슬롯수());
+        }
+      }
+    } catch (e) {}
+  }
+  function 짐저장() {
+    CG.쓰기("attina_owned", JSON.stringify(보유));
+    CG.쓰기("attina_equip", JSON.stringify({ 탈것: 입은탈것, 스킨: 입은스킨, 동료: 입은동료 }));
+  }
+
+  /* 옷장 카드 미리보기 — 실제 게임 그림 함수를 그대로 작은 캔버스에 그린다 */
+  function 미리그리기(화면, 종류, id) {
+    var pctx = 화면.getContext("2d");
+    var 옛ctx = ctx, 옛고대 = 고대비켜짐;
+    ctx = pctx; 고대비켜짐 = false;
+    try {
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      ctx.clearRect(0, 0, 144, 112);
+      var 그 = ctx.createLinearGradient(0, 0, 0, 112);
+      그.addColorStop(0, "#1a2456"); 그.addColorStop(1, "#0a0e24");
+      ctx.fillStyle = 그; ctx.fillRect(0, 0, 144, 112);
+      ctx.fillStyle = "rgba(255,255,255,0.55)";
+      ctx.fillRect(14, 16, 2, 2); ctx.fillRect(122, 26, 2, 2); ctx.fillRect(108, 12, 1.5, 1.5); ctx.fillRect(26, 92, 1.5, 1.5);
+      if (종류 === "탈것") {
+        ctx.save(); ctx.translate(72, 44); ctx.scale(0.62, 0.62);
+        if (id === "cloud") 구름베개그리기(300);
+        else if (id === "wand") 마법지팡이그리기(300);
+        else if (id === "board") 별보드그리기(300);
+        else 날개그리기(300);
+        고양이몸그리기(입은스킨, 300);
+        ctx.restore();
+      } else if (종류 === "스킨") {
+        ctx.save(); ctx.translate(72, 58); ctx.scale(0.62, 0.62);
+        날개그리기(300);
+        고양이몸그리기(id, 300);
+        ctx.restore();
+      } else {
+        ctx.save(); ctx.translate(72, 58); ctx.scale(1.9, 1.9);
+        if (id === "fly") 반딧불그리기(0, 0, 300);
+        else if (id === "bird") 작은새다그리기(0, 0, 300);
+        else if (id === "fairy") 별요정그리기(0, 0, 300);
+        ctx.restore();
+      }
+    } catch (e) {}
+    ctx = 옛ctx; 고대비켜짐 = 옛고대;
+  }
+
+  function 옷장카드만들기(종류, 항) {
+    var 보유중 = 종류 === "탈것" ? !!보유.탈것[항.id] : (종류 === "스킨" ? !!보유.스킨[항.id] : !!보유.동료[항.id]);
+    var 입음 = 종류 === "탈것" ? 입은탈것 === 항.id : (종류 === "스킨" ? 입은스킨 === 항.id : 입은동료.indexOf(항.id) >= 0);
+    var 카드 = document.createElement("div");
+    카드.className = "옷장카드" + (입음 ? " 입는중" : "");
+    카드.setAttribute("data-종류", 종류); 카드.setAttribute("data-id", 항.id);
+    var 그림 = document.createElement("canvas");
+    그림.className = "옷장그림"; 그림.width = 144; 그림.height = 112;
+    미리그리기(그림, 종류, 항.id);
+    var 글 = document.createElement("div"); 글.className = "옷장글";
+    var 이름 = document.createElement("span"); 이름.className = "옷장이름";
+    이름.textContent = 항목이름(항);
+    var 설명 = document.createElement("span"); 설명.className = "옷장설명";
+    설명.textContent = 항목설명(항);
+    글.appendChild(이름); 글.appendChild(설명);
+    var 단추 = document.createElement("button"); 단추.className = "옷장단추";
+    단추.setAttribute("data-작업", 종류 + ":" + 항.id);
+    if (!보유중) {
+      단추.textContent = t("해금", 항.값);
+      단추.classList.add("해금");
+      if (항.값 > 별포인트) { 단추.disabled = true; 설명.textContent += " · " + t("포인트부족"); }
+    } else if (종류 === "동료") {
+      if (입음) { 단추.textContent = t("빼기"); }
+      else if (입은동료.length >= 동료슬롯수()) { 단추.textContent = t("슬롯가득"); 단추.disabled = true; }
+      else { 단추.textContent = t("동행"); }
+    } else {
+      if (입음) { 단추.textContent = t("입는중"); 단추.disabled = true; 단추.classList.add("입는중"); }
+      else { 단추.textContent = t("입기"); }
+    }
+    단추.addEventListener("click", function () { 옷장누르기(종류, 항.id); });
+    카드.appendChild(그림); 카드.appendChild(글); 카드.appendChild(단추);
+    return 카드;
+  }
+
+  function 옷장상점그리기() {
+    if (!옷장상점자리) return;
+    옷장상점자리.innerHTML = "";
+    if (!상점켜기) return;
+    var 상자 = document.createElement("div");
+    상자.className = "옷장구역";
+    var 제 = document.createElement("p"); 제.className = "옷장제목"; 제.textContent = t("옷장상점제목");
+    var 안 = document.createElement("p"); 안.className = "작게"; 안.textContent = 상점t("안내");
+    var 약 = document.createElement("p"); 약.className = "작게"; 약.textContent = 상점t("약관");
+    상자.appendChild(제); 상자.appendChild(안);
+    for (var i = 0; i < 상점상품.length; i++) {
+      var p = 상점상품[i];
+      var a = document.createElement("a");
+      a.className = "상품링크"; a.href = p.url; a.target = "_blank"; a.rel = "noopener noreferrer";
+      a.textContent = (언어 === "ko" ? p.ko : p.en) + " — " + 상점t("링크");
+      상자.appendChild(a);
+    }
+    상자.appendChild(약);
+    옷장상점자리.appendChild(상자);
+  }
+
+  function 옷장그리기() {
+    if (!옷장모달) return;
+    옷장제목.textContent = t("옷장제목");
+    옷장포인트.textContent = t("옷장포인트", 별포인트);
+    옷장성장.textContent = 성장문(레벨);
+    옷장탈것제목.textContent = t("옷장탈것제목");
+    옷장스킨제목.textContent = t("옷장스킨제목");
+    옷장동료제목.textContent = t("옷장동료제목");
+    옷장슬롯힌트.textContent = t("옷장슬롯힌트", 입은동료.length, 동료슬롯수());
+    옷장닫기단추.textContent = t("닫기");
+    옷장탈것들.innerHTML = "";
+    for (var i = 0; i < 탈것표.length; i++) 옷장탈것들.appendChild(옷장카드만들기("탈것", 탈것표[i]));
+    옷장스킨들.innerHTML = "";
+    for (var j = 0; j < 스킨표.length; j++) 옷장스킨들.appendChild(옷장카드만들기("스킨", 스킨표[j]));
+    옷장동료들.innerHTML = "";
+    for (var k = 0; k < 동료표.length; k++) 옷장동료들.appendChild(옷장카드만들기("동료", 동료표[k]));
+    옷장상점그리기();
+  }
+
+  function 옷장열기() {
+    if (!옷장모달) return;
+    옷장열림 = true;
+    옷장알림.hidden = true; 옷장알림.textContent = "";
+    옷장그리기();
+    옷장모달.hidden = false;
+    옷장모달.scrollTop = 0;
+    if (상태 === "새벽") 새다음 = Math.max(새다음, 60);
+    삑(620, 0.08);
+  }
+  function 옷장닫기() {
+    옷장열림 = false;
+    if (옷장모달) 옷장모달.hidden = true;
+    if (상태 === "새벽") 새다음 = Math.min(새다음, 4);
+    머리갱신(); 처음화면갱신();
+  }
+  function 옷장알림보이기(문) {
+    if (!옷장알림) return;
+    옷장알림.textContent = 문; 옷장알림.hidden = false;
+  }
+  function 옷장누르기(종류, id) {
+    var 항 = 종류 === "탈것" ? 탈것찾기(id) : (종류 === "스킨" ? 스킨찾기(id) : 동료찾기(id));
+    if (!항) return;
+    var 보유중 = 종류 === "탈것" ? !!보유.탈것[id] : (종류 === "스킨" ? !!보유.스킨[id] : !!보유.동료[id]);
+    if (!보유중) {
+      if (별포인트 < 항.값) return;
+      별포인트 -= 항.값;
+      if (종류 === "탈것") { 보유.탈것[id] = true; 입은탈것 = id; }
+      else if (종류 === "스킨") { 보유.스킨[id] = true; 입은스킨 = id; }
+      else { 보유.동료[id] = true; if (입은동료.length < 동료슬롯수()) 입은동료.push(id); }
+      숫자저장("attina_points", 별포인트);
+      짐저장();
+      레벨소리();
+      옷장알림보이기(t("해금완료", 항목이름(항)));
+    } else if (종류 === "동료") {
+      var idx = 입은동료.indexOf(id);
+      if (idx >= 0) {
+        입은동료.splice(idx, 1);
+        옷장알림보이기(t("동료쉬기알림", 항목이름(항)));
+      } else if (입은동료.length < 동료슬롯수()) {
+        입은동료.push(id);
+        옷장알림보이기(t("동료합류알림", 항목이름(항)));
+      } else return;
+      짐저장();
+      삑(740, 0.1);
+    } else {
+      if (종류 === "탈것" && 입은탈것 !== id) 입은탈것 = id;
+      else if (종류 === "스킨" && 입은스킨 !== id) 입은스킨 = id;
+      짐저장();
+      삑(720, 0.1);
+      옷장알림보이기(t("입음알림", 항목이름(항)));
+    }
+    옷장그리기();
+    머리갱신();
+    처음화면갱신();
+  }
+
+  CG.loadingStart();
+
+  var 판 = document.getElementById("판");
+  var ctx = 판.getContext("2d");
+  var 레벨칸 = document.getElementById("레벨칸");
+  var 점수칸 = document.getElementById("점수");
+  var 밤칸 = document.getElementById("밤칸");
+  var 최고칸 = document.getElementById("최고칸");
+  var 레벨길 = document.querySelector("#레벨길 span");
+  var 별자리줄 = document.getElementById("별자리줄");
+  var 별자리명칸 = document.getElementById("별자리명");
+  var 별자리수치칸 = document.getElementById("별자리수치");
+  var 별자리길칸2 = document.querySelector("#별자리길 span");
+  var 콤보칸 = document.getElementById("콤보칸");
+  var 첫안내 = document.getElementById("첫안내");
+  var 첫안내글 = document.getElementById("첫안내글");
+  var 첫안내건너뛰기 = document.getElementById("첫안내건너뛰기");
+  var 끝별자리칸 = document.getElementById("끝별자리칸");
+  var 끝별자리그림 = document.getElementById("끝별자리그림");
+  var 끝별자리글 = document.getElementById("끝별자리글");
+  var 끝별자리대사 = document.getElementById("끝별자리대사");
+  var 서사칸 = document.getElementById("서사");
+  var 첫서사 = document.getElementById("첫서사");
+  var 피버칸 = document.getElementById("피버칸");
+  var 별자리대사칸 = document.getElementById("별자리대사");
+  var 끝장소 = document.getElementById("끝장소");
+  var 끝서사 = document.getElementById("끝서사");
+  var 끝선물 = document.getElementById("끝선물");
+  var 광고피버단추 = document.getElementById("광고피버");
+  var 상점모달 = document.getElementById("상점모달");
+  var 상점열기단추 = document.getElementById("상점열기");
+  var 상점닫기단추 = document.getElementById("상점닫기");
+  var 상점제목 = document.getElementById("상점제목");
+  var 상점안내 = document.getElementById("상점안내");
+  var 상점목록 = document.getElementById("상점목록");
+  var 상점약관 = document.getElementById("상점약관");
+  var 포인트칸 = document.getElementById("포인트칸");
+  var 옷장모달 = document.getElementById("옷장모달");
+  var 옷장열기단추 = document.getElementById("옷장열기");
+  var 새벽옷장열기단추 = document.getElementById("새벽옷장열기");
+  var 옷장닫기단추 = document.getElementById("옷장닫기");
+  var 옷장제목 = document.getElementById("옷장제목");
+  var 옷장포인트 = document.getElementById("옷장포인트");
+  var 옷장성장 = document.getElementById("옷장성장");
+  var 옷장탈것제목 = document.getElementById("옷장탈것제목");
+  var 옷장스킨제목 = document.getElementById("옷장스킨제목");
+  var 옷장동료제목 = document.getElementById("옷장동료제목");
+  var 옷장슬롯힌트 = document.getElementById("옷장슬롯힌트");
+  var 옷장탈것들 = document.getElementById("옷장탈것들");
+  var 옷장스킨들 = document.getElementById("옷장스킨들");
+  var 옷장동료들 = document.getElementById("옷장동료들");
+  var 옷장상점자리 = document.getElementById("옷장상점자리");
+  var 옷장알림 = document.getElementById("옷장알림");
+  var 끝포인트 = document.getElementById("끝포인트");
+  var 시작화면 = document.getElementById("시작화면");
+  var 새벽화면 = document.getElementById("새벽화면");
+  var 끝인사 = document.getElementById("끝인사");
+  var 끝점수 = document.getElementById("끝점수");
+  var 끝비교 = document.getElementById("끝비교");
+  var 끝기록 = document.getElementById("끝기록");
+  var 자동안내 = document.getElementById("자동안내");
+  var 멈춤화면 = document.getElementById("멈춤화면");
+  var 멈춤점수 = document.getElementById("멈춤점수");
+  var 최고안내 = document.getElementById("최고안내");
+  var 모은별안내 = document.getElementById("모은별");
+  var 오류안내 = document.getElementById("오류안내");
+  var 알림칸 = document.getElementById("알림");
+  var 머리말 = document.getElementById("머리말");
+  var 레벨길칸 = document.getElementById("레벨길");
+  var 아래단추들 = document.getElementById("아래단추들");
+  var 자동단추 = document.getElementById("자동단추");
+  var 음소거단추 = document.getElementById("음소거");
+  var 큰글씨단추 = document.getElementById("큰글씨");
+  var 고대비단추 = document.getElementById("고대비");
+  var 언어단추 = document.getElementById("언어");
+  var 규칙칸 = document.getElementById("규칙");
+  var 제목칸 = document.querySelector("#시작화면 h1");
+  var 시작단추 = document.getElementById("시작");
+  var 다시단추 = document.getElementById("다시");
+  var 지우기단추 = document.getElementById("기록지우기");
+  var 일시정지단추 = document.getElementById("일시정지");
+  var 멈춤제목 = document.querySelector("#멈춤화면 h2");
+  var 멈춤안내칸 = document.querySelector("#멈춤화면 .작게");
+  var 계속단추 = document.getElementById("계속");
+  var 끝앞 = document.getElementById("끝앞");
+  var 끝뒤 = document.getElementById("끝뒤");
+  var 광고자리 = document.getElementById("광고자리");
+  var 광고보상단추 = document.getElementById("광고보상");
+  var 보상받음 = false;
+
+  var 광고켜기 = false;          // 빌드 시 full 판은 true
+  var 한밤 = 60;                 // 한 밤의 길이(초)
+  var 새벽기다림 = 8;             // 새벽 화면이 스스로 넘어가는 시간
+
+  /* ---------- 저장 ---------- */
+  function 숫자읽기(키, 기본) {
+    try {
+      var 값 = JSON.parse(CG.읽기(키));
+      return (typeof 값 === "number" && isFinite(값) && 값 >= 0) ? 값 : 기본;
+    } catch (e) { return 기본; }
+  }
+  function 숫자저장(키, 값) { CG.쓰기(키, JSON.stringify(값)); }
+  function 소리읽기() { try { return CG.읽기("attina_muted") !== "1"; } catch (e) { return true; } }
+  function 소리저장(켜짐) { CG.쓰기("attina_muted", 켜짐 ? "0" : "1"); }
+  function 설정읽기(키) { try { return CG.읽기(키) === "1"; } catch (e) { return false; } }
+  function 설정저장(키, 켜짐) { CG.쓰기(키, 켜짐 ? "1" : "0"); }
+
+  /* ---------- 소리 ---------- */
+  function 소리준비() {
+    try {
+      if (!오디오) {
+        var C = window.AudioContext || window.webkitAudioContext;
+        if (!C) return;
+        오디오 = new C();
+      }
+      if (오디오 && 오디오.state === "suspended" && 오디오.resume) 오디오.resume();
+    } catch (e) { if (!오디오) 오디오 = null; }
+  }
+  function 삑(높이, 길이, 종류, 크기) {
+    if (!오디오 || !소리켜짐 || CG.muted) return;
+    try {
+      var osc = 오디오.createOscillator(), 이득 = 오디오.createGain();
+      osc.type = 종류 || "sine";
+      osc.frequency.value = 높이;
+      이득.gain.value = 0;
+      이득.gain.linearRampToValueAtTime(크기 || 0.18, 오디오.currentTime + 0.01);
+      이득.gain.linearRampToValueAtTime(0, 오디오.currentTime + (길이 || 0.12));
+      osc.connect(이득); 이득.connect(오디오.destination);
+      osc.start(); osc.stop(오디오.currentTime + (길이 || 0.12) + 0.02);
+    } catch (e) {}
+  }
+  function 레벨소리() {
+    삑(523, 0.14); 삑(784, 0.2);
+    if (!오디오 || !소리켜짐 || CG.muted) return;
+    try {
+      var osc = 오디오.createOscillator(), 이득 = 오디오.createGain();
+      osc.type = "sine"; osc.frequency.value = 1046;
+      이득.gain.value = 0;
+      이득.gain.linearRampToValueAtTime(0.16, 오디오.currentTime + 0.18);
+      이득.gain.linearRampToValueAtTime(0, 오디오.currentTime + 0.46);
+      osc.connect(이득); 이득.connect(오디오.destination);
+      osc.start(오디오.currentTime + 0.16); osc.stop(오디오.currentTime + 0.5);
+    } catch (e) {}
+  }
+
+  /* ── v4: 오르골/벨 톤 밤 산책 BGM (32박 루프) ── */
+  var BGM박자 = 0.78;
+  var BGM가락 = [
+    [0, 659.25], [1, 783.99], [2, 880.0], [3, 783.99],
+    [4, 659.25], [5, 587.33], [6, 523.25], [7.5, 523.25],
+    [8, 587.33], [9, 659.25], [10, 783.99], [11, 659.25],
+    [12, 587.33], [13, 523.25], [14, 440.0],
+    [16, 523.25], [17, 659.25], [18, 783.99], [19, 880.0],
+    [20, 783.99], [21, 659.25], [22, 587.33],
+    [24, 659.25], [25, 587.33], [26, 523.25], [27, 440.0],
+    [28, 392.0], [29, 440.0], [30, 523.25]
+  ];
+  var BGM저음 = [
+    [0, 261.63], [2, 196.0], [4, 220.0], [6, 261.63],
+    [8, 261.63], [10, 196.0], [12, 220.0], [14, 261.63],
+    [16, 261.63], [18, 196.0], [20, 220.0], [22, 174.61],
+    [24, 220.0], [26, 196.0], [28, 220.0], [30, 261.63]
+  ];
+  function BGM벨(freq, 때, 세기, 길이) {
+    if (!오디오 || !BGM켜짐) return;
+    try {
+      var osc = 오디오.createOscillator(), 하모 = 오디오.createOscillator();
+      var 이득 = 오디오.createGain(), 하모이득 = 오디오.createGain();
+      osc.type = "sine"; osc.frequency.value = freq;
+      하모.type = "sine"; 하모.frequency.value = freq * 2.0;
+      하모이득.gain.value = 0.28;
+      이득.gain.setValueAtTime(0.0001, 때);
+      이득.gain.exponentialRampToValueAtTime(세기, 때 + 0.025);
+      이득.gain.exponentialRampToValueAtTime(0.0001, 때 + 길이);
+      osc.connect(이득); 하모.connect(하모이득); 하모이득.connect(이득); 이득.connect(오디오.destination);
+      osc.start(때); osc.stop(때 + 길이 + 0.05); 하모.start(때); 하모.stop(때 + 길이 + 0.05);
+    } catch (e) {}
+  }
+  function BGM틱() {
+    if (!BGM켜짐) return;
+    if (!오디오 || !소리켜짐 || CG.muted || 상태 !== "밤" || document.hidden) { BGM멈춤(); return; }
+    try {
+      var 지금 = 오디오.currentTime;
+      var 안전 = 0;
+      while (BGM기준 + BGM박 * BGM박자 < 지금 + 0.35 && 안전 < 16) {
+        var 박위 = ((BGM박 % 32) + 32) % 32;
+        var 때 = BGM기준 + BGM박 * BGM박자;
+        if (때 > 지금 - 0.08) {
+          for (var i = 0; i < BGM가락.length; i++) if (BGM가락[i][0] === 박위) BGM벨(BGM가락[i][1], 때, 0.055, 1.5);
+          for (var j = 0; j < BGM저음.length; j++) if (BGM저음[j][0] === 박위) BGM벨(BGM저음[j][1], 때, 0.032, 1.9);
+        }
+        BGM박 += 0.5; 안전++;
+      }
+    } catch (e) {}
+  }
+  function BGM시작() {
+    if (BGM켜짐 || !오디오) return;
+    try { if (오디오.state === "suspended" && 오디오.resume) 오디오.resume(); } catch (e) {}
+    BGM켜짐 = true; BGM박 = 0; BGM기준 = 오디오.currentTime + 0.12;
+    BGM타이머 = setInterval(BGM틱, 90);
+    BGM틱();
+  }
+  function BGM멈춤() {
+    if (BGM타이머) { clearInterval(BGM타이머); BGM타이머 = 0; }
+    BGM켜짐 = false;
+  }
+  function BGM다시() {
+    var 조건 = !!오디오 && 소리켜짐 && !CG.muted && 상태 === "밤" && !document.hidden;
+    if (조건) BGM시작(); else BGM멈춤();
+  }
+
+  /* ── v4: 콤보 음계 (도·레·미·솔·라) ── */
+  var 음계 = [523.25, 587.33, 659.25, 783.99, 880.0];
+  function 콤보음(연속값, 특별) {
+    if (!오디오 || !소리켜짐 || CG.muted) return;
+    var n = Math.max(1, 연속값) - 1;
+    var idx = n % 5, 옥 = Math.floor(n / 5) % 2;
+    var f = 음계[idx] * (옥 ? 2 : 1);
+    try {
+      var 지금 = 오디오.currentTime;
+      var osc = 오디오.createOscillator(), 이득 = 오디오.createGain();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(f, 지금);
+      이득.gain.setValueAtTime(0.0001, 지금);
+      이득.gain.exponentialRampToValueAtTime(특별 ? 0.16 : 0.12, 지금 + 0.015);
+      이득.gain.exponentialRampToValueAtTime(0.0001, 지금 + (특별 ? 0.45 : 0.32));
+      osc.connect(이득); 이득.connect(오디오.destination);
+      osc.start(지금); osc.stop(지금 + 0.5);
+      if (특별) {
+        var osc2 = 오디오.createOscillator(), 이득2 = 오디오.createGain();
+        osc2.type = "sine"; osc2.frequency.setValueAtTime(f * 2, 지금 + 0.06);
+        이득2.gain.setValueAtTime(0.0001, 지금 + 0.06);
+        이득2.gain.exponentialRampToValueAtTime(0.07, 지금 + 0.08);
+        이득2.gain.exponentialRampToValueAtTime(0.0001, 지금 + 0.42);
+        osc2.connect(이득2); 이득2.connect(오디오.destination);
+        osc2.start(지금 + 0.06); osc2.stop(지금 + 0.46);
+      }
+    } catch (e) {}
+  }
+
+  /* ── v4: 야옹 소리 · 피버 소리 · 피격 소리 ── */
+  function 야옹소리() {
+    if (!오디오 || !소리켜짐 || CG.muted) return;
+    try {
+      var 지금 = 오디오.currentTime;
+      var osc = 오디오.createOscillator(), 이득 = 오디오.createGain(), 여과 = 오디오.createBiquadFilter();
+      osc.type = "sawtooth";
+      여과.type = "lowpass"; 여과.frequency.value = 1400; 여과.Q.value = 1.2;
+      osc.frequency.setValueAtTime(520, 지금);
+      osc.frequency.linearRampToValueAtTime(820, 지금 + 0.09);
+      osc.frequency.linearRampToValueAtTime(700, 지금 + 0.2);
+      osc.frequency.linearRampToValueAtTime(430, 지금 + 0.42);
+      이득.gain.setValueAtTime(0.0001, 지금);
+      이득.gain.linearRampToValueAtTime(0.14, 지금 + 0.03);
+      이득.gain.setValueAtTime(0.12, 지금 + 0.2);
+      이득.gain.exponentialRampToValueAtTime(0.0001, 지금 + 0.48);
+      osc.connect(여과); 여과.connect(이득); 이득.connect(오디오.destination);
+      osc.start(지금); osc.stop(지금 + 0.52);
+    } catch (e) {}
+  }
+  function 피버소리() {
+    if (!오디오 || !소리켜짐 || CG.muted) return;
+    var 음 = [523.25, 659.25, 783.99, 880.0, 1046.5];
+    for (var i = 0; i < 음.length; i++) 삑(음[i], 0.16, "sine", 0.12);
+  }
+  function 먹구름소리() {
+    삑(180, 0.16, "triangle", 0.12);
+    삑(120, 0.22, "sawtooth", 0.06);
+  }
+
+  /* ---------- 화면 크기 ---------- */
+  var W = 0, H = 0, DPR = 1;
+  function 크기맞춤() {
+    DPR = Math.min(2, window.devicePixelRatio || 1);
+    var r = 판.getBoundingClientRect();
+    W = Math.max(1, Math.round(r.width));
+    H = Math.max(1, Math.round(r.height));
+    판.width = Math.round(W * DPR);
+    판.height = Math.round(H * DPR);
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    if (!아띠x) 아띠x = W * 0.5;
+    if (!아띠y) 아띠y = Math.max(152, H * 0.58);
+    아띠x = Math.max(34, Math.min(W - 34, 아띠x));
+    아띠y = Math.max(152, Math.min(H - 84, 아띠y));
+    하늘별만들기();
+    for (var i = 0; i < 별들.length; i++) {
+      별들[i].x = Math.max(20, Math.min(W - 20, 별들[i].x));
+    }
+  }
+  window.addEventListener("resize", 크기맞춤);
+  window.addEventListener("orientationchange", function () { setTimeout(크기맞춤, 120); });
+
+  /* ---------- 상태 ---------- */
+  var 상태 = "준비";           // 준비 · 밤 · 새벽 · 멈춤 · 끝
+  var 자동 = false;
+  var 밤 = 1, 점수 = 0, 총별 = 0, 최고 = 0, 지난별 = 0;
+  var 레벨 = 1, 레벨남은 = 0, 레벨필요 = 12;
+  var 남은 = 60, 새다음 = 0;
+  var 별들 = [], 유성들 = [], 조각들 = [], 구름들 = [], 하늘별들 = [];
+  var 다음별 = 0, 다음유성 = 0, 연속 = 0, 마지막잡은때 = 0;
+  var 소원들 = [], 다음소원 = 0;
+  var 튜토 = 0, 첫안내남음 = 0;
+  /* v4 */
+  var 방해들 = [], 다음방해 = 0;
+  var 피버남음 = 0, 피버예약 = false, 피버기준연속 = 0, 피버별남음 = 0;
+  var 시선x = 0, 시선y = 0, 깜빡남음 = 0, 깜빡다음 = 2.4 + Math.random() * 2;
+  var 웃는남음 = 0, 어지럼남음 = 0, 꼬리남음 = 0;
+  var 하트들 = [];
+  var 끌기중 = false, 끌기id = null, 왼쪽누름 = false, 오른쪽누름 = false;
+  var 별자리대사남음 = 0, 방금별자리 = -1;
+  var BGM켜짐 = false, BGM타이머 = 0, BGM박 = 0, BGM기준 = 0;
+  var 피버광고받음 = false;
+  var 지난때 = 0, 애니 = 0;
+  var 소리켜짐 = true, 오디오 = null;
+  var 아띠x = 0, 아띠y = 0, 아띠vx = 0, 아띠vy = 0, 아띠기울기 = 0;
+  var 아띠목표x = null, 아띠목표y = null;
+  var 끌기시작x = 0, 끌기시작y = 0, 끌기아띠x = 0, 끌기아띠y = 0, 끌기이동 = false;
+  var 위누름 = false, 아래누름 = false;
+  var 방어막남음 = 0, 방어막재장전 = 0;
+  var 고대비켜짐 = false;
+  var 알림남음 = 0;
+
+  var 해금표 = [
+    { 레벨: 3 }, { 레벨: 5 }, { 레벨: 6 }, { 레벨: 10 }, { 레벨: 12 }
+  ];
+
+  /* v3: 별자리 — 밤마다 모은 별이 쌓여 별자리 6개를 하나씩 밝힌다. */
+  var 별자리표 = [
+    { en: "Little Fish", ko: "작은 물고기", 별: 25,
+      대사en: "Little Fish - your keeper's sleeping breath swims between the stars like a little fish.",
+      대사ko: "작은 물고기 — 집사의 잠든 숨결이 물고기처럼 별 사이를 헤엄쳤어요.",
+      점: [[8,52],[26,32],[48,40],[62,20],[84,26],[74,54]] },
+    { en: "Kite", ko: "연", 별: 70,
+      대사en: "Kite - a worry let go in the alley rises like a kite on the wind.",
+      대사ko: "연 — 골목에서 놓아 버린 걱정이 연이 되어 바람에 날아갔어요.",
+      점: [[50,6],[86,30],[50,66],[14,30],[50,6],[62,48]] },
+    { en: "Lantern", ko: "등불", 별: 140,
+      대사en: "Lantern - above the clouds, it lights the way home for your keeper.",
+      대사ko: "등불 — 구름 위에서 집사가 늦게 돌아오는 길을 밝혀 주었어요.",
+      점: [[50,8],[50,26],[20,40],[80,40],[36,62],[64,62],[20,40],[80,40]] },
+    { en: "Crown", ko: "왕관", 별: 230,
+      대사en: "Crown - your keeper's pride sparkles in the moonlit lake.",
+      대사ko: "왕관 — 달빛 호수에 비친 집사의 자존심이 반짝였어요.",
+      점: [[16,56],[30,26],[50,46],[70,26],[84,56],[16,56]] },
+    { en: "Moon Boat", ko: "달배", 별: 340,
+      대사en: "Moon Boat - from the hill of stars, it carries the warm thoughts before sleep.",
+      대사ko: "달배 — 별의 언덕에서 잠들기 전 푸근한 생각을 태우고 갔어요.",
+      점: [[14,46],[32,62],[50,66],[68,62],[86,46],[60,36],[40,36],[14,46]] },
+    { en: "North Star", ko: "북극성", 별: 470,
+      대사en: "North Star - even at daybreak, it keeps the promise that tomorrow morning will come.",
+      대사ko: "북극성 — 새벽이 와도 내일 아침 다시 일어날 약속을 지켜요.",
+      점: [[50,8],[58,30],[86,30],[64,46],[72,68],[50,54],[28,68],[36,46],[14,30],[42,30],[50,8]] }
+  ];
+  function 별자리대사(i) { var c = 별자리표[i]; return c ? (언어 === "ko" ? c.대사ko : c.대사en) : ""; }
+
+  /* v4: 6단계 이야기 여정 — 1밤 잠든 집사의 방 … 6밤 새벽의 선물 */
+  var 장소표 = [
+    { en: "Night 1 · The Sleeping Keeper's Room", ko: "1밤 · 잠든 집사의 방",
+      시작en: "The keeper's room is quiet with sleep. Attina tiptoes out to find the first star.",
+      시작ko: "집사가 곤히 자는 방. 아띠는 살금살금 첫 별을 찾아 나서요.",
+      끝en: "Only your keeper's soft breathing is left in the room.",
+      끝ko: "방 안에는 집사의 잔잔한 숨소리만 남았어요.",
+      선물en: "Dawn gift - a tiny star glimmers by your keeper's pillow.",
+      선물ko: "새벽의 선물 — 집사의 베개 곁에 작은 별 하나가 반짝였어요." },
+    { en: "Night 2 · The Alley Outside the Window", ko: "2밤 · 창밖 골목",
+      시작en: "Outside the window, moonlight spills down the alley.",
+      시작ko: "창밖 골목은 달빛이 길을 따라 흘렀어요.",
+      끝en: "At the end of the alley, Attina looks back and gives a soft meow.",
+      끝ko: "골목 끝에서 아띠가 한 번 돌아보고 울었어요.",
+      선물en: "Dawn gift - the streetlamp at the alley's mouth blinks a hello.",
+      선물ko: "새벽의 선물 — 골목 어귀의 가로등이 아띠를 보고 깜빡였어요." },
+    { en: "Night 3 · Above the Clouds", ko: "3밤 · 구름 위",
+      시작en: "Attina floats up above the clouds, where the stars are close.",
+      시작ko: "아띠는 구름 위로 둥실 올라갔어요. 별들이 더 가까워졌어요.",
+      끝en: "Clouds follow Attina's pawprints like cotton candy.",
+      끝ko: "구름이 아띠의 발자국을 솜사탕처럼 따라왔어요.",
+      선물en: "Dawn gift - a tuft of cloud turns into star dust in your pocket.",
+      선물ko: "새벽의 선물 — 구름 한 조각이 별가루로 바뀌어 주머니에 들어왔어요." },
+    { en: "Night 4 · The Moonlit Lake", ko: "4밤 · 달빛 호수",
+      시작en: "Stars sink one by one into the moonlit lake. Attina pads across the water.",
+      시작ko: "달빛 호수에 별이 한 알씩 잠겨요. 아띠는 물 위를 살금살금 걸어요.",
+      끝en: "The moon's reflection sways, following Attina across the lake.",
+      끝ko: "호수 위로 달그림자가 아띠를 따라 흔들렸어요.",
+      선물en: "Dawn gift - the lake draws a round circle like the moon.",
+      선물ko: "새벽의 선물 — 호수가 달을 닮은 동그라미를 그려 보냈어요." },
+    { en: "Night 5 · The Hill of Stars", ko: "5밤 · 별의 언덕",
+      시작en: "From the hill of stars, the whole sky becomes Attina's stage.",
+      시작ko: "별의 언덕에 오르니 온 하늘이 아띠의 무대가 되었어요.",
+      끝en: "A wind over the hill carries sparkling star dust.",
+      끝ko: "언덕 위 바람이 반짝이는 별가루를 실어 왔어요.",
+      선물en: "Dawn gift - a little star of Attina's own blooms on the hilltop.",
+      선물ko: "새벽의 선물 — 언덕 꼭대기에 아띠만의 작은 별이 피어났어요." },
+    { en: "Night 6 · A Gift at Daybreak", ko: "6밤 · 새벽의 선물",
+      시작en: "Night softens into daybreak. Gather the last stars and give them to your keeper.",
+      시작ko: "밤이 물러가고 새벽이 와요. 마지막 별을 모아 집사에게 선물해요.",
+      끝en: "The sky begins to blush. Attina's walk is coming to an end.",
+      끝ko: "하늘이 붉게 물들기 시작했어요. 아띠의 산책이 끝나 갑니다.",
+      선물en: "Dawn gift - your keeper's dream smiles brightly for the first time.",
+      선물ko: "새벽의 선물 — 집사의 꿈이 처음으로 환하게 웃었어요." }
+  ];
+  function 장소단계() { return ((밤 - 1) % 6 + 6) % 6; }
+  function 장소문(단계값, 키) {
+    var s = 장소표[단계값]; if (!s) return "";
+    if (키 === "제목") return 언어 === "ko" ? s.ko : s.en;
+    return 언어 === "ko" ? s[키 + "ko"] : s[키 + "en"];
+  }
+  function 별자리이름(i) { var c = 별자리표[i]; return c ? (언어 === "ko" ? c.ko : c.en) : ""; }
+  function 별자리정보(총) {
+    var 완료 = 0;
+    for (var i = 0; i < 별자리표.length; i++) if (총 >= 별자리표[i].별) 완료 = i + 1;
+    var 다음 = 완료 < 별자리표.length ? 별자리표[완료] : null;
+    var 이전 = 완료 > 0 ? 별자리표[완료 - 1].별 : 0;
+    return {
+      완료: 완료, 다음: 다음, 이전: 이전,
+      비율: 다음 ? Math.max(0, Math.min(1, (총 - 이전) / Math.max(1, 다음.별 - 이전))) : 1,
+      남은: 다음 ? Math.max(0, 다음.별 - 총) : 0
+    };
+  }
+  function 별자리그림(i) {
+    var c = 별자리표[i]; if (!c) return "";
+    var 선 = "", s = "";
+    for (var k = 0; k < c.점.length; k++) 선 += c.점[k][0] + "," + c.점[k][1] + " ";
+    s += "<polyline points='" + 선 + "' fill='none' stroke='#ffe9a8' stroke-width='1.6' stroke-linejoin='round' stroke-linecap='round'/>";
+    for (var j = 0; j < c.점.length; j++) {
+      s += "<circle cx='" + c.점[j][0] + "' cy='" + c.점[j][1] + "' r='3.2' fill='#fff3c4'/>";
+    }
+    return s;
+  }
+  function 레벨계산(총) {
+    var lv = 1, 남은별 = Math.floor(총), 필요 = 12;
+    while (남은별 >= 필요 && lv < 99) { 남은별 -= 필요; lv += 1; 필요 = 12 + (lv - 1) * 8; }
+    return { 레벨: lv, 남은: 남은별, 필요: 필요 };
+  }
+
+  /* ---------- 하늘 ---------- */
+  function 하늘별만들기() {
+    하늘별들 = [];
+    var 수 = Math.max(30, Math.round(W * H / 9000));
+    for (var i = 0; i < 수; i++) {
+      하늘별들.push({
+        x: Math.random() * W,
+        y: 40 + Math.random() * Math.max(1, H - 100),
+        크: Math.random() < 0.82 ? 1.4 : 2.3,
+        씨: Math.random() * 6.28,
+        밝: 0.16 + Math.random() * 0.3
+      });
+    }
+  }
+
+  function 구름만들기() {
+    var r = 78 + Math.random() * 50;
+    구름들.push({
+      x: r * 0.5 + Math.random() * Math.max(1, W - r),
+      y: H * 0.64 + Math.random() * Math.max(1, H * 0.28),
+      r: r,
+      속: (Math.random() < 0.5 ? -1 : 1) * (6 + Math.random() * 8),
+      씨: Math.random() * 6.28
+    });
+  }
+
+  /* ---------- 별 ---------- */
+  function 별만들기() {
+    var r = 17 + Math.random() * 12;
+    var 황금 = Math.random() < (피버남음 > 0 ? 0.55 : 0.12);
+    var 가까이 = Math.random() < 0.62;
+    var x = 가까이
+      ? 아띠x + (Math.random() - 0.5) * Math.min(W * 0.9, 300)
+      : r + 16 + Math.random() * Math.max(1, W - r * 2 - 32);
+    x = Math.max(r + 14, Math.min(W - r - 14, x));
+    별들.push({
+      x: x, y: 128 + Math.random() * 50,
+      r: 황금 ? r * 0.8 : r,
+      황금: 황금,
+      속: (112 + Math.random() * 55) * (레벨 >= 6 ? 등불느림 : 1),
+      나이: 0, 씨: Math.random() * 6.28
+    });
+  }
+
+  function 유성만들기() {
+    var 왼쪽 = Math.random() < 0.5;
+    var 속 = 340 + Math.random() * 180;
+    유성들.push({
+      x: 왼쪽 ? -30 : W + 30,
+      y: 130 + Math.random() * Math.max(1, H - 330),
+      vx: 왼쪽 ? 속 : -속, vy: 80 + Math.random() * 80,
+      나이: 0, 삶: 2.4
+    });
+  }
+
+  function 소원만들기() {
+    소원들.push({
+      x: 56 + Math.random() * Math.max(1, W - 112),
+      y: 190 + Math.random() * Math.max(1, H * 0.32),
+      나이: 0, 삶: 6.5, r: 24, 씨: Math.random() * 6.28
+    });
+  }
+  function 소원그리기(sw) {
+    var 남 = 1 - sw.나이 / sw.삶;
+    if (남 <= 0) return;
+    var 맥 = 0.85 + 0.15 * Math.sin(sw.나이 * 6 + sw.씨);
+    var 빛 = ctx.createRadialGradient(sw.x, sw.y, 0, sw.x, sw.y, sw.r * 2.6);
+    빛.addColorStop(0, "rgba(180,220,255,0.95)");
+    빛.addColorStop(0.5, "rgba(140,190,255,0.45)");
+    빛.addColorStop(1, "rgba(140,190,255,0)");
+    ctx.globalAlpha = Math.min(1, 남 * 3);
+    ctx.fillStyle = 빛;
+    ctx.beginPath(); ctx.arc(sw.x, sw.y, sw.r * 2.6, 0, Math.PI * 2); ctx.fill();
+    ctx.save(); ctx.translate(sw.x, sw.y); ctx.rotate(sw.나이 * 0.8);
+    ctx.fillStyle = "#e8f4ff";
+    ctx.beginPath();
+    for (var i = 0; i < 10; i++) {
+      var 각 = (Math.PI / 5) * i - Math.PI / 2;
+      var 길 = (i % 2 === 0 ? sw.r : sw.r * 0.42) * 맥;
+      if (i === 0) ctx.moveTo(Math.cos(각) * 길, Math.sin(각) * 길);
+      else ctx.lineTo(Math.cos(각) * 길, Math.sin(각) * 길);
+    }
+    ctx.closePath(); ctx.fill(); ctx.restore();
+    ctx.globalAlpha = 1;
+    ctx.fillStyle = "#dff0ff";
+    ctx.font = "800 13px sans-serif"; ctx.textAlign = "center";
+    ctx.fillText(t("소원"), sw.x, sw.y + sw.r + 20);
+    ctx.textAlign = "start";
+  }
+
+  /* ── v5: 폭풍 구름(적) · 졸음 방울 — 배경과 확실히 분리 ── */
+  function 방해만들기() {
+    var 잡 = Math.random() < 0.5 ? "구름" : "방울";
+    var r = 잡 === "구름" ? 22 + Math.random() * 8 : 15 + Math.random() * 5;
+    방해들.push({
+      종류: 잡,
+      x: r + 20 + Math.random() * Math.max(1, W - r * 2 - 40),
+      y: 122 + Math.random() * 30,
+      r: r,
+      속: (잡 === "구름" ? 118 : 142) + Math.random() * 40 + Math.min(60, 레벨 * 3),
+      나이: 0, 씨: Math.random() * 6.28
+    });
+  }
+  function 방해그리기(b) {
+    if (b.종류 === "구름") {
+      /* 폭풍 구름: 붉은 위험 테두리 + 찌푸린 눈 + 노란 번개 */
+      ctx.save();
+      ctx.translate(b.x, b.y);
+      var r = b.r * 1.15;
+      var 펄 = 0.75 + 0.25 * Math.sin(b.나이 * 9 + b.씨);
+      var 위 = ctx.createRadialGradient(0, 0, r * 0.4, 0, 0, r * 1.9);
+      위.addColorStop(0, "rgba(255,64,90," + (0.32 * 펄).toFixed(2) + ")");
+      위.addColorStop(1, "rgba(255,64,90,0)");
+      ctx.fillStyle = 위; ctx.beginPath(); ctx.arc(0, 0, r * 1.9, 0, Math.PI * 2); ctx.fill();
+      /* 붉은 위험 테두리 — 구름 실루엣보다 살짝 큰 붉은 덩어리를 먼저 깐다 */
+      ctx.beginPath();
+      ctx.arc(-r * 0.62, r * 0.12, r * 0.5 + 3.4, 0, Math.PI * 2);
+      ctx.arc(0, -r * 0.18, r * 0.62 + 3.4, 0, Math.PI * 2);
+      ctx.arc(r * 0.62, r * 0.12, r * 0.5 + 3.4, 0, Math.PI * 2);
+      ctx.arc(0, r * 0.28, r * 0.56 + 3.4, 0, Math.PI * 2);
+      ctx.fillStyle = "#ff4d6a"; ctx.fill();
+      /* 구름 몸통 */
+      ctx.beginPath();
+      ctx.arc(-r * 0.62, r * 0.12, r * 0.5, 0, Math.PI * 2);
+      ctx.arc(0, -r * 0.18, r * 0.62, 0, Math.PI * 2);
+      ctx.arc(r * 0.62, r * 0.12, r * 0.5, 0, Math.PI * 2);
+      ctx.arc(0, r * 0.28, r * 0.56, 0, Math.PI * 2);
+      ctx.fillStyle = "#4a2a52"; ctx.fill();
+      ctx.lineWidth = 1.2; ctx.strokeStyle = "rgba(255,190,200,0.5)"; ctx.stroke();
+      for (var s = -1; s <= 1; s += 2) {
+        ctx.fillStyle = "#fff3b0";
+        ctx.beginPath(); ctx.ellipse(s * r * 0.32, -r * 0.08, r * 0.17, r * 0.15, s * 0.25, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = "#3a0d1a";
+        ctx.beginPath(); ctx.arc(s * r * 0.34, -r * 0.04, r * 0.075, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = "#ffd166"; ctx.lineWidth = 2.8; ctx.lineCap = "round";
+        ctx.beginPath();
+        ctx.moveTo(s * r * 0.12, -r * 0.34); ctx.lineTo(s * r * 0.56, -r * 0.2);
+        ctx.stroke();
+      }
+      ctx.strokeStyle = "#ffb3c1"; ctx.lineWidth = 2.2; ctx.lineCap = "round";
+      ctx.beginPath(); ctx.arc(0, r * 0.42, r * 0.22, Math.PI * 1.1, Math.PI * 1.9); ctx.stroke();
+      var 번 = 0.65 + 0.35 * Math.sin(b.나이 * 14 + b.씨);
+      ctx.fillStyle = "rgba(255,225,60," + 번.toFixed(2) + ")";
+      ctx.strokeStyle = "#ff9f1c"; ctx.lineWidth = 1.4;
+      ctx.beginPath();
+      ctx.moveTo(r * 0.05, r * 0.55);
+      ctx.lineTo(-r * 0.3, r * 1.0);
+      ctx.lineTo(-r * 0.02, r * 1.0);
+      ctx.lineTo(-r * 0.24, r * 1.5);
+      ctx.lineTo(r * 0.26, r * 0.92);
+      ctx.lineTo(-r * 0.02, r * 0.92);
+      ctx.lineTo(r * 0.2, r * 0.55);
+      ctx.closePath(); ctx.fill(); ctx.stroke();
+      ctx.restore();
+    } else {
+      /* 졸음 방울: 보라/붉은 경고 링 + 어지럼 파동 + z */
+      ctx.save();
+      ctx.translate(b.x, b.y + Math.sin(b.나이 * 4 + b.씨) * 2);
+      var r2 = b.r;
+      var 펄2 = 0.6 + 0.4 * Math.sin(b.나이 * 8 + b.씨);
+      var 빛 = ctx.createRadialGradient(0, 0, r2 * 0.3, 0, 0, r2 * 2.1);
+      빛.addColorStop(0, "rgba(255,70,140," + (0.30 * 펄2).toFixed(2) + ")");
+      빛.addColorStop(1, "rgba(255,70,140,0)");
+      ctx.fillStyle = 빛; ctx.beginPath(); ctx.arc(0, 0, r2 * 2.1, 0, Math.PI * 2); ctx.fill();
+      ctx.save();
+      ctx.rotate(b.나이 * 0.9);
+      ctx.strokeStyle = "rgba(255,93,143,0.95)"; ctx.lineWidth = 2.4;
+      ctx.setLineDash([5, 5]);
+      ctx.beginPath(); ctx.arc(0, 0, r2 * 1.5, 0, Math.PI * 2); ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.restore();
+      ctx.strokeStyle = "rgba(179,136,255,0.9)"; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.arc(0, 0, r2 * 1.12, 0, Math.PI * 2); ctx.stroke();
+      var 그 = ctx.createRadialGradient(-r2 * 0.3, -r2 * 0.35, 1, 0, 0, r2);
+      그.addColorStop(0, "rgba(190,150,255,0.95)"); 그.addColorStop(0.7, "rgba(110,70,200,0.92)"); 그.addColorStop(1, "rgba(60,30,120,0.95)");
+      ctx.fillStyle = 그;
+      ctx.beginPath(); ctx.arc(0, 0, r2, 0, Math.PI * 2); ctx.fill();
+      ctx.lineWidth = 2; ctx.strokeStyle = "#e2ccff"; ctx.stroke();
+      ctx.save(); ctx.rotate(b.나이 * 2.4);
+      ctx.strokeStyle = "rgba(255,122,194,0.85)"; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.ellipse(0, 0, r2 * 1.32, r2 * 0.46, 0, 0, Math.PI * 2); ctx.stroke();
+      ctx.restore();
+      ctx.save(); ctx.rotate(-b.나이 * 2.0 + 1);
+      ctx.strokeStyle = "rgba(190,150,255,0.75)"; ctx.lineWidth = 1.6;
+      ctx.beginPath(); ctx.ellipse(0, 0, r2 * 1.05, r2 * 0.4, 0, 0, Math.PI * 2); ctx.stroke();
+      ctx.restore();
+      ctx.fillStyle = "#fff0f6";
+      ctx.font = "900 " + Math.round(r2 * 1.05) + "px sans-serif";
+      ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      ctx.fillText("z", 0, 1);
+      ctx.textAlign = "start"; ctx.textBaseline = "alphabetic";
+      ctx.restore();
+    }
+  }
+
+  /* ── v4: 완성한 별자리가 밤하늘 배경에 은은하게 쌓인다 ── */
+  var 별자리자리 = [[0.22, 0.30], [0.76, 0.26], [0.25, 0.47], [0.77, 0.44], [0.5, 0.22], [0.5, 0.39]];
+  function 배경별자리그리기(t) {
+    if (고대비켜짐) return;
+    var 완료 = 별자리정보(총별).완료;
+    for (var i = 0; i < 완료 && i < 별자리표.length; i++) {
+      var c = 별자리표[i];
+      var sc = Math.max(0.45, Math.min(0.9, W / 430)) * (i === 5 ? 1.15 : 0.95);
+      var cx = W * 별자리자리[i][0], cy = H * 별자리자리[i][1];
+      var 맥 = 0.55 + 0.45 * Math.sin(t / 1100 + i * 1.3);
+      var 새것 = (방금별자리 === i && 별자리대사남음 > 0) ? 1 : 0;
+      var 밝 = 0.26 + 0.14 * 맥 + 새것 * 0.3;
+      ctx.save();
+      ctx.lineWidth = 1.4; ctx.lineJoin = "round"; ctx.lineCap = "round";
+      ctx.strokeStyle = "rgba(190,214,255," + Math.min(0.75, 밝).toFixed(2) + ")";
+      ctx.beginPath();
+      for (var k = 0; k < c.점.length; k++) {
+        var px = cx + (c.점[k][0] - 50) * sc, py = cy + (c.점[k][1] - 40) * sc;
+        if (k === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+      }
+      ctx.stroke();
+      for (var j = 0; j < c.점.length; j++) {
+        var qx = cx + (c.점[j][0] - 50) * sc, qy = cy + (c.점[j][1] - 40) * sc;
+        ctx.fillStyle = "rgba(255,243,196," + Math.min(1, 밝 + 0.25).toFixed(2) + ")";
+        ctx.beginPath(); ctx.arc(qx, qy, 2.2 + 새것 * 1.2, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = "rgba(180,210,255," + (밝 * 0.35).toFixed(2) + ")";
+        ctx.beginPath(); ctx.arc(qx, qy, 5.5 + 새것 * 3, 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.restore();
+    }
+  }
+
+  /* ── v4: 하트 이펙트 ── */
+  function 하트그리기() {
+    for (var i = 하트들.length - 1; i >= 0; i--) {
+      var h = 하트들[i];
+      h.나이 += 1 / 60;
+      if (h.나이 > h.삶) { 하트들.splice(i, 1); continue; }
+      var 비 = 1 - h.나이 / h.삶;
+      var x = h.x + h.vx * h.나이 + Math.sin(h.나이 * 7 + h.씨) * 6;
+      var y = h.y + h.vy * h.나이;
+      var s = h.크 * (0.7 + 0.3 * 비);
+      ctx.save();
+      ctx.globalAlpha = Math.min(1, 비 * 1.6);
+      ctx.translate(x, y);
+      ctx.fillStyle = "#ff8fb1";
+      ctx.beginPath();
+      ctx.moveTo(0, s * 0.35);
+      ctx.bezierCurveTo(-s * 0.9, -s * 0.3, -s * 0.5, -s * 1.0, 0, -s * 0.45);
+      ctx.bezierCurveTo(s * 0.5, -s * 1.0, s * 0.9, -s * 0.3, 0, s * 0.35);
+      ctx.fill();
+      ctx.restore();
+    }
+    ctx.globalAlpha = 1;
+  }
+
+  /* ── v4: 시선 · 깜빡임 · 표정 타이머 ── */
+  function 시선갱신(dt) {
+    var 목표 = null;
+    for (var i = 0; i < 별들.length; i++) if (!목표 || 별들[i].y > 목표.y) 목표 = 별들[i];
+    if (!목표) for (var j = 0; j < 방해들.length; j++) if (!목표 || 방해들[j].y > 목표.y) 목표 = 방해들[j];
+    var dx, dy;
+    if (목표) { dx = 목표.x - 아띠x; dy = 목표.y - 아띠y; }
+    else { dx = 0; dy = -80; }
+    var tx = Math.max(-1, Math.min(1, dx / 120)), ty = Math.max(-1, Math.min(1, dy / 120));
+    시선x += (tx - 시선x) * Math.min(1, dt * 10);
+    시선y += (ty - 시선y) * Math.min(1, dt * 10);
+    if (깜빡남음 > 0) 깜빡남음 -= dt;
+    else {
+      깜빡다음 -= dt;
+      if (깜빡다음 <= 0) { 깜빡남음 = 0.14; 깜빡다음 = 2.2 + Math.random() * 2.6; }
+    }
+    if (웃는남음 > 0) 웃는남음 -= dt;
+    if (어지럼남음 > 0) 어지럼남음 -= dt;
+    if (꼬리남음 > 0) 꼬리남음 -= dt;
+  }
+
+  /* ── v4: 피격 · 별빛 피버 ── */
+  function 피격(방) {
+    연속 = 0; 콤보갱신();
+    if (피버남음 > 0) { 피버남음 = 0; 피버칸.hidden = true; }
+    어지럼남음 = 1.1;
+    웃는남음 = 0;
+    알림칸.textContent = t(방.종류 === "구름" ? "먹구름맞음" : "졸음방울맞음");
+    알림칸.hidden = false; 알림남음 = 1.8;
+    먹구름소리();
+  }
+  function 피버별쏟기() {
+    for (var i = 0; i < 8; i++) {
+      별들.push({
+        x: 30 + Math.random() * Math.max(1, W - 60), y: 80 + Math.random() * 90,
+        r: 14 + Math.random() * 5, 황금: true, 속: 130 + Math.random() * 60, 나이: 0, 씨: Math.random() * 6.28
+      });
+    }
+  }
+  function 피버시작() {
+    피버남음 = 7; 피버별남음 = 0; 피버기준연속 = 연속;
+    피버칸.textContent = t("피버");
+    피버칸.hidden = false;
+    콤보칸.hidden = true;
+    피버소리();
+    피버별쏟기();
+  }
+  function 피버끝() {
+    피버남음 = 0; 피버칸.hidden = true; 피버기준연속 = 연속;
+    if (연속 >= 2) 콤보갱신();
+  }
+
+  function 별그리기(별) {
+    var 맥 = 0.86 + 0.14 * Math.sin(별.나이 * 7 + 별.씨);
+    var 빛 = ctx.createRadialGradient(별.x, 별.y, 0, 별.x, 별.y, 별.r * 2.1);
+    if (별.황금) {
+      빛.addColorStop(0, "rgba(255,214,102,0.95)");
+      빛.addColorStop(0.45, "rgba(255,170,50,0.5)");
+      빛.addColorStop(1, "rgba(255,170,50,0)");
+    } else {
+      빛.addColorStop(0, "rgba(255,236,170,0.95)");
+      빛.addColorStop(0.45, "rgba(255,214,102,0.5)");
+      빛.addColorStop(1, "rgba(255,214,102,0)");
+    }
+    ctx.fillStyle = 빛;
+    ctx.beginPath(); ctx.arc(별.x, 별.y, 별.r * 2.1, 0, Math.PI * 2); ctx.fill();
+
+    ctx.save();
+    ctx.translate(별.x, 별.y);
+    ctx.rotate(별.나이 * 0.9);
+    ctx.fillStyle = 별.황금 ? "rgba(255,226,150,1)" : "rgba(255,250,225,1)";
+    ctx.beginPath();
+    for (var i = 0; i < 10; i++) {
+      var 각 = (Math.PI / 5) * i - Math.PI / 2;
+      var 길 = (i % 2 === 0 ? 별.r : 별.r * 0.45) * 맥;
+      var x = Math.cos(각) * 길, y = Math.sin(각) * 길;
+      if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    }
+    ctx.closePath(); ctx.fill();
+    ctx.restore();
+  }
+
+  function 유성그리기(u) {
+    var 남은비 = 1 - u.나이 / u.삶;
+    if (남은비 <= 0) return;
+    var 꼬리x = u.x - u.vx * 0.075, 꼬리y = u.y - u.vy * 0.075;
+    var 그 = ctx.createLinearGradient(u.x, u.y, 꼬리x, 꼬리y);
+    그.addColorStop(0, "rgba(255,255,255," + (0.95 * 남은비).toFixed(2) + ")");
+    그.addColorStop(1, "rgba(200,225,255,0)");
+    ctx.strokeStyle = 그; ctx.lineWidth = 4; ctx.lineCap = "round";
+    ctx.beginPath(); ctx.moveTo(u.x, u.y); ctx.lineTo(꼬리x, 꼬리y); ctx.stroke();
+    ctx.fillStyle = "rgba(255,255,255," + (0.9 * 남은비).toFixed(2) + ")";
+    ctx.beginPath(); ctx.arc(u.x, u.y, 4.5, 0, Math.PI * 2); ctx.fill();
+  }
+
+  function 구름그리기(c) {
+    if (고대비켜짐) return;
+    var 그 = ctx.createRadialGradient(c.x, c.y, c.r * 0.2, c.x, c.y, c.r);
+    그.addColorStop(0, "rgba(190,205,255,0.16)");
+    그.addColorStop(0.65, "rgba(160,180,240,0.10)");
+    그.addColorStop(1, "rgba(140,160,230,0.0)");
+    ctx.fillStyle = 그;
+    ctx.beginPath();
+    ctx.ellipse(c.x, c.y, c.r * 0.92, c.r * 0.5, 0, 0, Math.PI * 2);
+    ctx.ellipse(c.x - c.r * 0.5, c.y + c.r * 0.08, c.r * 0.5, c.r * 0.32, 0, 0, Math.PI * 2);
+    ctx.ellipse(c.x + c.r * 0.5, c.y + c.r * 0.06, c.r * 0.52, c.r * 0.34, 0, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  function 조각그리기() {
+    for (var i = 조각들.length - 1; i >= 0; i--) {
+      var p = 조각들[i];
+      p.나이 += 1 / 60;
+      if (p.나이 > 0.7) { 조각들.splice(i, 1); continue; }
+      ctx.globalAlpha = 1 - p.나이 / 0.7;
+      ctx.strokeStyle = p.황금 ? "#ffd166" : "#ffe9a8";
+      ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.arc(p.x, p.y, 14 + p.나이 * 90, 0, Math.PI * 2); ctx.stroke();
+      ctx.globalAlpha = 1;
+      ctx.fillStyle = "#fff7d6";
+      ctx.font = "800 22px sans-serif";
+      ctx.fillText("+" + p.점, p.x + 10, p.y - 18 - p.나이 * 40);
+    }
+  }
+
+  /* ---------- v5: 아띠 · 탈것 · 스킨 · 동료 · 하늘 ---------- */
+  var 스킨색표 = {
+    navy: { 몸: "#5c6fd0", 머리: "#667bd8", 배: "#93a6f0", 귀: "#efa6bd", 눈: "#fff6d8", 눈동자: "#1b2244",
+            수염: "rgba(228,238,255,0.92)", 테두리: "rgba(12,18,50,0.5)", 보조: "#4859b8", 목도리: "#d3566a" },
+    cheese: { 몸: "#f0a754", 머리: "#f7bd6d", 배: "#ffe6bd", 귀: "#f08a9a", 눈: "#fff8de", 눈동자: "#4a2b12",
+              수염: "rgba(255,245,225,0.96)", 테두리: "rgba(70,35,5,0.55)", 보조: "#cf8130", 목도리: "#2f8f9e" },
+    moon: { 몸: "#c6cff2", 머리: "#dfe6ff", 배: "#f4f6ff", 귀: "#e8b4d8", 눈: "#fbf7e4", 눈동자: "#3a2b6b",
+            수염: "rgba(255,255,255,0.95)", 테두리: "rgba(45,50,100,0.5)", 보조: "#9aa6dc", 목도리: "#ffd166" }
+  };
+  function 별모양그리기(cx, cy, 바깥, 안쪽, 채움, 선) {
+    ctx.save(); ctx.translate(cx, cy); ctx.beginPath();
+    for (var i = 0; i < 10; i++) {
+      var 각 = (Math.PI / 5) * i - Math.PI / 2;
+      var 길 = (i % 2 === 0) ? 바깥 : 안쪽;
+      var x = Math.cos(각) * 길, y = Math.sin(각) * 길;
+      if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    }
+    ctx.closePath();
+    if (채움) { ctx.fillStyle = 채움; ctx.fill(); }
+    if (선) { ctx.lineWidth = 1.4; ctx.strokeStyle = 선; ctx.stroke(); }
+    ctx.restore();
+  }
+  function 배지그리기(x, y, 글자, 배경, 글색) {
+    ctx.save();
+    ctx.font = "900 11px system-ui, sans-serif";
+    var w = Math.max(30, ctx.measureText(글자).width + 12), h = 18;
+    var bx = x - w / 2, by = y - h / 2, r = 9;
+    ctx.beginPath();
+    ctx.moveTo(bx + r, by); ctx.lineTo(bx + w - r, by); ctx.arcTo(bx + w, by, bx + w, by + r, r);
+    ctx.lineTo(bx + w, by + h - r); ctx.arcTo(bx + w, by + h, bx + w - r, by + h, r);
+    ctx.lineTo(bx + r, by + h); ctx.arcTo(bx, by + h, bx, by + h - r, r);
+    ctx.lineTo(bx, by + r); ctx.arcTo(bx, by, bx + r, by, r);
+    ctx.closePath();
+    ctx.fillStyle = 배경; ctx.fill();
+    ctx.lineWidth = 1.3; ctx.strokeStyle = "rgba(255,255,255,0.8)"; ctx.stroke();
+    ctx.fillStyle = 글색; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    ctx.fillText(글자, x, y + 0.5);
+    ctx.restore();
+  }
+
+  function 날개그리기(t) {
+    var 박 = Math.sin(t / 130) * 0.38;
+    for (var s = -1; s <= 1; s += 2) {
+      ctx.save();
+      ctx.translate(s * 14, 6);
+      ctx.rotate(s * (-0.08 + 박));
+      ctx.scale(s, 1);
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      ctx.quadraticCurveTo(12, -20, 36, -24);
+      ctx.quadraticCurveTo(28, -12, 40, -8);
+      ctx.quadraticCurveTo(26, -2, 32, 8);
+      ctx.quadraticCurveTo(16, 6, 0, 12);
+      ctx.closePath();
+      var 그 = ctx.createLinearGradient(0, 0, 40, 0);
+      그.addColorStop(0, "rgba(205,222,255,0.95)");
+      그.addColorStop(1, "rgba(150,180,250,0.78)");
+      ctx.fillStyle = 그; ctx.fill();
+      ctx.lineWidth = 1.5; ctx.strokeStyle = "rgba(235,244,255,0.9)"; ctx.stroke();
+      ctx.restore();
+    }
+  }
+  function 구름베개그리기(t) {
+    ctx.save();
+    ctx.translate(0, Math.sin(t / 450) * 1.5);
+    ctx.shadowColor = "rgba(0,0,0,0.35)"; ctx.shadowBlur = 10; ctx.shadowOffsetY = 4;
+    var 그 = ctx.createLinearGradient(0, 20, 0, 52);
+    그.addColorStop(0, "#ffffff"); 그.addColorStop(1, "#c3d2f7");
+    ctx.fillStyle = 그;
+    var 구름 = [[-24, 32, 15, 11], [0, 35, 19, 13], [24, 32, 15, 11], [-11, 29, 14, 11], [11, 29, 14, 11]];
+    for (var i = 0; i < 구름.length; i++) {
+      ctx.beginPath(); ctx.ellipse(구름[i][0], 구름[i][1], 구름[i][2], 구름[i][3], 0, 0, Math.PI * 2); ctx.fill();
+    }
+    ctx.shadowBlur = 0; ctx.shadowOffsetY = 0;
+    ctx.lineWidth = 1.6; ctx.strokeStyle = "rgba(140,165,230,0.8)";
+    ctx.beginPath(); ctx.ellipse(0, 35, 40, 13, 0, 0, Math.PI); ctx.stroke();
+    ctx.fillStyle = "#ffd166";
+    ctx.beginPath(); ctx.moveTo(-36, 36); ctx.lineTo(-30, 34); ctx.lineTo(-33, 44); ctx.closePath(); ctx.fill();
+    ctx.beginPath(); ctx.moveTo(36, 36); ctx.lineTo(30, 34); ctx.lineTo(33, 44); ctx.closePath(); ctx.fill();
+    별모양그리기(-22, 36, 4.5, 2, "#8fa8f0", null);
+    별모양그리기(22, 36, 4.5, 2, "#8fa8f0", null);
+    ctx.restore();
+  }
+  function 마법지팡이그리기(t) {
+    ctx.save();
+    ctx.rotate(-0.12);
+    ctx.lineCap = "round";
+    ctx.strokeStyle = "#b9793f"; ctx.lineWidth = 6;
+    ctx.beginPath(); ctx.moveTo(-42, 34); ctx.quadraticCurveTo(0, 26, 38, 12); ctx.stroke();
+    ctx.strokeStyle = "#e6b270"; ctx.lineWidth = 2.4;
+    ctx.beginPath(); ctx.moveTo(-41, 31.5); ctx.quadraticCurveTo(0, 23.5, 37, 9.5); ctx.stroke();
+    ctx.strokeStyle = "#ff8fb1"; ctx.lineWidth = 4;
+    ctx.beginPath(); ctx.moveTo(-24, 31); ctx.quadraticCurveTo(-32, 40, -36, 44); ctx.stroke();
+    var sx = 42, sy = 10, 맥 = 0.9 + 0.1 * Math.sin(t / 160);
+    var 빛 = ctx.createRadialGradient(sx, sy, 0, sx, sy, 24);
+    빛.addColorStop(0, "rgba(255,230,130,0.85)"); 빛.addColorStop(1, "rgba(255,210,90,0)");
+    ctx.fillStyle = 빛; ctx.beginPath(); ctx.arc(sx, sy, 24, 0, Math.PI * 2); ctx.fill();
+    별모양그리기(sx, sy, 11 * 맥, 4.8 * 맥, "#ffe066", "#c98a2a");
+    ctx.restore();
+  }
+  function 별보드그리기(t) {
+    ctx.save();
+    for (var i = 0; i < 4; i++) {
+      var ry2 = 26 + i * 1.5, 길 = 34 + i * 9 + Math.sin(t / 120 + i) * 4;
+      var 꼬 = ctx.createLinearGradient(-30, ry2, -30 - 길, ry2 + 4);
+      꼬.addColorStop(0, "rgba(255,220,130," + (0.55 - i * 0.1).toFixed(2) + ")");
+      꼬.addColorStop(1, "rgba(255,170,90,0)");
+      ctx.strokeStyle = 꼬; ctx.lineWidth = 4 - i * 0.7; ctx.lineCap = "round";
+      ctx.beginPath(); ctx.moveTo(-28, ry2); ctx.lineTo(-30 - 길, ry2 + 5 + i * 2); ctx.stroke();
+    }
+    ctx.rotate(-0.08);
+    var 그 = ctx.createLinearGradient(-42, 0, 42, 0);
+    그.addColorStop(0, "#5b7cf0"); 그.addColorStop(0.5, "#6fd6e8"); 그.addColorStop(1, "#ffe066");
+    ctx.fillStyle = 그;
+    ctx.beginPath(); ctx.ellipse(0, 29, 46, 10, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.lineWidth = 2; ctx.strokeStyle = "rgba(255,255,255,0.9)"; ctx.stroke();
+    ctx.strokeStyle = "rgba(255,255,255,0.55)"; ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.moveTo(-28, 27); ctx.quadraticCurveTo(0, 24, 30, 26); ctx.stroke();
+    별모양그리기(33, 28, 6, 2.6, "#fff6c8", "#e2a93c");
+    ctx.restore();
+  }
+  function 달빛망토그리기(t) {
+    ctx.save();
+    ctx.beginPath();
+    ctx.moveTo(-17, -2);
+    ctx.quadraticCurveTo(-34, 10, -30, 32);
+    ctx.quadraticCurveTo(-12, 40, 0, 34);
+    ctx.quadraticCurveTo(12, 40, 30, 32);
+    ctx.quadraticCurveTo(34, 10, 17, -2);
+    ctx.closePath();
+    var 그 = ctx.createLinearGradient(0, -4, 0, 38);
+    그.addColorStop(0, "#3d3f8a"); 그.addColorStop(1, "#232659");
+    ctx.fillStyle = 그; ctx.fill();
+    ctx.lineWidth = 1.4; ctx.strokeStyle = "rgba(200,210,255,0.65)"; ctx.stroke();
+    ctx.fillStyle = "#ffe9a8";
+    ctx.beginPath(); ctx.arc(-14, 30.5, 5.6, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "#2b2d66";
+    ctx.beginPath(); ctx.arc(-11.4, 29.2, 4.7, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "#ffe9a8";
+    ctx.beginPath(); ctx.arc(15, 30, 2.2, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "#ffffff";
+    var 별들2 = [[16, 15], [13, 23], [-17, 15], [-19, 24]];
+    for (var i = 0; i < 별들2.length; i++) {
+      ctx.globalAlpha = 0.6 + 0.4 * Math.sin(t / 400 + i);
+      ctx.beginPath(); ctx.arc(별들2[i][0], 별들2[i][1], 1.4, 0, Math.PI * 2); ctx.fill();
+    }
+    ctx.restore();
+  }
+
+  /* 얼굴이 가리지 않은 아띠 — 머리·귀·눈·코·입·수염이 또렷, 목도리는 턱 아래 목에만 */
+  function 고양이몸그리기(스킨, t) {
+    var 색 = 스킨색표[스킨] || 스킨색표.navy;
+    var 고대 = 고대비켜짐;
+    if (!고대) {
+      var 글로 = ctx.createRadialGradient(0, -4, 6, 0, -4, 58);
+      글로.addColorStop(0, "rgba(160,190,255,0.24)");
+      글로.addColorStop(1, "rgba(160,190,255,0)");
+      ctx.fillStyle = 글로;
+      ctx.beginPath(); ctx.arc(0, -4, 58, 0, Math.PI * 2); ctx.fill();
+    }
+    if (스킨 === "moon" && !고대) 달빛망토그리기(t);
+    /* 꼬리 */
+    var 꼬리흔 = 꼬리남음 > 0 ? Math.sin(꼬리남음 * 30) * 10 : Math.sin(t / 380 + 0.4) * 4;
+    ctx.save();
+    ctx.strokeStyle = 고대 ? "#ffffff" : 색.몸; ctx.lineWidth = 7; ctx.lineCap = "round";
+    ctx.beginPath();
+    ctx.moveTo(-18, 10);
+    ctx.bezierCurveTo(-36, 14, -44, 꼬리흔, -34, -14 + 꼬리흔);
+    ctx.stroke();
+    ctx.fillStyle = 고대 ? "#cccccc" : 색.배;
+    ctx.beginPath(); ctx.arc(-34, -15 + 꼬리흔, 4.2, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
+    /* 몸통 */
+    ctx.save();
+    ctx.shadowColor = "rgba(0,0,0,0.45)"; ctx.shadowBlur = 8; ctx.shadowOffsetY = 3;
+    ctx.fillStyle = 고대 ? "#ffffff" : 색.몸;
+    ctx.beginPath(); ctx.ellipse(0, 9, 23, 17, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
+    ctx.lineWidth = 1.6; ctx.strokeStyle = 색.테두리; ctx.stroke();
+    /* 배 */
+    ctx.fillStyle = 고대 ? "#e6e6e6" : 색.배;
+    ctx.beginPath(); ctx.ellipse(1, 12.5, 12.5, 9, 0, 0, Math.PI * 2); ctx.fill();
+    if (스킨 === "cheese" && !고대) {
+      ctx.strokeStyle = 색.보조; ctx.lineWidth = 2.4; ctx.lineCap = "round";
+      ctx.beginPath(); ctx.moveTo(-15, 2); ctx.quadraticCurveTo(-13, 8, -15, 13); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(-19, 5); ctx.quadraticCurveTo(-17, 10, -19, 14); ctx.stroke();
+    }
+    /* 앞발 */
+    ctx.fillStyle = 고대 ? "#ffffff" : 색.머리;
+    ctx.strokeStyle = 색.테두리; ctx.lineWidth = 1.3;
+    ctx.beginPath(); ctx.ellipse(-9, 24, 6.2, 4.2, -0.15, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.ellipse(9, 24, 6.2, 4.2, 0.15, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    /* 목도리 띠 — 턱 아래 목에 자연스럽게 (얼굴 아님) */
+    if (!고대) {
+      ctx.save();
+      ctx.lineCap = "round";
+      ctx.strokeStyle = 색.목도리; ctx.lineWidth = 6.5;
+      ctx.beginPath(); ctx.moveTo(-14.5, -0.5); ctx.quadraticCurveTo(0, 10, 14.5, -0.5); ctx.stroke();
+      ctx.strokeStyle = "rgba(255,255,255,0.30)"; ctx.lineWidth = 1.8;
+      ctx.beginPath(); ctx.moveTo(-11, 1.6); ctx.quadraticCurveTo(0, 8.4, 11, 1.6); ctx.stroke();
+      ctx.fillStyle = 색.목도리;
+      ctx.beginPath(); ctx.arc(-12.5, 3.4, 3.6, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = 색.목도리; ctx.lineWidth = 4.6;
+      ctx.beginPath(); ctx.moveTo(-13, 5); ctx.quadraticCurveTo(-20, 12, -22, 19); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(-11, 5.5); ctx.quadraticCurveTo(-14, 13, -14, 21); ctx.stroke();
+      ctx.restore();
+    }
+    /* 머리 */
+    ctx.save();
+    ctx.shadowColor = "rgba(0,0,0,0.4)"; ctx.shadowBlur = 7;
+    ctx.fillStyle = 고대 ? "#ffffff" : 색.머리;
+    ctx.beginPath(); ctx.arc(0, -15, 18.5, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
+    ctx.lineWidth = 1.6; ctx.strokeStyle = 색.테두리; ctx.stroke();
+    /* 귀 */
+    for (var s = -1; s <= 1; s += 2) {
+      ctx.fillStyle = 고대 ? "#ffffff" : 색.머리;
+      ctx.beginPath();
+      ctx.moveTo(s * 16, -26); ctx.lineTo(s * 20, -45); ctx.lineTo(s * 3, -32);
+      ctx.closePath(); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = 고대 ? "#cccccc" : 색.귀;
+      ctx.beginPath();
+      ctx.moveTo(s * 14.5, -29); ctx.lineTo(s * 17.2, -39.5); ctx.lineTo(s * 7, -32.5);
+      ctx.closePath(); ctx.fill();
+    }
+    if (스킨 === "cheese" && !고대) {
+      ctx.strokeStyle = 색.보조; ctx.lineWidth = 2.6; ctx.lineCap = "round";
+      ctx.beginPath(); ctx.moveTo(-5.5, -30.5); ctx.lineTo(-4.5, -25); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(0, -31.5); ctx.lineTo(0, -26); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(5.5, -30.5); ctx.lineTo(4.5, -25); ctx.stroke();
+    }
+    /* 얼굴 — 눈 */
+    var 눈1 = -7.6, 눈2 = 7.6, 눈y = -16.2;
+    var 웃음 = 웃는남음 > 0, 어지 = 어지럼남음 > 0;
+    var 깜빡 = 깜빡남음 > 0 && !웃음 && !어지;
+    var 피버눈 = 피버남음 > 0 && !웃음 && !어지 && !깜빡;
+    var 눈칸 = [눈1, 눈2];
+    for (var e = 0; e < 2; e++) {
+      var ex = 눈칸[e];
+      if (어지) {
+        ctx.strokeStyle = "#ffe9a8"; ctx.lineWidth = 2.4; ctx.lineCap = "round";
+        ctx.beginPath();
+        ctx.moveTo(ex - 3.6, 눈y - 3.6); ctx.lineTo(ex + 3.6, 눈y + 3.6);
+        ctx.moveTo(ex + 3.6, 눈y - 3.6); ctx.lineTo(ex - 3.6, 눈y + 3.6);
+        ctx.stroke();
+      } else if (웃음) {
+        ctx.strokeStyle = 고대 ? "#111111" : 색.눈; ctx.lineWidth = 2.4; ctx.lineCap = "round";
+        ctx.beginPath(); ctx.arc(ex, 눈y + 2.6, 4.2, Math.PI * 1.12, Math.PI * 1.88); ctx.stroke();
+      } else if (깜빡) {
+        ctx.strokeStyle = 고대 ? "#111111" : 색.눈; ctx.lineWidth = 2.2; ctx.lineCap = "round";
+        ctx.beginPath(); ctx.moveTo(ex - 3.6, 눈y); ctx.lineTo(ex + 3.6, 눈y); ctx.stroke();
+      } else {
+        ctx.fillStyle = 피버눈 ? "#fff3b0" : (고대 ? "#111111" : 색.눈);
+        ctx.beginPath(); ctx.ellipse(ex, 눈y, 4.7, 5.3, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.lineWidth = 1.1; ctx.strokeStyle = 색.테두리; ctx.stroke();
+        ctx.fillStyle = 피버눈 ? "#ff9f1c" : 색.눈동자;
+        var px = ex + 시선x * 1.9, py = 눈y + 시선y * 1.6;
+        ctx.beginPath(); ctx.arc(px, py, 피버눈 ? 2.6 : 2.5, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = "rgba(255,255,255,0.95)";
+        ctx.beginPath(); ctx.arc(px - 0.9, py - 1.0, 0.95, 0, Math.PI * 2); ctx.fill();
+        if (피버눈) {
+          ctx.fillStyle = "#ffffff";
+          ctx.beginPath(); ctx.arc(px + 0.6, py + 0.5, 1.0, 0, Math.PI * 2); ctx.fill();
+        }
+      }
+    }
+    /* 코 */
+    ctx.fillStyle = "#f28b9b";
+    ctx.beginPath(); ctx.moveTo(0, -11.6); ctx.lineTo(2.7, -8.9); ctx.lineTo(-2.7, -8.9); ctx.closePath(); ctx.fill();
+    /* 입 */
+    ctx.strokeStyle = "#1b2244"; ctx.lineWidth = 1.5; ctx.lineCap = "round";
+    ctx.beginPath(); ctx.moveTo(0, -8.8); ctx.quadraticCurveTo(-1.8, -5.4, -4.8, -7.2); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(0, -8.8); ctx.quadraticCurveTo(1.8, -5.4, 4.8, -7.2); ctx.stroke();
+    /* 수염 */
+    ctx.strokeStyle = 색.수염; ctx.lineWidth = 1.3; ctx.lineCap = "round";
+    for (var w = -1; w <= 1; w += 2) {
+      ctx.beginPath(); ctx.moveTo(w * 12.5, -13.5); ctx.lineTo(w * 27, -17); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(w * 13.5, -10); ctx.lineTo(w * 29, -10.5); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(w * 12.5, -6.5); ctx.lineTo(w * 27, -4); ctx.stroke();
+    }
+    /* 볼터치 */
+    if (!고대) {
+      ctx.fillStyle = "rgba(255,140,170,0.28)";
+      ctx.beginPath(); ctx.ellipse(-11.5, -7.2, 3.4, 2.2, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.ellipse(11.5, -7.2, 3.4, 2.2, 0, 0, Math.PI * 2); ctx.fill();
+    }
+  }
+
+  function 아띠그리기(t) {
+    var 스킨 = 스킨색표[입은스킨] ? 입은스킨 : "navy";
+    var 탈것 = 입은탈것 || "wings";
+    ctx.save();
+    ctx.translate(아띠x, 아띠y + Math.sin(t / 520) * 2.5);
+    ctx.rotate(아띠기울기 || 0);
+    if (탈것 === "cloud") 구름베개그리기(t);
+    else if (탈것 === "wand") 마법지팡이그리기(t);
+    else if (탈것 === "board") 별보드그리기(t);
+    else 날개그리기(t);
+    고양이몸그리기(스킨, t);
+    ctx.restore();
+  }
+
+  /* ── 동료 3종: 색·모양·역할이 완전히 다르다 ── */
+  function 반딧불그리기(fx, fy, t) {
+    var 빛 = ctx.createRadialGradient(fx, fy, 0, fx, fy, 22);
+    빛.addColorStop(0, "rgba(255,238,120,0.85)"); 빛.addColorStop(1, "rgba(255,214,60,0)");
+    ctx.fillStyle = 빛; ctx.beginPath(); ctx.arc(fx, fy, 22, 0, Math.PI * 2); ctx.fill();
+    var 박 = Math.sin(t / 70) * 0.6;
+    ctx.save(); ctx.translate(fx, fy - 4);
+    ctx.fillStyle = "rgba(225,240,255,0.62)";
+    ctx.save(); ctx.rotate(-0.5 + 박); ctx.beginPath(); ctx.ellipse(-6, -4, 7, 3.2, 0, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+    ctx.save(); ctx.rotate(0.5 - 박); ctx.beginPath(); ctx.ellipse(6, -4, 7, 3.2, 0, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+    ctx.fillStyle = "#ffe066"; ctx.strokeStyle = "#c98a1a"; ctx.lineWidth = 1.6;
+    ctx.beginPath(); ctx.ellipse(0, 0, 7.5, 8.5, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = "#3a2a05";
+    ctx.beginPath(); ctx.arc(-2.4, -1.8, 1.3, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(2.4, -1.8, 1.3, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "#ffb703"; ctx.beginPath(); ctx.ellipse(0, 3.4, 4.6, 5, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = "#c98a1a"; ctx.lineWidth = 1.3;
+    ctx.beginPath(); ctx.moveTo(-2.5, -8); ctx.lineTo(-5, -12.5); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(2.5, -8); ctx.lineTo(5, -12.5); ctx.stroke();
+    ctx.restore();
+  }
+  function 작은새다그리기(bx, by, t) {
+    var 빛2 = ctx.createRadialGradient(bx, by, 0, bx, by, 22);
+    빛2.addColorStop(0, "rgba(220,245,255,0.55)"); 빛2.addColorStop(1, "rgba(200,235,255,0)");
+    ctx.fillStyle = 빛2; ctx.beginPath(); ctx.arc(bx, by, 22, 0, Math.PI * 2); ctx.fill();
+    ctx.save(); ctx.translate(bx, by);
+    ctx.fillStyle = "#ffffff"; ctx.strokeStyle = "rgba(120,150,200,0.85)"; ctx.lineWidth = 1.3;
+    ctx.beginPath(); ctx.moveTo(-8, 0); ctx.lineTo(-18, -5); ctx.lineTo(-16, 3); ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.ellipse(0, 2, 11.5, 9, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.arc(8, -5.5, 7.2, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    var 날 = Math.sin(t / 90) * 0.5;
+    ctx.save(); ctx.translate(-1, -1); ctx.rotate(-0.25 + 날);
+    ctx.fillStyle = "#eef5ff";
+    ctx.beginPath(); ctx.ellipse(-3, -4, 10, 4.4, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    ctx.restore();
+    ctx.fillStyle = "#ffb347"; ctx.beginPath(); ctx.moveTo(14.5, -5.5); ctx.lineTo(21, -3.8); ctx.lineTo(14.5, -2); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = "#1b2244"; ctx.beginPath(); ctx.arc(10, -6.8, 1.4, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
+  }
+  function 별요정그리기(mx, my, t) {
+    var 빛3 = ctx.createRadialGradient(mx, my, 0, mx, my, 24);
+    빛3.addColorStop(0, "rgba(126,240,200,0.55)"); 빛3.addColorStop(1, "rgba(126,240,200,0)");
+    ctx.fillStyle = 빛3; ctx.beginPath(); ctx.arc(mx, my, 24, 0, Math.PI * 2); ctx.fill();
+    ctx.save(); ctx.translate(mx, my);
+    var 날3 = Math.sin(t / 110) * 0.35;
+    ctx.fillStyle = "rgba(190,255,235,0.62)";
+    ctx.save(); ctx.rotate(-0.5 + 날3); ctx.beginPath(); ctx.ellipse(-8, -5, 9, 4, 0, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+    ctx.save(); ctx.rotate(0.5 - 날3); ctx.beginPath(); ctx.ellipse(8, -5, 9, 4, 0, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+    ctx.fillStyle = "#6fe3ba"; ctx.strokeStyle = "#1c7a5d"; ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.moveTo(0, -3); ctx.lineTo(8, 11); ctx.quadraticCurveTo(0, 15, -8, 11); ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = "#c9ffe9";
+    ctx.beginPath(); ctx.arc(0, -8, 6.4, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = "#0f5a45";
+    ctx.beginPath(); ctx.arc(-2.2, -8.6, 1.1, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(2.2, -8.6, 1.1, 0, Math.PI * 2); ctx.fill();
+    별모양그리기(0, -17, 5, 2.2, "#fff6a8", "#2b8f6e");
+    ctx.strokeStyle = "#e8fff7"; ctx.lineWidth = 1.6; ctx.lineCap = "round";
+    ctx.beginPath(); ctx.moveTo(8, 4); ctx.lineTo(15, -3); ctx.stroke();
+    별모양그리기(16, -4, 3.6, 1.5, "#c9ffe9", "#1c7a5d");
+    ctx.restore();
+  }
+
+  function 동료링그리기(t) {
+    if (고대비켜짐) return;
+    if (동료장착중("fly")) {
+      ctx.save();
+      ctx.strokeStyle = "rgba(255,214,102,0.55)"; ctx.lineWidth = 2;
+      ctx.setLineDash([7, 9]); ctx.lineDashOffset = -t / 90;
+      ctx.beginPath(); ctx.arc(아띠x, 아띠y, 자석반경, 0, Math.PI * 2); ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.restore();
+    }
+    if (동료장착중("bird")) {
+      ctx.save();
+      if (방어막남음 > 0) {
+        var 숨 = 0.5 + 0.5 * Math.sin(t / 380);
+        var 빛 = ctx.createRadialGradient(아띠x, 아띠y, 20, 아띠x, 아띠y, 52);
+        빛.addColorStop(0, "rgba(170,225,255,0)"); 빛.addColorStop(0.82, "rgba(170,225,255,0.16)"); 빛.addColorStop(1, "rgba(170,225,255,0)");
+        ctx.fillStyle = 빛; ctx.beginPath(); ctx.arc(아띠x, 아띠y, 52, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = "rgba(190,235,255," + (0.7 + 0.25 * 숨).toFixed(2) + ")"; ctx.lineWidth = 2.6;
+        ctx.beginPath(); ctx.arc(아띠x, 아띠y, 46, 0, Math.PI * 2); ctx.stroke();
+      } else {
+        ctx.strokeStyle = "rgba(150,170,200,0.4)"; ctx.lineWidth = 1.6; ctx.setLineDash([4, 6]);
+        ctx.beginPath(); ctx.arc(아띠x, 아띠y, 46, 0, Math.PI * 2); ctx.stroke();
+        ctx.setLineDash([]);
+      }
+      ctx.restore();
+    }
+    if (동료장착중("fairy")) {
+      for (var i = 0; i < 5; i++) {
+        var 각 = t / 1500 + i * Math.PI * 2 / 5;
+        var 소x = 아띠x + Math.cos(각) * 42, 소y = 아띠y + Math.sin(각) * 32;
+        ctx.save();
+        ctx.globalAlpha = 0.45 + 0.35 * Math.sin(t / 250 + i);
+        별모양그리기(소x, 소y, 3.6, 1.5, "#7ef0c8", null);
+        ctx.restore();
+      }
+    }
+  }
+  function 동료그리기(때) {
+    if (동료장착중("fly")) {
+      var 각 = 때 / 900;
+      var fx = 아띠x + Math.cos(각) * 78;
+      var fy = 아띠y - 8 + Math.sin(각 * 1.4) * 44;
+      반딧불그리기(fx, fy, 때);
+      배지그리기(fx, fy - 28, t("배지자석"), "#8a5a00", "#fff3c4");
+    }
+    if (동료장착중("bird")) {
+      var bx = 아띠x - 56 + Math.sin(때 / 520) * 7;
+      var by = 아띠y - 34 + Math.sin(때 / 310) * 6;
+      작은새다그리기(bx, by, 때);
+      배지그리기(bx, by - 28, t("배지방패"), "#1f4f7a", "#dff4ff");
+    }
+    if (동료장착중("fairy")) {
+      var mx = 아띠x + 52 + Math.sin(때 / 450) * 8;
+      var my = 아띠y - 34 + Math.cos(때 / 370) * 7;
+      별요정그리기(mx, my, 때);
+      배지그리기(mx, my - 29, t("배지2배"), "#0e6b52", "#d6ffef");
+    }
+  }
+
+  function 구름바다그리기(t) {
+    if (고대비켜짐) return;
+    var base = H - 46;
+    for (var layer = 0; layer < 2; layer++) {
+      var y = base + layer * 18;
+      ctx.fillStyle = layer === 0 ? "rgba(130,150,225,0.20)" : "rgba(190,205,250,0.16)";
+      ctx.beginPath();
+      ctx.moveTo(0, H);
+      for (var x = 0; x <= W + 30; x += 30) {
+        var yy = y + Math.sin(x / 90 + t / 3000 + layer * 2) * 8 + Math.sin(x / 37 + layer) * 3;
+        ctx.lineTo(x, yy);
+      }
+      ctx.lineTo(W, H); ctx.closePath(); ctx.fill();
+    }
+  }
+
+  function 달자리() {
+    var 진행 = 1 - Math.max(0, Math.min(1, 남은 / 한밤));
+    return { x: W * (0.84 - 0.6 * 진행), y: H * (0.17 + 0.08 * 진행) };
+  }
+
+  /* v4: 6단계 장소 장식 (v5에서도 유지) */
+  function 장소그리기(단계, t) {
+    if (고대비켜짐) return;
+    var 바닥 = H - 68;
+    if (단계 === 0) {
+      ctx.strokeStyle = "rgba(200,214,255,0.22)"; ctx.lineWidth = 3;
+      ctx.strokeRect(W * 0.62, 120, W * 0.26, H * 0.30);
+      ctx.beginPath();
+      ctx.moveTo(W * 0.75, 120); ctx.lineTo(W * 0.75, 120 + H * 0.30);
+      ctx.moveTo(W * 0.62, 120 + H * 0.15); ctx.lineTo(W * 0.88, 120 + H * 0.15);
+      ctx.stroke();
+      ctx.fillStyle = "rgba(211,86,106,0.35)";
+      ctx.beginPath();
+      ctx.moveTo(W * 0.60, 116); ctx.lineTo(W * 0.66, 116);
+      ctx.lineTo(W * 0.64, 120 + H * 0.32); ctx.lineTo(W * 0.60, 120 + H * 0.30);
+      ctx.closePath(); ctx.fill();
+    } else if (단계 === 1) {
+      ctx.fillStyle = "rgba(10,14,36,0.85)";
+      for (var i = 0; i < 3; i++) {
+        var bw = W * 0.16, bx = i * (W * 0.2);
+        ctx.fillRect(bx, H * 0.42 - i * 14, bw, H);
+        ctx.fillRect(W - bx - bw, H * 0.44 - i * 10, bw, H);
+      }
+      var 등 = ctx.createRadialGradient(W * 0.83, H * 0.40, 0, W * 0.83, H * 0.40, 70);
+      등.addColorStop(0, "rgba(255,214,102,0.25)"); 등.addColorStop(1, "rgba(255,214,102,0)");
+      ctx.fillStyle = 등; ctx.beginPath(); ctx.arc(W * 0.83, H * 0.40, 70, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "rgba(255,214,102,0.55)";
+      ctx.beginPath(); ctx.arc(W * 0.83, H * 0.40, 5, 0, Math.PI * 2); ctx.fill();
+    } else if (단계 === 2) {
+      ctx.fillStyle = "rgba(120,140,200,0.16)";
+      for (var c2 = 0; c2 < 6; c2++) {
+        var cx2 = ((c2 * 0.22 + (t / 40000)) % 1.2) * W;
+        ctx.beginPath(); ctx.ellipse(cx2, H - 160 + (c2 % 2) * 20, W * 0.2, 34, 0, 0, Math.PI * 2); ctx.fill();
+      }
+    } else if (단계 === 3) {
+      ctx.strokeStyle = "rgba(170,200,255,0.28)"; ctx.lineWidth = 2;
+      for (var w2 = 0; w2 < 3; w2++) {
+        ctx.beginPath();
+        for (var wx = 0; wx <= W; wx += 20) {
+          var wy = 바닥 + 14 + w2 * 12 + Math.sin(wx / 46 + t / 900 + w2) * 2.5;
+          if (wx === 0) ctx.moveTo(wx, wy); else ctx.lineTo(wx, wy);
+        }
+        ctx.stroke();
+      }
+    } else if (단계 === 4) {
+      ctx.fillStyle = "rgba(24,32,72,0.88)";
+      ctx.beginPath(); ctx.moveTo(0, H);
+      ctx.quadraticCurveTo(W * 0.5, H - 210, W, H); ctx.closePath(); ctx.fill();
+    } else {
+      var 아침 = ctx.createLinearGradient(0, H * 0.55, 0, H);
+      아침.addColorStop(0, "rgba(255,150,120,0)");
+      아침.addColorStop(1, "rgba(255,150,120,0.18)");
+      ctx.fillStyle = 아침; ctx.fillRect(0, H * 0.55, W, H * 0.45);
+    }
+  }
+
+  function 밤그리기(t) {
+    var 진행 = 1 - Math.max(0, Math.min(1, 남은 / 한밤));
+    var 하늘 = ctx.createLinearGradient(0, 0, 0, H);
+    if (진행 < 0.34) {
+      하늘.addColorStop(0, "#0b1026"); 하늘.addColorStop(0.7, "#141c44"); 하늘.addColorStop(1, "#1d2557");
+    } else if (진행 < 0.72) {
+      하늘.addColorStop(0, "#080d22"); 하늘.addColorStop(0.7, "#101840"); 하늘.addColorStop(1, "#1a2350");
+    } else {
+      하늘.addColorStop(0, "#05081a"); 하늘.addColorStop(0.68, "#0f1536"); 하늘.addColorStop(1, "#332a52");
+    }
+    if (고대비켜짐) 하늘 = "#000000";
+    ctx.fillStyle = 하늘;
+    ctx.fillRect(0, 0, W, H);
+
+    if (!고대비켜짐) {
+      var 달 = 달자리(), 달r = 24;
+      ctx.fillStyle = "#f7f0d0";
+      ctx.beginPath(); ctx.arc(달.x, 달.y, 달r, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#0b1026";
+      ctx.beginPath(); ctx.arc(달.x - 11, 달.y - 6, 달r, 0, Math.PI * 2); ctx.fill();
+
+      for (var i = 0; i < 하늘별들.length; i++) {
+        var s = 하늘별들[i];
+        var 반짝 = s.밝 * (0.65 + 0.35 * Math.sin(t / 800 + s.씨));
+        ctx.fillStyle = "rgba(255,255,255," + 반짝.toFixed(2) + ")";
+        ctx.fillRect(s.x, s.y, s.크, s.크);
+      }
+      if (상태 === "밤" || 상태 === "멈춤") 장소그리기(장소단계(), t);
+    }
+    if (상태 === "새벽") {
+      var 새뜸 = ctx.createLinearGradient(0, 0, 0, H);
+      새뜸.addColorStop(0, "rgba(60,50,110,0.35)");
+      새뜸.addColorStop(1, "rgba(255,150,120,0.30)");
+      ctx.fillStyle = 새뜸; ctx.fillRect(0, 0, W, H);
+    }
+
+    for (var c = 0; c < 구름들.length; c++) 구름그리기(구름들[c]);
+    if (!고대비켜짐) 배경별자리그리기(t);
+    for (var j = 0; j < 별들.length; j++) 별그리기(별들[j]);
+    for (var u = 0; u < 유성들.length; u++) 유성그리기(유성들[u]);
+    for (var sw = 0; sw < 소원들.length; sw++) 소원그리기(소원들[sw]);
+    for (var db = 0; db < 방해들.length; db++) 방해그리기(방해들[db]);
+
+    구름바다그리기(t);
+    if (피버남음 > 0 && !고대비켜짐) {
+      var 아그 = ctx.createRadialGradient(아띠x, 아띠y, 10, 아띠x, 아띠y, 110);
+      아그.addColorStop(0, "rgba(255,220,120,0.30)");
+      아그.addColorStop(1, "rgba(255,200,80,0)");
+      ctx.fillStyle = 아그; ctx.beginPath(); ctx.arc(아띠x, 아띠y, 110, 0, Math.PI * 2); ctx.fill();
+    }
+    동료링그리기(t);
+    아띠그리기(t);
+    동료그리기(t);
+    조각그리기();
+    하트그리기();
+    if (피버남음 > 0 && !고대비켜짐) {
+      var 펄 = 0.5 + 0.5 * Math.sin(t / 90);
+      var 그비 = ctx.createRadialGradient(W / 2, H / 2, Math.min(W, H) * 0.32, W / 2, H / 2, Math.max(W, H) * 0.72);
+      그비.addColorStop(0, "rgba(255,214,102,0)");
+      그비.addColorStop(1, "rgba(255,214,102," + (0.16 + 0.08 * 펄).toFixed(2) + ")");
+      ctx.fillStyle = 그비; ctx.fillRect(0, 0, W, H);
+    }
+  }
+
+  /* ---------- 머리말 (v5) ---------- */
+  function 머리갱신() {
+    레벨칸.textContent = "Lv " + 레벨;
+    점수칸.textContent = t("별", 점수);
+    if (포인트칸) 포인트칸.textContent = t("포인트", 별포인트);
+    밤칸.textContent = t("밤", 밤, Math.ceil(Math.max(0, 남은)));
+    최고칸.textContent = t("최고", 최고);
+    var 비율 = 레벨남은 / Math.max(1, 레벨필요);
+    레벨길.style.width = Math.round(Math.max(0, Math.min(1, 비율)) * 100) + "%";
+    var 정 = 별자리정보(총별);
+    별자리줄.hidden = 머리말.hidden;
+    if (정.다음) {
+      별자리명칸.textContent = 별자리이름(정.완료);
+      별자리수치칸.textContent = Math.max(0, 총별 - 정.이전) + "/" + (정.다음.별 - 정.이전);
+      별자리길칸2.style.width = Math.round(정.비율 * 100) + "%";
+    } else {
+      별자리명칸.textContent = t("별자리끝");
+      별자리수치칸.textContent = "";
+      별자리길칸2.style.width = "100%";
+    }
+  }
+  function 처음화면갱신() {
+    최고안내.textContent = 최고 > 0 ? t("최고있음", 최고) : t("최고없음");
+    var 줄 = t("레벨줄", 레벨, 총별) + " · " + 성장문(레벨);
+    var 정0 = 별자리정보(총별);
+    if (정0.다음) 줄 += " · " + 별자리이름(정0.완료) + " " + Math.max(0, 총별 - 정0.이전) + "/" + (정0.다음.별 - 정0.이전);
+    모은별안내.textContent = 줄;
+  }
+
+  function 별자리밤갱신() {
+    var 정 = 별자리정보(총별);
+    if (정.완료 > 0) {
+      var 방금 = 별자리표[정.완료 - 1];
+      끝별자리그림.innerHTML = 별자리그림(정.완료 - 1);
+      끝별자리글.textContent = t("별자리완료") + " - " + (언어 === "ko" ? 방금.ko : 방금.en)
+        + " · " + (정.다음 ? t("별자리다음", 정.남은, 별자리이름(정.완료)) : t("별자리끝"));
+      끝별자리대사.textContent = 별자리대사(정.완료 - 1);
+      끝별자리칸.hidden = false;
+    } else if (정.다음) {
+      끝별자리그림.innerHTML = "";
+      끝별자리글.textContent = 별자리이름(정.완료) + " " + Math.round(정.비율 * 100) + "% · " + t("별자리다음", 정.남은, 별자리이름(정.완료));
+      끝별자리대사.textContent = "";
+      끝별자리칸.hidden = false;
+    } else {
+      끝별자리칸.hidden = true;
+    }
+  }
+  function 상점t(키) {
+    var 표 = 상점문구[언어] || 상점문구.en;
+    return (표 && 표[키]) || 키;
+  }
+  function 상점그리기() {
+    if (상점열기단추) 상점열기단추.textContent = 상점t("열기");
+  }
+  function 정적라벨() {
+    document.title = t("제목");
+    제목칸.textContent = t("제목");
+    document.documentElement.lang = 언어;
+    규칙칸.textContent = t("규칙");
+    서사칸.textContent = t("서사");
+    첫서사.textContent = t("서사");
+    시작단추.textContent = t("시작");
+    큰글씨단추.textContent = t("큰글씨");
+    고대비단추.textContent = t("고대비");
+    언어단추.textContent = t("언어");
+    끝앞.textContent = t("별앞");
+    끝뒤.textContent = t("별뒤");
+    멈춤제목.textContent = t("멈춤");
+    멈춤안내칸.textContent = t("멈춤안내");
+    계속단추.textContent = t("계속");
+    다시단추.textContent = t("다시");
+    다시단추.setAttribute("aria-label", t("다시"));
+    지우기단추.textContent = t("지우기");
+    일시정지단추.setAttribute("aria-label", t("일시정지"));
+    일시정지단추.textContent = t("일시정지");
+    오류안내.textContent = t("오류");
+    광고보상단추.textContent = t("광고보상");
+    광고피버단추.textContent = t("광고피버");
+    판.setAttribute("aria-label", 언어 === "ko"
+      ? "밤하늘 놀이 화면. 손가락으로 끌거나 방향키로 아띠를 하늘에 날려 별을 잡고, 폭풍 구름과 졸음 방울을 피하세요."
+      : "Night sky play area. Drag or use the arrow keys to fly Attina through the sky, catch falling stars and dodge storm clouds and sleep bubbles.");
+    첫안내건너뛰기.textContent = t("건너뛰기");
+    if (!첫안내.hidden && !튜토) 첫안내글.textContent = t("튜토1");
+    if (옷장열기단추) 옷장열기단추.textContent = t("옷장열기");
+    if (새벽옷장열기단추) 새벽옷장열기단추.textContent = t("옷장열기");
+    if (옷장모달) 옷장그리기();
+    상점그리기();
+    음소거라벨(); 자동라벨();
+  }
+
+  /* ---------- 흐름 ---------- */
+  function 판보임(보임) {
+    머리말.hidden = !보임;
+    레벨길칸.hidden = !보임;
+    별자리줄.hidden = !보임;
+    자동단추.hidden = !보임;
+    아래단추들.hidden = !보임;
+  }
+  function 시작() {
+    소리준비();
+    var 계 = 레벨계산(총별);
+    레벨 = 계.레벨; 레벨남은 = 계.남은; 레벨필요 = 계.필요;
+    점수 = 0; 남은 = 한밤; 새다음 = 0;
+    별들 = []; 유성들 = []; 조각들 = []; 구름들 = []; 소원들 = []; 방해들 = []; 하트들 = [];
+    다음별 = 0; 다음유성 = 4; 연속 = 0; 마지막잡은때 = 0;
+    다음소원 = 12 + Math.random() * 6;
+    아띠목표x = null; 아띠목표y = null;
+    다음방해 = 2.4 + Math.random() * 1.6;
+    피버남음 = 0; 피버기준연속 = 0; 피버별남음 = 0;
+    어지럼남음 = 0; 웃는남음 = 0; 꼬리남음 = 0; 깜빡남음 = 0;
+    별자리대사남음 = 0; 별자리대사칸.hidden = true; 방금별자리 = -1;
+    끌기중 = false; 끌기id = null; 왼쪽누름 = false; 오른쪽누름 = false; 위누름 = false; 아래누름 = false;
+    아띠x = Math.max(34, Math.min(W - 34, 아띠x || W * 0.5));
+    아띠y = Math.max(최소y(), Math.min(최대y(), H * 0.66));
+    아띠vx = 0; 아띠vy = 0; 아띠기울기 = 0;
+    방어막남음 = 동료장착중("bird") ? 1 : 0; 방어막재장전 = 0;
+    옷장열림 = false; if (옷장모달) 옷장모달.hidden = true;
+    for (var i = 0; i < 2; i++) 구름만들기();
+    자동 = false;
+    자동라벨();
+    콤보칸.hidden = true;
+    피버칸.hidden = true;
+    첫안내남음 = 0;
+    if (!튜토) { 첫안내.hidden = false; 첫안내글.textContent = t("튜토1"); }
+    else 첫안내.hidden = true;
+    상태 = "밤";
+    시작화면.hidden = true;
+    새벽화면.hidden = true;
+    멈춤화면.hidden = true;
+    오류안내.hidden = true;
+    알림칸.hidden = true;
+    알림남음 = 0;
+    판보임(true);
+    머리갱신();
+    var 단계0 = 장소단계();
+    알림칸.textContent = 장소문(단계0, "제목") + " — " + 장소문(단계0, "시작");
+    알림칸.hidden = false; 알림남음 = 3.4;
+    if (피버예약) {
+      피버예약 = false;
+      피버남음 = 8; 피버기준연속 = 0; 피버별남음 = 0;
+      피버칸.textContent = t("피버"); 피버칸.hidden = false; 콤보칸.hidden = true;
+      피버별쏟기();
+      피버소리();
+    }
+    CG.gameplayStart();
+    BGM다시();
+    if (!애니) 애니 = requestAnimationFrame(돌기);
+  }
+
+  function 지금ms() { return (window.performance && performance.now) ? performance.now() : new Date().getTime(); }
+  function 콤보갱신() {
+    if (연속 >= 2) {
+      콤보칸.textContent = t("콤보", 연속);
+      콤보칸.hidden = false;
+      콤보칸.classList.remove("on");
+      void 콤보칸.offsetWidth;
+      콤보칸.classList.add("on");
+    } else {
+      콤보칸.hidden = true;
+      콤보칸.classList.remove("on");
+    }
+  }
+  function 잡기(x, y, 점, 특별) {
+    var 때 = 지금ms();
+    if (때 - 마지막잡은때 < 2300) 연속 += 1; else 연속 = 1;
+    마지막잡은때 = 때;
+    var 콤보보너스 = (연속 >= 5 && 연속 % 5 === 0) ? 1 : 0;
+    var 피버중 = 피버남음 > 0;
+    var 요정 = 동료장착중("fairy") ? 2 : 1;
+    var 번수 = Math.max(1, Math.round((점 + 콤보보너스) * 보상배수() * (피버중 ? 2 : 1) * 요정));
+    var 이전완료 = 별자리정보(총별).완료;
+    점수 += 번수; 총별 += 번수; 별포인트 += 번수;
+    숫자저장("attina_points", 별포인트);
+    조각들.push({ x: x, y: y, 점: 번수, 나이: 0, 황금: 특별 });
+    콤보음(연속, 특별);
+    웃는남음 = 0.55; 깜빡남음 = 0; 꼬리남음 = Math.max(꼬리남음, 0.35);
+    if (피버남음 <= 0 && 연속 - 피버기준연속 >= 6) 피버시작();
+    if (연속 >= 2 && 피버남음 <= 0) 콤보갱신();
+    if (!튜토 && !첫안내.hidden) {
+      튜토 = 1; 숫자저장("attina_tut", 1);
+      첫안내글.textContent = t("튜토2");
+      첫안내남음 = 2.8;
+    }
+    var 계 = 레벨계산(총별);
+    if (계.레벨 > 레벨) {
+      var 예전 = 레벨;
+      레벨 = 계.레벨; 레벨남은 = 계.남은; 레벨필요 = 계.필요;
+      알림칸.textContent = t("성장알림", 레벨, 성장변화문(예전, 레벨));
+      알림칸.hidden = false;
+      알림남음 = 2.4;
+      레벨소리();
+      var 한계 = 동료슬롯수();
+      if (입은동료.length > 한계) 입은동료 = 입은동료.slice(0, 한계);
+    } else {
+      레벨남은 = 계.남은; 레벨필요 = 계.필요;
+    }
+    var 지금완료 = 별자리정보(총별).완료;
+    if (지금완료 > 이전완료) {
+      알림칸.textContent = t("별자리완성", 별자리이름(지금완료 - 1));
+      알림칸.hidden = false;
+      알림남음 = 3;
+      레벨소리();
+      방금별자리 = 지금완료 - 1;
+      별자리대사칸.textContent = 별자리대사(지금완료 - 1);
+      별자리대사칸.hidden = false;
+      별자리대사남음 = 5.5;
+    } else if (지금완료 < 별자리표.length) {
+      방금별자리 = -1;
+    }
+    머리갱신();
+  }
+  function 소원받기(sw) {
+    잡기(sw.x, sw.y, 5, true);
+    알림칸.textContent = t("소원알림");
+    알림칸.hidden = false; 알림남음 = 2;
+    for (var i = 0; i < 4; i++) {
+      별들.push({
+        x: 40 + Math.random() * Math.max(1, W - 80), y: 130 + Math.random() * 60,
+        r: 16, 황금: true, 속: 120 + Math.random() * 50, 나이: 0, 씨: Math.random() * 6.28
+      });
+    }
+    레벨소리();
+  }
+
+  function 새벽() {
+    상태 = "새벽";
+    새다음 = 새벽기다림;
+    보상받음 = false; 피버광고받음 = false;
+    피버남음 = 0; 피버칸.hidden = true; 피버예약 = false;
+    방해들 = []; 하트들 = []; 어지럼남음 = 0;
+    CG.gameplayStop();
+    BGM다시();
+    지난별 = 숫자읽기("attina_last", 0);
+    var 새기록 = 점수 > 최고;
+    if (새기록) 최고 = 점수;
+    숫자저장("attina_best", 최고);
+    숫자저장("attina_last", 점수);
+    숫자저장("attina_total", 총별);
+    숫자저장("attina_night", 밤);
+
+    끝점수.textContent = String(점수);
+    끝인사.textContent = t("밤끝", 밤);
+    if (새기록 && 지난별 > 0) 끝비교.textContent = t("새기록이전", 점수 - 지난별, 지난별);
+    else if (새기록) 끝비교.textContent = t("새기록첫", 점수);
+    else if (점수 > 0 && 지난별 > 0) 끝비교.textContent = (점수 >= 지난별) ? t("지난보다많이", Math.abs(점수 - 지난별)) : t("지난보다적게", Math.abs(점수 - 지난별), 최고);
+    else 끝비교.textContent = t("그냥", 점수);
+    끝기록갱신();
+    var 단계 = 장소단계();
+    끝장소.textContent = 장소문(단계, "제목");
+    끝서사.textContent = 장소문(단계, "끝");
+    끝선물.textContent = 장소문(단계, "선물");
+    끝포인트.textContent = t("끝포인트문", 점수, 별포인트);
+    끝포인트.hidden = false;
+    별자리밤갱신();
+    자동안내.textContent = t("다음밤", 새벽기다림);
+    새벽화면.hidden = false;
+    알림칸.hidden = true;
+    콤보칸.hidden = true;
+    첫안내.hidden = true;
+    판보임(false);
+    보상준비();
+    삑(392, 0.3);
+  }
+
+  function 끝기록갱신() {
+    끝기록.textContent = t("최고", 최고) + " · " + 성장문(레벨);
+  }
+
+  function 멈춤걸기() {
+    if (상태 !== "밤") return;
+    상태 = "멈춤";
+    CG.gameplayStop();
+    BGM다시();
+    멈춤점수.textContent = t("별", 점수);
+    멈춤화면.hidden = false;
+  }
+  function 계속하기() {
+    if (상태 !== "멈춤") return;
+    상태 = "밤";
+    멈춤화면.hidden = true;
+    지난때 = 0;
+    CG.gameplayStart();
+    BGM다시();
+  }
+  function 음소거바꾸기() {
+    소리켜짐 = !소리켜짐;
+    소리저장(소리켜짐);
+    음소거라벨();
+    BGM다시();
+    if (소리켜짐 && !CG.muted) 삑(660, 0.08);
+  }
+  function 음소거라벨() {
+    var 켜짐 = 소리켜짐 && !CG.muted;
+    음소거단추.textContent = 켜짐 ? t("소리켜짐") : t("소리꺼짐");
+    음소거단추.setAttribute("aria-label", 켜짐 ? t("소리끄기") : t("소리켜기"));
+  }
+  function 자동바꾸기() {
+    자동 = !자동;
+    자동라벨();
+    삑(자동 ? 620 : 440, 0.07);
+  }
+  function 자동라벨() {
+    자동단추.setAttribute("aria-pressed", 자동 ? "true" : "false");
+    자동단추.setAttribute("aria-label", 자동 ? t("자동끄기") : t("자동켜기"));
+    자동단추.textContent = 자동 ? t("자동끄기") : t("자동켜기");
+  }
+  function 기록지우기() {
+    CG.지우기("attina_best"); CG.지우기("attina_last");
+    최고 = 0; 지난별 = 0;
+    끝기록갱신();
+    처음화면갱신();
+    머리갱신();
+    삑(294, 0.1);
+  }
+  function 큰글씨바꾸기() {
+    var 켜짐 = document.documentElement.getAttribute("data-큰글씨") !== "1";
+    document.documentElement.setAttribute("data-큰글씨", 켜짐 ? "1" : "0");
+    큰글씨단추.setAttribute("aria-pressed", 켜짐 ? "true" : "false");
+    설정저장("attina_big", 켜짐);
+    크기맞춤();
+  }
+  function 고대비바꾸기() {
+    고대비켜짐 = document.documentElement.getAttribute("data-고대비") !== "1";
+    document.documentElement.setAttribute("data-고대비", 고대비켜짐 ? "1" : "0");
+    고대비단추.setAttribute("aria-pressed", 고대비켜짐 ? "true" : "false");
+    설정저장("attina_contrast", 고대비켜짐);
+  }
+
+    /* ---------- 한 프레임 (v5: 하늘 자유 비행) ---------- */
+  var 끌기속도 = 540;
+  var 자석반경 = 132;
+  function 최소y() { return 152; }
+  function 최대y() { return H - 84; }
+  function 비행이동(dt, 배속) {
+    var dx = 아띠목표x - 아띠x, dy = 아띠목표y - 아띠y;
+    var 거리 = Math.hypot(dx, dy);
+    if (거리 < 1) { 아띠목표x = null; 아띠목표y = null; return [0, 0]; }
+    var 걸음 = Math.min(거리, 끌기속도 * 배속 * dt);
+    var vx = dx / 거리 * (걸음 / Math.max(dt, 0.0001));
+    var vy = dy / 거리 * (걸음 / Math.max(dt, 0.0001));
+    아띠x += dx / 거리 * 걸음; 아띠y += dy / 거리 * 걸음;
+    if (걸음 >= 거리 - 0.01) { 아띠목표x = null; 아띠목표y = null; }
+    return [vx, vy];
+  }
+  function 자동목표정하기() {
+    var 목x = 아띠x, 목y = 아띠y, 있 = false;
+    if (별들.length) {
+      var 최 = null, 점수최 = 1e9;
+      for (var i = 0; i < 별들.length; i++) {
+        var s = 별들[i];
+        var d = Math.hypot(s.x - 아띠x, s.y - 아띠y);
+        if (d < 점수최) { 점수최 = d; 최 = s; }
+      }
+      if (최) { 목x = 최.x; 목y = 최.y; 있 = true; }
+    }
+    if (!있) { 목x = W * 0.5; 목y = H * 0.52; }
+    for (var j = 0; j < 방해들.length; j++) {
+      var b = 방해들[j];
+      var bd = Math.hypot(b.x - 목x, b.y - 목y);
+      if (bd < b.r + 78) {
+        var 밀 = (b.r + 78 - bd) || 1;
+        var ux = (목x - b.x) / (bd || 1), uy = (목y - b.y) / (bd || 1);
+        목x += ux * 밀; 목y += uy * 밀;
+        var ad = Math.hypot(b.x - 아띠x, b.y - 아띠y);
+        if (ad < 90) { 목x = 아띠x - (b.x - 아띠x); 목y = 아띠y + 80; }
+      }
+    }
+    아띠목표x = Math.max(34, Math.min(W - 34, 목x));
+    아띠목표y = Math.max(최소y(), Math.min(최대y(), 목y));
+  }
+
+  function 돌기(때) {
+    애니 = requestAnimationFrame(돌기);
+    if (!지난때) 지난때 = 때;
+    var dt = Math.min(0.05, (때 - 지난때) / 1000);
+    지난때 = 때;
+
+    if (상태 === "밤") {
+      남은 -= dt;
+      다음별 -= dt;
+      다음유성 -= dt;
+      if (연속 > 0 && 지금ms() - 마지막잡은때 > 2300) { 연속 = 0; 콤보갱신(); }
+      if (첫안내남음 > 0) { 첫안내남음 -= dt; if (첫안내남음 <= 0) 첫안내.hidden = true; }
+      if (별자리대사남음 > 0) { 별자리대사남음 -= dt; if (별자리대사남음 <= 0) 별자리대사칸.hidden = true; }
+      if (다음소원 <= 0) { 소원만들기(); 다음소원 = 16 + Math.random() * 7; } else 다음소원 -= dt;
+      for (var sw2 = 소원들.length - 1; sw2 >= 0; sw2--) {
+        소원들[sw2].나이 += dt;
+        if (소원들[sw2].나이 >= 소원들[sw2].삶) { 소원들.splice(sw2, 1); continue; }
+        if (Math.hypot(아띠x - 소원들[sw2].x, 아띠y - 소원들[sw2].y) <= 42) {
+          소원받기(소원들[sw2]);
+          소원들.splice(sw2, 1);
+        }
+      }
+      if (별들.length < 8 && 다음별 <= 0) { 별만들기(); 다음별 = 0.62 + Math.random() * 0.36; }
+      if (다음유성 <= 0) { 유성만들기(); 다음유성 = 6 + Math.random() * 5; }
+
+      if (피버남음 > 0) {
+        피버남음 -= dt;
+        if (피버남음 <= 0) 피버끝();
+        else {
+          피버칸.textContent = t("피버") + " " + Math.max(0, 피버남음).toFixed(1) + "s";
+          피버별남음 -= dt;
+          if (피버별남음 <= 0) {
+            피버별남음 = 0.5;
+            별들.push({
+              x: 30 + Math.random() * Math.max(1, W - 60), y: 130 + Math.random() * 60,
+              r: 14 + Math.random() * 5, 황금: true, 속: 150 + Math.random() * 70, 나이: 0, 씨: Math.random() * 6.28
+            });
+          }
+        }
+      }
+      시선갱신(dt);
+
+      /* 동료: 하얀 새 방어막 재충전 */
+      if (동료장착중("bird")) {
+        if (방어막남음 <= 0) {
+          방어막재장전 -= dt;
+          if (방어막재장전 <= 0) {
+            방어막남음 = 1;
+            삑(880, 0.1);
+            if (알림남음 <= 0) {
+              알림칸.textContent = t("방어막준비완료");
+              알림칸.hidden = false; 알림남음 = 1.6;
+            }
+          }
+        }
+      } else { 방어막남음 = 0; 방어막재장전 = 0; }
+
+      다음방해 -= dt;
+      if (다음방해 <= 0 && 방해들.length < 4) {
+        방해만들기();
+        다음방해 = Math.max(1.4, 2.5 + Math.random() * 1.9 - Math.min(1.2, 레벨 * 0.08));
+      }
+      for (var db = 방해들.length - 1; db >= 0; db--) {
+        var 방 = 방해들[db];
+        방.나이 += dt;
+        방.y += 방.속 * dt;
+        방.x += Math.sin(방.나이 * 2.2 + 방.씨) * 16 * dt;
+        if (Math.hypot(방.x - 아띠x, 방.y - 아띠y) <= 27 + 방.r * 0.62) {
+          if (어지럼남음 <= 0 && 동료장착중("bird") && 방어막남음 > 0) {
+            방어막남음 = 0; 방어막재장전 = 8;
+            알림칸.textContent = t("방어막알림");
+            알림칸.hidden = false; 알림남음 = 1.8;
+            삑(740, 0.12); 삑(980, 0.14);
+            방해들.splice(db, 1);
+            continue;
+          }
+          if (어지럼남음 <= 0) 피격(방);
+          방해들.splice(db, 1);
+          continue;
+        }
+        if (방.y > H + 30) 방해들.splice(db, 1);
+      }
+
+      for (var i = 별들.length - 1; i >= 0; i--) {
+        var 별 = 별들[i];
+        별.나이 += dt;
+        별.y += 별.속 * dt;
+        별.x += Math.sin(별.나이 * 1.6 + 별.씨) * 8 * dt;
+        if (동료장착중("fly")) {
+          var mdx = 아띠x - 별.x, mdy = 아띠y - 별.y;
+          var md = Math.hypot(mdx, mdy);
+          if (md < 자석반경 && md > 1) {
+            var 끌 = Math.min(md, 300 * dt);
+            별.x += mdx / md * 끌; 별.y += mdy / md * 끌;
+          }
+        }
+        if (어지럼남음 <= 0 && Math.hypot(아띠x - 별.x, 아띠y - 별.y) <= 28 + 별.r * 0.55) {
+          잡기(별.x, 별.y, 별.황금 ? 2 : 1, 별.황금);
+          별들.splice(i, 1);
+          continue;
+        }
+        if (별.y > H + 30) 별들.splice(i, 1);
+      }
+      for (var u = 유성들.length - 1; u >= 0; u--) {
+        var 유 = 유성들[u];
+        유.나이 += dt;
+        유.x += 유.vx * dt; 유.y += 유.vy * dt;
+        if (유.나이 >= 유.삶 || 유.x < -80 || 유.x > W + 80 || 유.y > H + 30) 유성들.splice(u, 1);
+      }
+      for (var c = 0; c < 구름들.length; c++) {
+        var 구 = 구름들[c];
+        구.x += 구.속 * dt;
+        if (구.x < -구.r * 1.2) 구.x = W + 구.r;
+        if (구.x > W + 구.r * 1.2) 구.x = -구.r;
+      }
+
+      /* 조종: 방향키/WASD · 끌기·탭 · 자동 비행 */
+      var 느림 = 어지럼남음 > 0 ? 0.45 : 1;
+      var 배속 = 비행속도배수() * 느림;
+      var dx키 = (오른쪽누름 ? 1 : 0) - (왼쪽누름 ? 1 : 0);
+      var dy키 = (아래누름 ? 1 : 0) - (위누름 ? 1 : 0);
+      var 옮김vx = 0, 옮김vy = 0;
+      if (dx키 !== 0 || dy키 !== 0) {
+        아띠목표x = null; 아띠목표y = null;
+        var 길이 = Math.hypot(dx키, dy키) || 1;
+        var v키 = 430 * 배속;
+        옮김vx = dx키 / 길이 * v키; 옮김vy = dy키 / 길이 * v키;
+        아띠x += 옮김vx * dt; 아띠y += 옮김vy * dt;
+        if (자동) { 자동 = false; 자동라벨(); }
+      } else if (자동) {
+        자동목표정하기();
+        var 결 = 비행이동(dt, 배속);
+        옮김vx = 결[0]; 옮김vy = 결[1];
+      } else if (아띠목표x !== null && 아띠목표y !== null) {
+        var 결2 = 비행이동(dt, 배속);
+        옮김vx = 결2[0]; 옮김vy = 결2[1];
+      }
+      아띠x = Math.max(34, Math.min(W - 34, 아띠x));
+      아띠y = Math.max(최소y(), Math.min(최대y(), 아띠y));
+      var 목기울 = Math.max(-0.3, Math.min(0.3, 옮김vx / 900));
+      아띠기울기 += (목기울 - 아띠기울기) * Math.min(1, dt * 8);
+
+      if (알림남음 > 0) { 알림남음 -= dt; if (알림남음 <= 0) 알림칸.hidden = true; }
+      머리갱신();
+      if (남은 <= 0) { 남은 = 0; 새벽(); }
+    } else if (상태 === "새벽") {
+      if (!옷장열림) {
+        새다음 -= dt;
+        자동안내.textContent = t("다음밤", Math.max(1, Math.ceil(새다음)));
+        if (새다음 <= 0) { if (광고켜기) 미드게임(); else { 밤 += 1; 시작(); } }
+      }
+    }
+    밤그리기(때);
+  }
+
+  /* ---------- 입력 (v5: 하늘 자유 비행) ---------- */
+  function 포인터위치(e) {
+    var r = 판.getBoundingClientRect();
+    return { x: e.clientX - r.left, y: e.clientY - r.top };
+  }
+  function 고양이맞음(x, y) {
+    return Math.hypot(x - 아띠x, y - 아띠y) <= 46;
+  }
+  function 애무하기() {
+    웃는남음 = 0.8;
+    꼬리남음 = 1.0;
+    깜빡남음 = 0;
+    for (var i = 0; i < 6; i++) {
+      하트들.push({
+        x: 아띠x + (Math.random() - 0.5) * 44, y: 아띠y - 34 - Math.random() * 16,
+        vx: (Math.random() - 0.5) * 34, vy: -46 - Math.random() * 36,
+        나이: 0, 삶: 1.1 + Math.random() * 0.5, 크: 6 + Math.random() * 4, 씨: Math.random() * 6.28
+      });
+    }
+    야옹소리();
+  }
+  function 누르기(e) {
+    if (상태 !== "밤") return;
+    e.preventDefault();
+    소리준비();
+    var p = 포인터위치(e);
+    /* 1) 아띠 쓰다듬기: 야옹 + 하트 + 꼬리 */
+    if (고양이맞음(p.x, p.y)) {
+      애무하기();
+      return;
+    }
+    /* 2) 소원별은 톡 누르면 받음 */
+    for (var sw3 = 소원들.length - 1; sw3 >= 0; sw3--) {
+      if (Math.hypot(p.x - 소원들[sw3].x, p.y - 소원들[sw3].y) <= 46) {
+        소원받기(소원들[sw3]);
+        소원들.splice(sw3, 1);
+        return;
+      }
+    }
+    /* 3) 직접 조종: 누른 곳으로 날아가고, 끌면 손끝을 따라온다 */
+    끌기중 = true; 끌기id = (e.pointerId !== undefined ? e.pointerId : null);
+    끌기시작x = p.x; 끌기시작y = p.y; 끌기아띠x = 아띠x; 끌기아띠y = 아띠y; 끌기이동 = false;
+    아띠목표x = Math.max(34, Math.min(W - 34, p.x));
+    아띠목표y = Math.max(최소y(), Math.min(최대y(), p.y));
+    if (자동) { 자동 = false; 자동라벨(); }
+  }
+  function 끌기(e) {
+    if (!끌기중 || 상태 !== "밤") return;
+    if (끌기id !== null && e.pointerId !== undefined && e.pointerId !== 끌기id) return;
+    var p = 포인터위치(e);
+    if (!끌기이동 && Math.hypot(p.x - 끌기시작x, p.y - 끌기시작y) > 7) 끌기이동 = true;
+    if (끌기이동) {
+      아띠목표x = Math.max(34, Math.min(W - 34, 끌기아띠x + (p.x - 끌기시작x)));
+      아띠목표y = Math.max(최소y(), Math.min(최대y(), 끌기아띠y + (p.y - 끌기시작y)));
+    }
+  }
+  function 놓기(e) {
+    if (끌기id !== null && e.pointerId !== undefined && e.pointerId !== 끌기id) return;
+    끌기중 = false; 끌기id = null;
+  }
+
+  판.addEventListener("pointerdown", 누르기);
+  판.addEventListener("pointermove", 끌기);
+  window.addEventListener("pointerup", 놓기);
+  window.addEventListener("pointercancel", 놓기);
+
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Enter" || e.key === " ") {
+      if (상태 === "준비" || 상태 === "끝") { e.preventDefault(); 시작(); }
+    } else if (e.key === "Escape") {
+      if (옷장모달 && !옷장모달.hidden) { 옷장닫기(); return; }
+      if (상태 === "밤") 멈춤걸기(); else if (상태 === "멈춤") 계속하기();
+    } else if (e.key === "q" || e.key === "Q") {
+      if (상태 === "밤") 자동바꾸기();
+    } else if (상태 === "밤") {
+      var 키 = e.key;
+      if (키 === "ArrowLeft" || 키 === "ArrowRight" || 키 === "ArrowUp" || 키 === "ArrowDown" ||
+          키 === "a" || 키 === "A" || 키 === "d" || 키 === "D" || 키 === "w" || 키 === "W" || 키 === "s" || 키 === "S") {
+        e.preventDefault();
+        if (키 === "ArrowLeft" || 키 === "a" || 키 === "A") 왼쪽누름 = true;
+        else if (키 === "ArrowRight" || 키 === "d" || 키 === "D") 오른쪽누름 = true;
+        else if (키 === "ArrowUp" || 키 === "w" || 키 === "W") 위누름 = true;
+        else if (키 === "ArrowDown" || 키 === "s" || 키 === "S") 아래누름 = true;
+      }
+    }
+  });
+  document.addEventListener("keyup", function (e) {
+    var 키 = e.key;
+    if (키 === "ArrowLeft" || 키 === "a" || 키 === "A") 왼쪽누름 = false;
+    else if (키 === "ArrowRight" || 키 === "d" || 키 === "D") 오른쪽누름 = false;
+    else if (키 === "ArrowUp" || 키 === "w" || 키 === "W") 위누름 = false;
+    else if (키 === "ArrowDown" || 키 === "s" || 키 === "S") 아래누름 = false;
+  });
+  window.addEventListener("blur", function () { 왼쪽누름 = false; 오른쪽누름 = false; 위누름 = false; 아래누름 = false; 끌기중 = false; 끌기id = null; });
+
+  document.getElementById("시작").addEventListener("click", function () { 시작(); });
+  document.getElementById("다시").addEventListener("click", function () { 밤 += 1; 시작(); });
+  document.getElementById("계속").addEventListener("click", 계속하기);
+  document.getElementById("기록지우기").addEventListener("click", 기록지우기);
+  첫안내건너뛰기.addEventListener("click", function () {
+    튜토 = 1; 숫자저장("attina_tut", 1); 첫안내.hidden = true; 첫안내남음 = 0;
+  });
+  document.getElementById("일시정지").addEventListener("click", function () {
+    if (상태 === "밤") 멈춤걸기(); else if (상태 === "멈춤") 계속하기();
+  });
+  자동단추.addEventListener("click", 자동바꾸기);
+  음소거단추.addEventListener("click", 음소거바꾸기);
+  큰글씨단추.addEventListener("click", 큰글씨바꾸기);
+  고대비단추.addEventListener("click", 고대비바꾸기);
+  if (옷장열기단추) 옷장열기단추.addEventListener("click", 옷장열기);
+  if (새벽옷장열기단추) 새벽옷장열기단추.addEventListener("click", 옷장열기);
+  if (옷장닫기단추) 옷장닫기단추.addEventListener("click", 옷장닫기);
+
+  window.onerror = function () {
+    오류안내.hidden = false;
+    상태 = "끝";
+    시작화면.hidden = false;
+    if (애니) { cancelAnimationFrame(애니); 애니 = 0; }
+    return false;
+  };
+  window.addEventListener("unhandledrejection", function () { 오류안내.hidden = false; });
+
+  function 보관() {
+    if (상태 === "밤" || 상태 === "새벽") {
+      숫자저장("attina_total", 총별);
+      숫자저장("attina_points", 별포인트);
+    }
+  }
+  window.addEventListener("pagehide", 보관);
+  window.addEventListener("visibilitychange", function () {
+    if (document.visibilityState === "hidden") { 보관(); if (상태 === "밤") 멈춤걸기(); BGM멈춤(); }
+    else BGM다시();
+  });
+
+  /* ---------- 첫 화면 ---------- */
+  총별 = 숫자읽기("attina_total", 0);
+  최고 = 숫자읽기("attina_best", 0);
+  지난별 = 숫자읽기("attina_last", 0);
+  밤 = Math.max(1, 숫자읽기("attina_night", 0) + 1);
+  별포인트 = 숫자읽기("attina_points", 0);
+  var 계0 = 레벨계산(총별);
+  레벨 = 계0.레벨; 레벨남은 = 계0.남은; 레벨필요 = 계0.필요;
+  짐읽기();
+  튜토 = 숫자읽기("attina_tut", 0) ? 1 : 0;
+  소리켜짐 = 소리읽기();
+  음소거단추.textContent = 소리켜짐 ? "소리 켜짐" : "소리 꺼짐";
+  음소거단추.setAttribute("aria-label", 소리켜짐 ? "소리 끄기" : "소리 켜기");
+  if (설정읽기("attina_big")) {
+    document.documentElement.setAttribute("data-큰글씨", "1");
+    큰글씨단추.setAttribute("aria-pressed", "true");
+  }
+  고대비켜짐 = 설정읽기("attina_contrast");
+  if (고대비켜짐) {
+    document.documentElement.setAttribute("data-고대비", "1");
+    고대비단추.setAttribute("aria-pressed", "true");
+  }
+  정적라벨();
+  판보임(false);
+  크기맞춤();
+  처음화면갱신();
+  머리갱신();
+  CG.loadingStop();
+  애니 = requestAnimationFrame(돌기);
+
+  /* SDK 초기화: 게임은 이미 돌고 있고, 끝나면 언어·음소거·저장소만 맞춘다 */
+  CG.init().then(function (ok) {
+    if (ok) {
+      if (!언어수동 && CG.locale) {
+        var 새언어 = CG.locale.toLowerCase().indexOf("ko") === 0 ? "ko" : "en";
+        if (새언어 !== 언어) { 언어 = 새언어; 정적라벨(); 다시읽기(); }
+      }
+      음소거라벨();
+    }
+    다시읽기();
+    BGM다시();
+    if (광고켜기) 광고설정();
+  });
+
+  window.__cg음소거알림 = function () { 음소거라벨(); BGM다시(); };
+
+  function 다시읽기() {
+    총별 = 숫자읽기("attina_total", 0);
+    최고 = 숫자읽기("attina_best", 0);
+    지난별 = 숫자읽기("attina_last", 0);
+    별포인트 = 숫자읽기("attina_points", 별포인트);
+    var 계 = 레벨계산(총별);
+    레벨 = 계.레벨; 레벨남은 = 계.남은; 레벨필요 = 계.필요;
+    짐읽기();
+    if (옷장열림) 옷장그리기();
+    처음화면갱신();
+    머리갱신();
+    if (상태 === "새벽") 끝기록갱신();
+  }
+
+  언어단추.addEventListener("click", function () {
+    언어 = (언어 === "ko") ? "en" : "ko";
+    언어수동 = true;
+    정적라벨();
+    처음화면갱신();
+    머리갱신();
+    if (상태 === "새벽") { 끝인사.textContent = t("밤끝", 밤); 끝기록갱신(); }
+    if (상태 === "멈춤") 멈춤점수.textContent = t("별", 점수);
+  });
+
+  /* ============================================================
+     광고 — 정식 출시(Full Launch) 판에서만 켜진다.
+     기본 출시(Basic Launch)에서는 광고가 꺼져 있으므로
+     버튼 자체를 만들지 않는다(효과 없는 광고 버튼 금지).
+     ============================================================ */
+  function 광고설정() {
+    if (!광고켜기) return;
+    광고보상단추.hidden = true;
+    화면광고준비 = true;
+  }
+  var 화면광고준비 = false, 광고가능 = true;
+
+  function 보상준비() {
+    if (!광고켜기 || !화면광고준비 || !광고가능) { 광고보상단추.hidden = true; 광고피버단추.hidden = true; return; }
+    광고보상단추.hidden = false;
+    광고피버단추.hidden = (피버예약 || 피버광고받음);
+  }
+
+  광고보상단추.addEventListener("click", function () {
+    if (상태 !== "새벽" || 보상받음) return;
+    보상받음 = true;
+    광고보상단추.disabled = true;
+    광고보상단추.textContent = "...";
+    var 원래소리 = 소리켜짐;
+    var 복구 = function () {
+      소리켜짐 = 원래소리;
+      새다음 = 4;
+      광고보상단추.hidden = true;
+      광고보상단추.disabled = false;
+      광고보상단추.textContent = t("광고보상");
+    };
+    CG.광고요청("rewarded", {
+      시작: function () { 소리켜짐 = false; 새다음 = 99; },
+      끝: function () {
+        복구();
+        총별 += 점수;                     // 오늘 밤 별을 한 번 더 (두 배)
+        별포인트 += 점수;
+        숫자저장("attina_points", 별포인트);
+        점수 = 점수 * 2;
+        끝비교.textContent = t("그냥", 점수);
+        var 계 = 레벨계산(총별);
+        레벨 = 계.레벨; 레벨남은 = 계.남은; 레벨필요 = 계.필요;
+        끝점수.textContent = String(점수);
+        if (점수 > 최고) { 최고 = 점수; 숫자저장("attina_best", 최고); }
+        숫자저장("attina_total", 총별);
+        끝기록갱신();
+        처음화면갱신();
+        머리갱신();
+        알림칸.textContent = "x2";
+        알림칸.hidden = false;
+        알림남음 = 2;
+        삑(880, 0.12);
+      },
+      실패: function (e) {
+        복구();
+        var 코드 = e && e.code;
+        if (코드 === "adsDisabled") 광고가능 = false;
+        if (코드 === "adsDisabled" || 코드 === "unavailable" || 코드 === "adblock") { 광고보상단추.hidden = true; 광고피버단추.hidden = true; }
+        else { 광고보상단추.disabled = false; 광고보상단추.textContent = t("광고보상"); }
+        보상받음 = false;
+      }
+    });
+  });
+
+  광고피버단추.addEventListener("click", function () {
+    if (상태 !== "새벽" || 피버예약 || 피버광고받음) return;
+    피버광고받음 = true;
+    광고피버단추.disabled = true;
+    광고피버단추.textContent = "...";
+    var 원래소리 = 소리켜짐;
+    var 복구 = function () {
+      소리켜짐 = 원래소리;
+      새다음 = 4;
+      광고피버단추.hidden = true;
+      광고피버단추.disabled = false;
+      광고피버단추.textContent = t("광고피버");
+    };
+    CG.광고요청("rewarded", {
+      시작: function () { 소리켜짐 = false; 새다음 = 99; },
+      끝: function () {
+        복구();
+        피버예약 = true;
+        알림칸.textContent = t("피버예약알림");
+        알림칸.hidden = false;
+        알림남음 = 2;
+        삑(880, 0.12);
+      },
+      실패: function (e) {
+        복구();
+        var 코드 = e && e.code;
+        if (코드 === "adsDisabled") 광고가능 = false;
+        if (코드 === "adsDisabled" || 코드 === "unavailable" || 코드 === "adblock") { 광고피버단추.hidden = true; 광고보상단추.hidden = true; }
+        else { 광고피버단추.hidden = false; 광고피버단추.disabled = false; 광고피버단추.textContent = t("광고피버"); }
+        피버광고받음 = false;
+      }
+    });
+  });
+
+  /* 밤 사이 이동 때 미드게임 광고 (정식 판, 3의 배수 밤마다) */
+  var 광고밤 = 0, 광고중 = false;
+  function 미드게임() {
+    if (!광고켜기 || !화면광고준비 || !광고가능) { 밤 += 1; 시작(); return; }
+    if (밤 % 3 !== 0) { 밤 += 1; 시작(); return; }
+    if (광고중) return;
+    광고중 = true;
+    새다음 = 99;
+    var 원래소리 = 소리켜짐;
+    var 끝났음 = false;
+    var 다음 = function () {
+      if (끝났음) return;
+      끝났음 = true; 광고중 = false;
+      소리켜짐 = 원래소리;
+      밤 += 1; 시작();
+    };
+    CG.광고요청("midgame", {
+      시작: function () { 소리켜짐 = false; 새다음 = 99; },
+      끝: 다음,
+      실패: function (e) { if (e && e.code === "adsDisabled") 광고가능 = false; 다음(); }
+    });
+  }
+})();
+</script>
+</body>
+</html>
