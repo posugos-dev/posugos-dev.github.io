@@ -1,15 +1,15 @@
-# 하루한가지 (Haruhangaji) 공개 파일 SHA-256 체크섬 — v2026.12.30 · 2026-12-30 생성
+# 하루한가지 (Haruhangaji) 공개 파일 SHA-256 체크섬 — v2026.12.31 · 2026-12-31 생성
 # 확인: sha256sum -c checksums.txt  (맥: shasum -a 256 -c checksums.txt)
 # 한 파일만: sha256sum index.html  또는  certutil -hashfile index.html SHA256 (Windows)
 # 자세한 설명: security.html
-b932a6975278dcdd80847efa978fc50710d2c9d9624ed0319b665847be316243  index.html
-30907837ee73b190479f84caef66d8924dbce1581a853839f17e45bfd2ab5ff0  security.html
+3b055116f8865725f6d3d97dfa47c884a78e31548e0715d4e5716fd39c81b159  index.html
+3fc9920b10c2f252a384045a190962cf8eeabf070cfae05c6de327597b96110b  security.html
 e8965944481d85aa41658ff9adb234657f66d9d8d63a600baf1bb51a2870b955  tools/dashboard.html
 629ea1591cf1f5ab77c7b03987881da9263ef897fe1077da9e5b6f49d63f7697  tools/README_라이선스.txt
 296364ac4472e5514ee0a02d0952c3f66f03fbb1664f19a6cc3f3ba0f7ecbe9a  tools/예시_CSV.csv
 eb597cd4677b7a76ae9c6f9f8ebfed0dc85cc733b6ae2d82c01d114b24dab4ef  games/attinas-night-walk/index.html
 e3e9de4e04e47d674da811076bfac09de2cf5d777649ee2f1c40307b5ad0b2d2  assets/attina-night-sky.png
-d82e2d530fbc714d4b0be670fab97dbfa4f95afe19dc3c1638a758e47c54375d  ai_catalog.json
-8655b0e7e66bf8dee36495d886354dacaa739bf8330528d97c5db0e070dd0a27  llms.txt
-3662119227247e7ff660108661115458303806bef61d38d846b9d218fa2a8b15  llms-full.txt
+61ab288c76c8b82796187fd76de0142676ac0449c84b19711c37c76ba09378c4  ai_catalog.json
+91df45f793a369a83eb8912ddd12ad001442f6024c7d1b402a144a41e4c3bf47  llms.txt
+281ea7b8c17b802cc7c23ec648221893095b3f8a2c8842d2191cbe98f1296c63  llms-full.txt
 1e9109caecbe32ef33e7495e6b97400c6145cf928c4cc22c388a6d19e97fbec2  robots.txt
