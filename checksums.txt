@@ -2,14 +2,14 @@
 # 확인: sha256sum -c checksums.txt  (맥: shasum -a 256 -c checksums.txt)
 # 한 파일만: sha256sum index.html  또는  certutil -hashfile index.html SHA256 (Windows)
 # 자세한 설명: security.html
-3b055116f8865725f6d3d97dfa47c884a78e31548e0715d4e5716fd39c81b159  index.html
+686d6969e4e73dd7c4caa63736025889f90324ac9ac03fd48fd2e9d4704b0347  index.html
 3fc9920b10c2f252a384045a190962cf8eeabf070cfae05c6de327597b96110b  security.html
 e8965944481d85aa41658ff9adb234657f66d9d8d63a600baf1bb51a2870b955  tools/dashboard.html
 629ea1591cf1f5ab77c7b03987881da9263ef897fe1077da9e5b6f49d63f7697  tools/README_라이선스.txt
 296364ac4472e5514ee0a02d0952c3f66f03fbb1664f19a6cc3f3ba0f7ecbe9a  tools/예시_CSV.csv
 eb597cd4677b7a76ae9c6f9f8ebfed0dc85cc733b6ae2d82c01d114b24dab4ef  games/attinas-night-walk/index.html
 e3e9de4e04e47d674da811076bfac09de2cf5d777649ee2f1c40307b5ad0b2d2  assets/attina-night-sky.png
-61ab288c76c8b82796187fd76de0142676ac0449c84b19711c37c76ba09378c4  ai_catalog.json
-91df45f793a369a83eb8912ddd12ad001442f6024c7d1b402a144a41e4c3bf47  llms.txt
-281ea7b8c17b802cc7c23ec648221893095b3f8a2c8842d2191cbe98f1296c63  llms-full.txt
+210ed72b1f971b408d4d7ed400dfe37f6c253aaebc2bfb8c18b47a0a648b7894  ai_catalog.json
+c898c7a5b3d9a22d176d1c14205d721bc783a7a934e8ac6465418fe0a4c16ff7  llms.txt
+3d455bfd8d006384d7e3e2aa2f27b698dc555ab944c004febe52022e302a324e  llms-full.txt
 1e9109caecbe32ef33e7495e6b97400c6145cf928c4cc22c388a6d19e97fbec2  robots.txt
