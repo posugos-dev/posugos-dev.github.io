@@ -67,6 +67,24 @@
    "inLanguage": "ko"
   },
   {
+   "@type": "SoftwareApplication",
+   "name": "10초 안전 점검기",
+   "applicationCategory": "SecurityApplication",
+   "operatingSystem": "Web browser (offline HTML)",
+   "url": "tools/safety-check-10s.html",
+   "isAccessibleForFree": true,
+   "inLanguage": "ko"
+  },
+  {
+   "@type": "SoftwareApplication",
+   "name": "LED 저항 계산기",
+   "applicationCategory": "UtilitiesApplication",
+   "operatingSystem": "Web browser (offline HTML)",
+   "url": "tools/led-resistor-calc.html",
+   "isAccessibleForFree": true,
+   "inLanguage": "ko"
+  },
+  {
    "@type": "VideoGame",
    "name": "Attina's Night Walk",
    "alternateName": "아띠의 밤 산책",
@@ -82,7 +100,7 @@
   {
    "@type": "ItemList",
    "name": "하루한가지 진열대",
-   "numberOfItems": 61,
+   "numberOfItems": 63,
    "itemListElement": [
     {
      "@type": "ListItem",
@@ -808,6 +826,88 @@ main{max-width:1220px;margin:0 auto;padding:0 14px 44px}
   .slist{padding-left:22px}
 }
 
+
+/* ── 5차 개편 (2026-12-31): 대표 6개 · 분야 갈래 · 판매처 선택 · 가격 확인일 ── */
+.tabn{display:inline-flex;align-items:center;justify-content:center;min-width:22px;padding:0 6px;height:22px;border-radius:999px;background:#efede7;color:#4b5058;font-size:12px;font-weight:800}
+.tab.is-on .tabn{background:#3a3f46;color:#fff}
+.envtab.freeonly{background:#e7f3ee;border-color:#9ecbb8;color:#14533f}
+.envtab.freeonly.is-on{background:#177a4f;border-color:#177a4f;color:#fff}
+.hero-ctarow{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.hero-ctarow .hero-cta{margin:0}
+.hero-cta.alt{background:#fff;color:var(--accent-dark);border:2px solid var(--accent)}
+.hero-cta.alt:hover{background:#e7f3ee}
+.trustline{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:0 0 10px;font-size:14px}
+.trustbadge{display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border-radius:999px;background:#e7f3ee;border:1px solid #b7dbcb;color:#123f31;font-weight:800;text-decoration:none;font-size:13.5px;line-height:1.3}
+.trustbadge .ic{width:16px;height:16px;flex:0 0 auto;color:var(--accent)}
+.trustlinks{display:inline-flex;flex-wrap:wrap;align-items:center;gap:2px 4px}
+.trustlinks a{color:var(--accent);font-weight:800;text-underline-offset:3px}
+.trustlinks .dot{margin:0 4px;color:#a7adaf}
+
+.picks{margin:6px 0 4px}
+.picks-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px;margin:16px 0 10px}
+.picks-h h2{margin:0;font-size:23px;letter-spacing:-.01em}
+.picks-h p{margin:0;color:var(--muted);font-size:14.5px;font-weight:600}
+.pickgrid{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+@media (min-width:620px){.pickgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:1000px){.pickgrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}}
+.pick{display:flex;flex-direction:column;gap:7px;min-width:0;padding:14px 15px 13px;background:#fff;border:2px solid #cfe0d7;border-radius:16px;box-shadow:var(--shadow)}
+.pick.is-free{border-color:#a9cdbe}
+.pick .pk{display:inline-flex;align-self:flex-start;padding:3px 9px;border-radius:999px;font-size:12px;font-weight:800;background:#e7f3ee;color:#14533f}
+.pick h3{margin:0;font-size:19px;line-height:1.3;letter-spacing:-.01em}
+.pick h3 a{text-decoration:none}
+.pick h3 a:hover{text-decoration:underline;text-underline-offset:3px}
+.pick p{margin:0;font-size:14.5px;line-height:1.55;color:#545a64}
+.pick .pcfoot{margin-top:auto;display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;padding-top:8px;border-top:1px dashed var(--line)}
+.pick .pprice{font-size:13px;font-weight:800;color:#14533f}
+.pick .pprice.paid{color:#7a4a00}
+.pick .pmore{display:inline-flex;align-items:center;min-height:40px;padding:6px 10px;border-radius:9px;background:#f1efe9;color:#2f3a41;font-size:14px;font-weight:800;text-decoration:none}
+.pick .pmore:hover{background:#e6e2d8}
+.pick .go{min-height:40px;padding:7px 12px;font-size:14px}
+
+.catrow{grid-column:1 / -1;display:flex;align-items:baseline;gap:8px;margin:12px 0 0;padding:0 2px}
+.catrow:first-child{margin-top:0}
+.catrow h3{margin:0;font-size:19px;letter-spacing:-.01em}
+.catrow span{font-size:13px;font-weight:800;color:var(--muted)}
+.catrow[hidden]{display:none}
+
+.fcat{display:inline-flex;align-self:flex-start;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:800;line-height:1.4}
+.fcat-office{background:#fdf0d6;color:#8a4f06}
+.fcat-money{background:#e2f3eb;color:#0f6b52}
+.fcat-ai{background:#e9ecff;color:#3a48a8}
+.fcat-create{background:#fbe6ea;color:#a32b42}
+.fcat-game{background:#e6e9f7;color:#263263}
+.cmeta{margin:0;font-size:13px;font-weight:700;line-height:1.45;color:#6a5a2a}
+.listnote{margin:0 0 12px;padding:9px 12px;background:#fbfaf6;border:1px dashed #d8d3c8;border-radius:10px;font-size:13.5px;line-height:1.55;color:#4b5058}
+.thumb.tone-office{background:linear-gradient(135deg,#fdf0d6,#f7e0b6);color:#9a5a0b}
+.thumb.tone-money{background:linear-gradient(135deg,#e2f3eb,#cbe7da);color:#0f6b52}
+.thumb.tone-ai{background:linear-gradient(135deg,#e9ecff,#d7ddfb);color:#3a48a8}
+.thumb.tone-create{background:linear-gradient(135deg,#fbe6ea,#f5d3da);color:#a32b42}
+.thumb.tone-game{background:linear-gradient(135deg,#0f1633,#263263);color:#ffe9a8}
+.thumb.tone-create.has-img,.thumb.tone-game.has-img{background:#0b1026}
+
+.badge.price.mixed{background:#f3e2b3;color:#5a3d00;border:1px solid rgba(0,0,0,.10)}
+.sellers{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 0}
+.sbtn{display:inline-flex;align-items:center;gap:4px;min-height:38px;padding:6px 11px;border:1px solid #b7dbcb;border-radius:10px;background:#f3faf6;color:#123f31;font-size:13.5px;font-weight:800;text-decoration:none;line-height:1.25}
+.sbtn:hover{background:#e0f0e7}
+.card.is-series{grid-column:1 / -1;border-color:#b9c4ee}
+.card.is-series .thumb{height:78px}
+.card.is-series .cbody{padding-top:12px}
+.series{margin:4px 0 0;border:1px solid var(--line);border-radius:12px;background:#fbfbf8}
+.series>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;padding:8px 12px;font-weight:800;font-size:15px;color:#2f3a70}
+.slist{margin:0;padding:4px 12px 12px 30px;display:flex;flex-direction:column;gap:9px}
+.slist li{font-size:14.5px;line-height:1.45}
+.slist b{display:block;font-size:15px;font-weight:800}
+.slist .sd{display:block;color:#5a606b;font-size:13.5px}
+.slist .swarn{display:block;color:#7a4a00;font-size:13px;font-weight:700}
+.slist .sl{display:inline-flex;flex-wrap:wrap;gap:4px 6px;margin-top:3px}
+.slist .sl a{display:inline-flex;align-items:center;min-height:32px;padding:3px 9px;border:1px solid #b7dbcb;border-radius:999px;background:#f3faf6;color:#123f31;font-size:12.5px;font-weight:800;text-decoration:none}
+@media (max-width:520px){
+  .picks-h h2{font-size:21px}
+  .pick h3{font-size:18px}
+  .card.is-series{grid-column:auto}
+  .slist{padding-left:22px}
+}
+
 </style>
 </head>
 <body>
@@ -851,16 +951,16 @@ main{max-width:1220px;margin:0 auto;padding:0 14px 44px}
   </div>
   <nav class="tabs" role="tablist" aria-label="분야" data-aria-ko="분야 갈래" data-aria-en="Field" data-aria-ja="分野">
     <button type="button" class="tab is-on" role="tab" aria-selected="true" data-cat="all">
-      <span data-ko="전체" data-en="All" data-ja="すべて">전체</span><span class="tabn">61</span>
+      <span data-ko="전체" data-en="All" data-ja="すべて">전체</span><span class="tabn">63</span>
     </button>
     <button type="button" class="tab" role="tab" aria-selected="false" data-cat="office">
-      <span data-ko="업무 서식" data-en="Work forms" data-ja="業務書式">업무 서식</span><span class="tabn">32</span>
+      <span data-ko="업무 도구·서식" data-en="Work tools &amp; forms" data-ja="業務ツール・書式">업무 도구·서식</span><span class="tabn">33</span>
     </button>
     <button type="button" class="tab" role="tab" aria-selected="false" data-cat="money">
       <span data-ko="가계부·돈" data-en="Money" data-ja="家計・お金">가계부·돈</span><span class="tabn">8</span>
     </button>
     <button type="button" class="tab" role="tab" aria-selected="false" data-cat="ai">
-      <span data-ko="AI 점검" data-en="AI checks" data-ja="AI点検">AI 점검</span><span class="tabn">2</span>
+      <span data-ko="AI 점검" data-en="AI checks" data-ja="AI点検">AI 점검</span><span class="tabn">17종+2</span>
     </button>
     <button type="button" class="tab" role="tab" aria-selected="false" data-cat="create">
       <span data-ko="창작 소재" data-en="Creative assets" data-ja="創作素材">창작 소재</span><span class="tabn">16</span>
@@ -875,7 +975,7 @@ main{max-width:1220px;margin:0 auto;padding:0 14px 44px}
     <button type="button" class="envtab" data-env="pc" aria-pressed="false"><span data-ko="PC용" data-en="PC" data-ja="PC">PC용</span></button>
     <button type="button" class="envtab" data-env="mobile" aria-pressed="false"><span data-ko="폰용" data-en="Mobile" data-ja="スマホ">폰용</span></button>
     <button type="button" class="envtab" data-env="both" aria-pressed="false"><span data-ko="PC+폰 통합" data-en="PC + Mobile" data-ja="PC+スマホ共通">PC+폰 통합</span></button>
-    <button type="button" class="envtab" data-env="unknown" aria-pressed="false"><span data-ko="판매처 확인" data-en="Check seller" data-ja="販売先で確認">판매처 확인</span></button>
+    <button type="button" class="envtab" data-env="unknown" aria-pressed="false"><span data-ko="기기: 판매처에서 확인" data-en="Device: check at seller" data-ja="端末: 販売先で確認">기기: 판매처에서 확인</span></button>
     <button type="button" class="envtab freeonly" id="freeOnly" data-freeonly="1" aria-pressed="false"><span data-ko="무료만 보기" data-en="Free only" data-ja="無料のみ">무료만 보기</span></button>
   </nav>
 </header>
@@ -954,21 +1054,21 @@ main{max-width:1220px;margin:0 auto;padding:0 14px 44px}
       <span class="list-sub" data-ko="분야 버튼으로 고르고, 기기·무료만으로 좁힙니다. 같은 상품이 여러 판매처에 있으면 카드 한 장에 판매처 버튼으로 모았습니다. 가격은 확인된 것만 적었고, 못 확인한 것은 ‘스토어 확인’입니다." data-en="Pick a field, then narrow by device or free only. When one product is sold on several sellers, it sits on one card with seller buttons. Prices show only when verified; otherwise it says check store." data-ja="分野ボタンで選び、端末・無料のみで絞り込みます。同じ商品が複数の販売先にある場合は1枚のカードに販売先ボタンでまとめました。価格は確認できたものだけを表記し、未確認は「ストアで確認」です。">분야 버튼으로 고르고, 기기·무료만으로 좁힙니다. 같은 상품이 여러 판매처에 있으면 카드 한 장에 판매처 버튼으로 모았습니다. 가격은 확인된 것만 적었고, 못 확인한 것은 ‘스토어 확인’입니다.</span>
     </div>
     <p class="stat" role="status" aria-live="polite">
-      <span data-ko="보이는 카드 " data-en="Showing " data-ja="表示中 ">보이는 카드 </span><b id="shownN">61</b><span data-ko="장 / 전체 " data-en=" of " data-ja=" / 全 ">장 / 전체 </span><b id="totalN">61</b><span data-ko="장" data-en=" cards" data-ja="枚">장</span>
+      <span data-ko="보이는 카드 " data-en="Showing " data-ja="表示中 ">보이는 카드 </span><b id="shownN">63</b><span data-ko="장 / 전체 " data-en=" of " data-ja=" / 全 ">장 / 전체 </span><b id="totalN">63</b><span data-ko="장" data-en=" cards" data-ja="枚">장</span>
     </p>
   </div>
-  <p class="listnote" data-ko="카드 61장에 상품 77종 — 예전 카드 143장 중 판매처만 다르던 중복 104장을 26장으로 합쳤습니다(25장은 판매처 선택 버튼, 1장은 AI 점검표 17종 묶음). 허브로 가던 고리 3장과 404가 난 링크 1개는 뺐습니다." data-en="61 cards hold 77 products — of the old 143 cards, 104 duplicate listings from different sellers were merged into 26 (25 cards with seller buttons, 1 card listing 17 AI checklists). 3 hub-loop cards and 1 dead link were removed." data-ja="カード61枚に商品77種 — 旧143枚のうち販売先違いの重複104枚を26枚にまとめました（25枚は販売先ボタン、1枚はAI点検表17種のまとめ）。ハブへの循環カード3枚と404のリンク1件は外しました。">카드 61장에 상품 77종 — 예전 카드 143장 중 판매처만 다르던 중복 104장을 26장으로 합쳤습니다(26장은 판매처 선택 버튼, 1장은 AI 점검표 17종 묶음). 허브로 가던 고리 3장과 404가 난 링크 1개는 뺐습니다.</p>
+  <p class="listnote" data-ko="카드 63장에 상품 79종 — 예전 카드 143장 중 판매처만 다르던 중복 104장을 26장으로 합쳤습니다(25장은 판매처 선택 버튼, 1장은 AI 점검표 17종 묶음). 허브로 가던 고리 3장과 404가 난 링크 1개를 뺐고, 이 사이트에서 바로 쓰는 새 무료 도구 2종을 더했습니다." data-en="63 cards hold 79 products — of the old 143 cards, 104 duplicate listings from different sellers were merged into 26 (25 cards with seller buttons, 1 card listing 17 AI checklists). 3 hub-loop cards and 1 dead link were removed, and 2 free browser tools that run on this site were added." data-ja="カード63枚に商品79種 — 旧143枚のうち販売先違いの重複104枚を26枚にまとめました（25枚は販売先ボタン、1枚はAI点検表17種のまとめ）。ハブへの循環カード3枚と404のリンク1件を外し、このサイトですぐ使える無料ツール2種を追加しました。">카드 63장에 상품 79종 — 예전 카드 143장 중 판매처만 다르던 중복 104장을 26장으로 합쳤습니다(25장은 판매처 선택 버튼, 1장은 AI 점검표 17종 묶음). 허브로 가던 고리 3장과 404가 난 링크 1개를 뺐고, 이 사이트에서 바로 쓰는 새 무료 도구 2종을 더했습니다.</p>
 
   <div id="grid" class="grid">
-<div class="catrow" data-cat="office"><h3 data-ko="업무 서식" data-en="Work forms" data-ja="業務書式">업무 서식</h3><span data-ko="32장" data-en="32 cards" data-ja="32枚">32장</span></div>
-<article class="card" id="card-tistory-tools-page" data-cat="office" data-env="both" data-free="1" data-id="tistory-tools-page" data-q="무료 도구 6종 — 설치 없이, 지금 이 화면에서 바로 3초 이익 계산기 · 깨진 표 정리기 · 엑셀 계산칸 3초 검사기 · 상품 사진 1초 정리기 · 영수증·서류 사진 1초 정리기 · 엑셀 표 → 발표용 ppt 변환기 — 6개 도구가 한 화면에, 설치·가입 없음 티스토리 tistory tistory 무료 도구 free tools 안내페이지 무료 free 무료 도구 6종 — 설치 없이, 지금 이 화면에서 바로 3초 이익 계산기 · 깨진 표 정리기 · 엑셀 계산칸 3초 검사기 · 상품 사진 1초 정리기 · 영수증·서류 사진 1초 정리기 · 엑셀 표 → 발표용 PPT 변환기 — 6개 도구가 한 화면에, 설치·가입 없음 업무 서식 Work forms 業務書式">
+<div class="catrow" data-cat="office"><h3 data-ko="업무 도구·서식" data-en="Work tools &amp; forms" data-ja="業務ツール・書式">업무 도구·서식</h3><span data-ko="33장" data-en="33 cards" data-ja="33枚">33장</span></div>
+<article class="card" id="card-tistory-tools-page" data-cat="office" data-env="both" data-free="1" data-id="tistory-tools-page" data-q="무료 도구 6종 — 설치 없이, 지금 이 화면에서 바로 3초 이익 계산기 · 깨진 표 정리기 · 엑셀 계산칸 3초 검사기 · 상품 사진 1초 정리기 · 영수증·서류 사진 1초 정리기 · 엑셀 표 → 발표용 ppt 변환기 — 6개 도구가 한 화면에, 설치·가입 없음 티스토리 tistory tistory 무료 도구 free tools 안내페이지 무료 free 무료 도구 6종 — 설치 없이, 지금 이 화면에서 바로 3초 이익 계산기 · 깨진 표 정리기 · 엑셀 계산칸 3초 검사기 · 상품 사진 1초 정리기 · 영수증·서류 사진 1초 정리기 · 엑셀 표 → 발표용 PPT 변환기 — 6개 도구가 한 화면에, 설치·가입 없음 업무 도구·서식 Work tools &amp; forms 業務ツール・書式">
   <div class="thumb tone-office">
     <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-sheet"/></svg>
     <span class="badge seller"><span data-ko="티스토리" data-en="Tistory" data-ja="Tistory">티스토리</span></span>
     <span class="badge price free"><span data-ko="무료" data-en="Free" data-ja="無料">무료</span></span>
   </div>
   <div class="cbody">
-    <span class="fcat fcat-office" data-ko="업무 서식" data-en="Work forms" data-ja="業務書式">업무 서식</span>
+    <span class="fcat fcat-office" data-ko="업무 도구·서식" data-en="Work tools &amp; forms" data-ja="業務ツール・書式">업무 도구·서식</span>
     <h3 class="ctitle"><a href="https://posugo.tistory.com/pages/tools" target="_blank" rel="noopener noreferrer">무료 도구 6종 — 설치 없이, 지금 이 화면에서 바로</a></h3>
     <p class="csum">3초 이익 계산기 · 깨진 표 정리기 · 엑셀 계산칸 3초 검사기 · 상품 사진 1초 정리기 · 영수증·서류 사진 1초 정리기 · 엑셀 표 → 발표용 PPT 변환기 — 6개 도구가 한 화면에, 설치·가입 없음</p>
     <p class="cmeta"><span data-ko="무료 확정 · 확인일 2026-12-31" data-en="Confirmed free · checked 2026-12-31" data-ja="無料確定 · 確認日 2026-12-31">무료 확정 · 확인일 2026-12-31</span></p>
@@ -980,14 +1080,14 @@ main{max-width:1220px;margin:0 auto;padding:0 14px 44px}
     </div>
   </div>
 </article>
-<article class="card" id="card-tistory-csv-encoding-fixer-page" data-cat="office" data-env="both" data-free="1" data-id="tistory-csv-encoding-fixer-page" data-q="csv 한글 깨짐 변환기 엑셀에서 한글이 깨진 csv를 복원해 utf-8·euc-kr(cp949)로 다시 저장 티스토리 tistory tistory 무료 도구 free tools 안내페이지 무료 free CSV 한글 깨짐 변환기 엑셀에서 한글이 깨진 CSV를 복원해 UTF-8·EUC-KR(CP949)로 다시 저장 업무 서식 Work forms 業務書式">
+<article class="card" id="card-tistory-csv-encoding-fixer-page" data-cat="office" data-env="both" data-free="1" data-id="tistory-csv-encoding-fixer-page" data-q="csv 한글 깨짐 변환기 엑셀에서 한글이 깨진 csv를 복원해 utf-8·euc-kr(cp949)로 다시 저장 티스토리 tistory tistory 무료 도구 free tools 안내페이지 무료 free CSV 한글 깨짐 변환기 엑셀에서 한글이 깨진 CSV를 복원해 UTF-8·EUC-KR(CP949)로 다시 저장 업무 도구·서식 Work tools &amp; forms 業務ツール・書式">
   <div class="thumb tone-office">
     <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-sheet"/></svg>
     <span class="badge seller"><span data-ko="티스토리" data-en="Tistory" data-ja="Tistory">티스토리</span></span>
     <span class="badge price free"><span data-ko="무료" data-en="Free" data-ja="無料">무료</span></span>
   </div>
   <div class="cbody">
-    <span class="fcat fcat-office" data-ko="업무 서식" data-en="Work forms" data-ja="業務書式">업무 서식</span>
+    <span class="fcat fcat-office" data-ko="업무 도구·서식" data-en="Work tools &amp; forms" data-ja="業務ツール・書式">업무 도구·서식</span>
     <h3 class="ctitle"><a href="https://posugo.tistory.com/pages/csv-encoding-fixer" target="_blank" rel="noopener noreferrer">CSV 한글 깨짐 변환기</a></h3>
     <p class="csum">엑셀에서 한글이 깨진 CSV를 복원해 UTF-8·EUC-KR(CP949)로 다시 저장</p>
     <p class="cmeta"><span data-ko="무료 확정 · 확인일 2026-12-31" data-en="Confirmed free · checked 2026-12-31" data-ja="無料確定 · 確認日 2026-12-31">무료 확정 · 확인일 2026-12-31</span></p>
@@ -999,14 +1099,14 @@ main{max-width:1220px;margin:0 auto;padding:0 14px 44px}
     </div>
   </div>
 </article>
-<article class="card" id="card-tistory-list-diff-page" data-cat="office" data-env="both" data-free="1" data-id="tistory-list-diff-page" data-q="두 목록 비교기 두 명단의 공통·a에만·b에만·중복을 한 번에 골라 내기 티스토리 tistory tistory 무료 도구 free tools 안내페이지 무료 free 두 목록 비교기 두 명단의 공통·A에만·B에만·중복을 한 번에 골라 내기 업무 서식 Work forms 業務書式">
+<article class="card" id="card-tistory-list-diff-page" data-cat="office" data-env="both" data-free="1" data-id="tistory-list-diff-page" data-q="두 목록 비교기 두 명단의 공통·a에만·b에만·중복을 한 번에 골라 내기 티스토리 tistory tistory 무료 도구 free tools 안내페이지 무료 free 두 목록 비교기 두 명단의 공통·A에만·B에만·중복을 한 번에 골라 내기 업무 도구·서식 Work tools &amp; forms 業務ツール・書式">
   <div class="thumb tone-office">
     <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-sheet"/></svg>
     <span class="badge seller"><span data-ko="티스토리" data-en="Tistory" data-ja="Tistory">티스토리</span></span>
     <span class="badge price free"><span data-ko="무료" data-en="Free" data-ja="無料">무료</span></span>
   </div>
   <div class="cbody">
-    <span class="fcat fcat-office" data-ko="업무 서식" data-en="Work forms" data-ja="業務書式">업무 서식</span>
+    <span class="fcat fcat-office" data-ko="업무 도구·서식" data-en="Work tools &amp; forms" data-ja="業務ツール・書式">업무 도구·서식</span>
     <h3 class="ctitle"><a href="https://posugo.tistory.com/pages/list-diff" target="_blank" rel="noopener noreferrer">두 목록 비교기</a></h3>
     <p class="csum">두 명단의 공통·A에만·B에만·중복을 한 번에 골라 내기</p>
     <p class="cmeta"><span data-ko="무료 확정 · 확인일 2026-12-31" data-en="Confirmed free · checked 2026-12-31" data-ja="無料確定 · 確認日 2026-12-31">무료 확정 · 확인일 2026-12-31</span></p>
@@ -1018,14 +1118,14 @@ main{max-width:1220px;margin:0 auto;padding:0 14px 44px}
     </div>
   </div>
 </article>
-<article class="card" id="card-tistory-stamp-bg-remover-page" data-cat="office" data-env="both" data-free="1" data-id="tistory-stamp-bg-remover-page" data-q="도장·서명 배경 지우기 도장·서명 사진의 흰 배경을 지워 투명 png로 저장 티스토리 tistory tistory 무료 도구 free tools 안내페이지 무료 free 도장·서명 배경 지우기 도장·서명 사진의 흰 배경을 지워 투명 PNG로 저장 업무 서식 Work forms 業務書式">
+<article class="card" id="card-tistory-stamp-bg-remover-page" data-cat="office" data-env="both" data-free="1" data-id="tistory-stamp-bg-remover-page" data-q="도장·서명 배경 지우기 도장·서명 사진의 흰 배경을 지워 투명 png로 저장 티스토리 tistory tistory 무료 도구 free tools 안내페이지 무료 free 도장·서명 배경 지우기 도장·서명 사진의 흰 배경을 지워 투명 PNG로 저장 업무 도구·서식 Work tools &amp; forms 業務ツール・書式">
   <div class="thumb tone-office">
     <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-sheet"/></svg>
     <span class="badge seller"><span data-ko="티스토리" data-en="Tistory" data-ja="Tistory">티스토리</span></span>
     <span class="badge price free"><span data-ko="무료" data-en="Free" data-ja="無料">무료</span></span>
   </div>
   <div class="cbody">
-    <span class="fcat fcat-office" data-ko="업무 서식" data-en="Work forms" data-ja="業務書式">업무 서식</span>
+    <span class="fcat fcat-office" data-ko="업무 도구·서식" data-en="Work tools &amp; forms" data-ja="業務ツール・書式">업무 도구·서식</span>
     <h3 class="ctitle"><a href="https://posugo.tistory.com/pages/stamp-bg-remover" target="_blank" rel="noopener noreferrer">도장·서명 배경 지우기</a></h3>
     <p class="csum">도장·서명 사진의 흰 배경을 지워 투명 PNG로 저장</p>
     <p class="cmeta"><span data-ko="무료 확정 · 확인일 2026-12-31" data-en="Confirmed free · checked 2026-12-31" data-ja="無料確定 · 確認日 2026-12-31">무료 확정 · 확인일 2026-12-31</span></p>
@@ -1037,14 +1137,14 @@ main{max-width:1220px;margin:0 auto;padding:0 14px 44px}
     </div>
   </div>
 </article>
-<article class="card" id="card-g-presend-free" data-cat="office" data-env="both" data-free="1" data-id="g-presend-free" data-q="보내기 전 점검 — 무료 체험판 보내기 전에 계좌·전화번호·주민번호를 찾아 주는 무료 체험판. 포스타입·Payhip·Gumroad에서 받습니다. 무료 체험판 한 번에 보내기 전 점검 — 계좌 정보·전화번호·주민번호 찾기 포스타입 Free try before you send a document, hide the ID number, phone number and account number Payhip Free preview check one Korean document for ID numbers, phone and account numbers before you send it Gumroad 업무 서식 Work forms 業務書式 무료">
+<article class="card" id="card-g-presend-free" data-cat="office" data-env="both" data-free="1" data-id="g-presend-free" data-q="보내기 전 점검 — 무료 체험판 보내기 전에 계좌·전화번호·주민번호를 찾아 주는 무료 체험판. 포스타입·Payhip·Gumroad에서 받습니다. 무료 체험판 한 번에 보내기 전 점검 — 계좌 정보·전화번호·주민번호 찾기 포스타입 Free try before you send a document, hide the ID number, phone number and account number Payhip Free preview check one Korean document for ID numbers, phone and account numbers before you send it Gumroad 업무 도구·서식 Work tools &amp; forms 業務ツール・書式 무료">
   <div class="thumb tone-office">
     <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-sheet"/></svg>
     <span class="badge seller"><span data-ko="판매처 3곳" data-en="3 sellers" data-ja="販売先3か所">판매처 3곳</span></span>
     <span class="badge price free"><span data-ko="무료" data-en="Free" data-ja="無料">무료</span></span>
   </div>
   <div class="cbody">
-    <span class="fcat fcat-office" data-ko="업무 서식" data-en="Work forms" data-ja="業務書式">업무 서식</span>
+    <span class="fcat fcat-office" data-ko="업무 도구·서식" data-en="Work tools &amp; forms" data-ja="業務ツール・書式">업무 도구·서식</span>
     <h3 class="ctitle"><a href="https://www.postype.com/@haruhangaji/post/23920713" target="_blank" rel="noopener noreferrer">보내기 전 점검 — 무료 체험판</a></h3>
     <p class="csum">보내기 전에 계좌·전화번호·주민번호를 찾아 주는 무료 체험판. 포스타입·Payhip·Gumroad에서 받습니다.</p>
     <p class="cmeta"><span data-ko="무료 확정 · 확인일 2026-12-31" data-en="Confirmed free · checked 2026-12-31" data-ja="無料確定 · 確認日 2026-12-31">무료 확정 · 확인일 2026-12-31</span></p>
@@ -1056,14 +1156,14 @@ main{max-width:1220px;margin:0 auto;padding:0 14px 44px}
     </div>
   </div>
 </article>
-<article class="card" id="card-notion-invoice-tracker" data-cat="office" data-env="both" data-free="1" data-id="notion-invoice-tracker" data-q="freelance invoice tracker 무료 템플릿 (표 1장 · 속성 5) notion notion notion 엑셀·서식 sheets &amp; forms 업무서식 무료 free Freelance Invoice Tracker 무료 템플릿 (표 1장 · 속성 5) 업무 서식 Work forms 業務書式">
+<article class="card" id="card-notion-invoice-tracker" data-cat="office" data-env="both" data-free="1" data-id="notion-invoice-tracker" data-q="freelance invoice tracker 무료 템플릿 (표 1장 · 속성 5) notion notion notion 엑셀·서식 sheets &amp; forms 업무서식 무료 free Freelance Invoice Tracker 무료 템플릿 (표 1장 · 속성 5) 업무 도구·서식 Work tools &amp; forms 業務ツール・書式">
   <div class="thumb tone-office">
     <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-sheet"/></svg>
     <span class="badge seller"><span data-ko="Notion" data-en="Notion" data-ja="Notion">Notion</span></span>
     <span class="badge price free"><span data-ko="무료" data-en="Free" data-ja="無料">무료</span></span>
   </div>
   <div class="cbody">
-    <span class="fcat fcat-office" data-ko="업무 서식" data-en="Work forms" data-ja="業務書式">업무 서식</span>
+    <span class="fcat fcat-office" data-ko="업무 도구·서식" data-en="Work tools &amp; forms" data-ja="業務ツール・書式">업무 도구·서식</span>
     <h3 class="ctitle"><a href="https://beneficial-sedum-2cb.notion.site/42f3553fc2328029b856c0f79ea1cd67" target="_blank" rel="noopener noreferrer">Freelance Invoice Tracker</a></h3>
     <p class="csum">무료 템플릿 (표 1장 · 속성 5)</p>
     <p class="cmeta"><span data-ko="무료 확정 · 확인일 2026-12-31" data-en="Confirmed free · checked 2026-12-31" data-ja="無料確定 · 確認日 2026-12-31">무료 확정 · 확인일 2026-12-31</span></p>
@@ -1075,14 +1175,14 @@ main{max-width:1220px;margin:0 auto;padding:0 14px 44px}
     </div>
   </div>
 </article>
-<article class="card" id="card-gumroad-invoice-lite" data-cat="office" data-env="pc" data-free="1" data-id="gumroad-invoice-lite" data-q="free invoice template excel &amp; google sheets, one page gumroad gumroad gumroad 엑셀·서식 sheets &amp; forms 업무서식 무료 free Free Invoice Template Excel &amp; Google Sheets, One Page 업무 서식 Work forms 業務書式">
+<article class="card" id="card-gumroad-invoice-lite" data-cat="office" data-env="pc" data-free="1" data-id="gumroad-invoice-lite" data-q="free invoice template excel &amp; google sheets, one page gumroad gumroad gumroad 엑셀·서식 sheets &amp; forms 업무서식 무료 free Free Invoice Template Excel &amp; Google Sheets, One Page 업무 도구·서식 Work tools &amp; forms 業務ツール・書式">
   <div class="thumb tone-office">
     <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-sheet"/></svg>
     <span class="badge seller"><span data-ko="Gumroad" data-en="Gumroad" data-ja="Gumroad">Gumroad</span></span>
     <span class="badge price free"><span data-ko="무료" data-en="Free" data-ja="無料">무료</span></span>
   </div>
   <div class="cbody">
-    <span class="fcat fcat-office" data-ko="업무 서식" data-en="Work forms" data-ja="業務書式">업무 서식</span>
+    <span class="fcat fcat-office" data-ko="업무 도구·서식" data-en="Work tools &amp; forms" data-ja="業務ツール・書式">업무 도구·서식</span>
     <h3 class="ctitle"><a href="https://poposugo.gumroad.com/l/free-invoice-template" target="_blank" rel="noopener noreferrer">Free Invoice Template</a></h3>
     <p class="csum">Excel &amp; Google Sheets, One Page</p>
     <p class="cmeta"><span data-ko="무료 확정 · 확인일 2026-12-31" data-en="Confirmed free · checked 2026-12-31" data-ja="無料確定 · 確認日 2026-12-31">무료 확정 · 확인일 2026-12-31</span></p>
@@ -1094,14 +1194,14 @@ main{max-width:1220px;margin:0 auto;padding:0 14px 44px}
     </div>
   </div>
 </article>
-<article class="card" id="card-kofi-free-invoice" data-cat="office" data-env="pc" data-free="1" data-id="kofi-free-invoice" data-q="free one-page invoice (excel + pdf) 무료 1페이지 인보이스(excel + pdf) ko-fi ko-fi kofi 엑셀·서식 sheets &amp; forms 업무서식 무료 free Free One-Page Invoice (Excel + PDF) 무료 1페이지 인보이스(Excel + PDF) 업무 서식 Work forms 業務書式">
+<article class="card" id="card-kofi-free-invoice" data-cat="office" data-env="pc" data-free="1" data-id="kofi-free-invoice" data-q="free one-page invoice (excel + pdf) 무료 1페이지 인보이스(excel + pdf) ko-fi ko-fi kofi 엑셀·서식 sheets &amp; forms 업무서식 무료 free Free One-Page Invoice (Excel + PDF) 무료 1페이지 인보이스(Excel + PDF) 업무 도구·서식 Work tools &amp; forms 業務ツール・書式">
   <div class="thumb tone-office">
     <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-sheet"/></svg>
     <span class="badge seller"><span data-ko="Ko-fi" data-en="Ko-fi" data-ja="Ko-fi">Ko-fi</span></span>
     <span class="badge price free"><span data-ko="무료" data-en="Free" data-ja="無料">무료</span></span>
   </div>
   <div class="cbody">
-    <span class="fcat fcat-office" data-ko="업무 서식" data-en="Work forms" data-ja="業務書式">업무 서식</span>
+    <span class="fcat fcat-office" data-ko="업무 도구·서식" data-en="Work tools &amp; forms" data-ja="業務ツール・書式">업무 도구·서식</span>
     <h3 class="ctitle"><a href="https://ko-fi.com/s/4f6823cd38" target="_blank" rel="noopener noreferrer">Free One-Page Invoice (Excel + PDF)</a></h3>
     <p class="csum">무료 1페이지 인보이스(Excel + PDF)</p>
     <p class="cmeta"><span data-ko="무료 확정 · 확인일 2026-12-31" data-en="Confirmed free · checked 2026-12-31" data-ja="無料確定 · 確認日 2026-12-31">무료 확정 · 확인일 2026-12-31</span></p>
@@ -1113,14 +1213,14 @@ main{max-width:1220px;margin:0 auto;padding:0 14px 44px}
     </div>
   </div>
 </article>
-<article class="card" id="card-booth-invoice-lite-jp-2026" data-cat="office" data-env="pc" data-free="1" data-id="booth-invoice-lite-jp-2026" data-q="無料:請求書テンプレート 品目と単価で合計まで計算、a4 1枚 booth booth booth 엑셀·서식 sheets &amp; forms 업무서식 무료 free 無料：請求書テンプレート 品目と単価で合計まで計算、A4 1枚 업무 서식 Work forms 業務書式">
+<article class="card" id="card-booth-invoice-lite-jp-2026" data-cat="office" data-env="pc" data-free="1" data-id="booth-invoice-lite-jp-2026" data-q="無料:請求書テンプレート 品目と単価で合計まで計算、a4 1枚 booth booth booth 엑셀·서식 sheets &amp; forms 업무서식 무료 free 無料：請求書テンプレート 品目と単価で合計まで計算、A4 1枚 업무 도구·서식 Work tools &amp; forms 業務ツール・書式">
   <div class="thumb tone-office">
     <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-sheet"/></svg>
     <span class="badge seller"><span data-ko="BOOTH" data-en="BOOTH" data-ja="BOOTH">BOOTH</span></span>
     <span class="badge price free"><span data-ko="무료" data-en="Free" data-ja="無料">무료</span></span>
   </div>
   <div class="cbody">
-    <span class="fcat fcat-office" data-ko="업무 서식" data-en="Work forms" data-ja="業務書式">업무 서식</span>
+    <span class="fcat fcat-office" data-ko="업무 도구·서식" data-en="Work tools &amp; forms" data-ja="業務ツール・書式">업무 도구·서식</span>
     <h3 class="ctitle"><a href="https://haruhangaji.booth.pm/items/9320503" target="_blank" rel="noopener noreferrer">無料：請求書テンプレート</a></h3>
     <p class="csum">品目と単価で合計まで計算、A4 1枚</p>
     <p class="cmeta"><span data-ko="무료 확정 · 확인일 2026-12-31" data-en="Confirmed free · checked 2026-12-31" data-ja="無料確定 · 確認日 2026-12-31">무료 확정 · 확인일 2026-12-31</span></p>
@@ -1132,14 +1232,14 @@ main{max-width:1220px;margin:0 auto;padding:0 14px 44px}
     </div>
   </div>
 </article>
-<article class="card" id="card-g-planner-2027-free" data-cat="office" data-env="both" data-free="1" data-id="g-planner-2027-free" data-q="2027 디지털 플래너 — 무료 체험판 정식 플래너의 앞부분을 무료로: 영어판 1월·첫 주, 일본어판 1·2월 7쪽. Free 2027 planner sample January and the first week Gumroad · 1월·첫 주 無料お試し：2027年 デジタル手帳 1・2月分（7ページ） 2027년 디지털 수첩 1·2월분 무료 체험판 7쪽 BOOTH · 1·2월 7쪽 업무 서식 Work forms 業務書式 무료">
+<article class="card" id="card-g-planner-2027-free" data-cat="office" data-env="both" data-free="1" data-id="g-planner-2027-free" data-q="2027 디지털 플래너 — 무료 체험판 정식 플래너의 앞부분을 무료로: 영어판 1월·첫 주, 일본어판 1·2월 7쪽. Free 2027 planner sample January and the first week Gumroad · 1월·첫 주 無料お試し：2027年 デジタル手帳 1・2月分（7ページ） 2027년 디지털 수첩 1·2월분 무료 체험판 7쪽 BOOTH · 1·2월 7쪽 업무 도구·서식 Work tools &amp; forms 業務ツール・書式 무료">
   <div class="thumb tone-office">
     <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-sheet"/></svg>
     <span class="badge seller"><span data-ko="판매처 2곳" data-en="2 sellers" data-ja="販売先2か所">판매처 2곳</span></span>
     <span class="badge price free"><span data-ko="무료" data-en="Free" data-ja="無料">무료</span></span>
   </div>
   <div class="cbody">
-    <span class="fcat fcat-office" data-ko="업무 서식" data-en="Work forms" data-ja="業務書式">업무 서식</span>
+    <span class="fcat fcat-office" data-ko="업무 도구·서식" data-en="Work tools &amp; forms" data-ja="業務ツール・書式">업무 도구·서식</span>
     <h3 class="ctitle"><a href="https://poposugo.gumroad.com/l/2027-digital-planner-sample" target="_blank" rel="noopener noreferrer">2027 디지털 플래너 — 무료 체험판</a></h3>
     <p class="csum">정식 플래너의 앞부분을 무료로: 영어판 1월·첫 주, 일본어판 1·2월 7쪽.</p>
     <p class="cmeta"><span data-ko="무료 확정 · 확인일 2026-12-31" data-en="Confirmed free · checked 2026-12-31" data-ja="無料確定 · 確認日 2026-12-31">무료 확정 · 확인일 2026-12-31</span></p>
@@ -1151,17 +1251,36 @@ main{max-width:1220px;margin:0 auto;padding:0 14px 44px}
     </div>
   </div>
 </article>
-<article class="card" id="card-g-office-14" data-cat="office" data-env="pc" data-free="0" data-id="g-office-14" data-q="업무 서식 14종 (견적서·청구서·회의록…) 견적서·거래명세서·청구서·회의록 등 14종 (한글·엑셀·워드). 판매처마다 파일 구성이 조금 다릅니다. 회사 양식 14종 견적서·청구서·회의록 (한글·엑셀·워드) 크티 업무 서식 14종 견적서·거래명세서·청구서 (한글·엑셀·워드) 포스타입 업무서식 14종 세트 업무서식 14종 세트 제작 서비스 크몽 · 제작 서비스 업무 서식 Work forms 業務書式 유료">
+<article class="card is-local" id="card-local-led-resistor" data-cat="office" data-env="both" data-free="1" data-id="local-led-resistor" data-q="LED 저항 계산기 — 필요 저항·표준 E12·안전 와트 전원 전압·LED 순방향 전압(Vf)·목표 전류(mA)를 넣으면 필요한 저항, 가까운 E12 표준 저항, 안전한 저항 정격(W)을 계산합니다. 입력은 기기 밖으로 나가지 않습니다. 이 사이트 This site このサイト 무료 도구 free tools 오프라인 html offline 무료 free 무료 확정 업무 도구·서식 Work tools &amp; forms 業務ツール・書式 업무 서식 Work forms 業務書式">
+  <div class="thumb tone-office">
+    <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-sheet"/></svg>
+    <span class="badge seller"><span data-ko="이 사이트" data-en="This site" data-ja="このサイト">이 사이트</span></span>
+    <span class="badge price free"><span data-ko="무료" data-en="Free" data-ja="無料">무료</span></span>
+  </div>
+  <div class="cbody">
+    <span class="fcat fcat-office" data-ko="업무 도구·서식" data-en="Work tools &amp; forms" data-ja="業務ツール・書式">업무 도구·서식</span>
+    <h3 class="ctitle"><a href="tools/led-resistor-calc.html">LED 저항 계산기 — 필요 저항·표준 E12·안전 와트</a></h3>
+    <p class="csum">전원 전압·LED 순방향 전압(Vf)·목표 전류(mA)를 넣으면 필요한 저항, 가까운 E12 표준 저항, 안전한 저항 정격(W)을 계산합니다. 입력은 기기 밖으로 나가지 않습니다.</p>
+    <p class="cmeta"><span data-ko="무료 확정 · 확인일 2026-12-31" data-en="Confirmed free · checked 2026-12-31" data-ja="無料確定 · 確認日 2026-12-31">무료 확정 · 확인일 2026-12-31</span></p>
+    <span class="env env-both" data-ko="PC+폰 통합 · 브라우저" data-en="PC + Mobile · Browser" data-ja="PC・スマホ共通 · ブラウザ">PC+폰 통합 · 브라우저</span>
+    
+    <div class="cfoot">
+      <a class="seclink" href="security.html" aria-label="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-ko="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-en="Security check — 0 external sends from this site, SHA-256 published" data-aria-ja="安全性の確認 — このサイトは外部送信0、SHA-256公開"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-lock"/></svg><span data-ko="외부 전송 0 · SHA-256" data-en="0 sends · SHA-256" data-ja="外部送信0 · SHA-256">외부 전송 0 · SHA-256</span></a>
+      <a class="go" href="tools/led-resistor-calc.html"><span data-ko="바로 가기" data-en="Open" data-ja="開く">바로 가기</span> <span aria-hidden="true">→</span></a>
+    </div>
+  </div>
+</article>
+<article class="card" id="card-g-office-14" data-cat="office" data-env="pc" data-free="0" data-id="g-office-14" data-q="업무 서식 14종 (견적서·청구서·회의록…) 견적서·거래명세서·청구서·회의록 등 14종 (한글·엑셀·워드). 판매처마다 파일 구성이 조금 다릅니다. 회사 양식 14종 견적서·청구서·회의록 (한글·엑셀·워드) 크티 업무 서식 14종 견적서·거래명세서·청구서 (한글·엑셀·워드) 포스타입 업무서식 14종 세트 업무서식 14종 세트 제작 서비스 크몽 · 제작 서비스 업무 도구·서식 Work tools &amp; forms 業務ツール・書式 유료">
   <div class="thumb tone-office">
     <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-sheet"/></svg>
     <span class="badge seller"><span data-ko="판매처 3곳" data-en="3 sellers" data-ja="販売先3か所">판매처 3곳</span></span>
     <span class="badge price paid"><span data-ko="유료" data-en="Paid" data-ja="有料">유료</span></span>
   </div>
   <div class="cbody">
-    <span class="fcat fcat-office" data-ko="업무 서식" data-en="Work forms" data-ja="業務書式">업무 서식</span>
+    <span class="fcat fcat-office" data-ko="업무 도구·서식" data-en="Work tools &amp; forms" data-ja="業務ツール・書式">업무 도구·서식</span>
     <h3 class="ctitle"><a href="https://ctee.kr/item/store/138468" target="_blank" rel="noopener noreferrer">업무 서식 14종 (견적서·청구서·회의록…)</a></h3>
     <p class="csum">견적서·거래명세서·청구서·회의록 등 14종 (한글·엑셀·워드). 판매처마다 파일 구성이 조금 다릅니다.</p>
-    <p class="cmeta"><span data-ko="가격 1만2천원 (Kmong) · 확인일 2026-12-31" data-en="Price 1만2천원 (Kmong) · checked 2026-12-31" data-ja="価格 1만2천원 (Kmong) · 確認日 2026-12-31">가격 1만2천원 (Kmong) · 확인일 2026-12-31</span></p>
+    <p class="cmeta"><span data-ko="가격 크티 스토어 확인 · 1만2천원 (Kmong) · 확인일 2026-12-31" data-en="Price CTEE check store · 1만2천원 (Kmong) · checked 2026-12-31" data-ja="価格 CTEEはストアで確認 · 1만2천원 (Kmong) · 確認日 2026-12-31">가격 크티 스토어 확인 · 1만2천원 (Kmong) · 확인일 2026-12-31</span></p>
     <span class="env env-pc" data-ko="PC 권장 · 한글·Excel" data-en="PC recommended · HWP·Excel" data-ja="PC推奨 · HWP・Excel">PC 권장 · 한글·Excel</span>
     <div class="sellers" role="group" aria-label="판매처"><a class="sbtn" href="https://ctee.kr/item/store/138468" target="_blank" rel="noopener noreferrer"><span data-ko="크티" data-en="CTEE" data-ja="CTEE">크티</span> <span aria-hidden="true">→</span></a><a class="sbtn" href="https://www.postype.com/@haruhangaji/post/23804510" target="_blank" rel="noopener noreferrer"><span data-ko="포스타입" data-en="Postype" data-ja="Postype">포스타입</span> <span aria-hidden="true">→</span></a><a class="sbtn" href="https://kmong.com/gig/894088" target="_blank" rel="noopener noreferrer"><span data-ko="크몽 · 제작 서비스" data-en="Kmong · Custom service" data-ja="Kmong · 制作サービス">크몽 · 제작 서비스</span> <span aria-hidden="true">→</span></a></div>
     <div class="cfoot">
@@ -1170,17 +1289,17 @@ main{max-width:1220px;margin:0 auto;padding:0 14px 44px}
     </div>
   </div>
 </article>
-<article class="card" id="card-g-planner-2027" data-cat="office" data-env="both" data-free="0" data-id="g-planner-2027" data-q="2027 디지털 플래너 (한국어·English·日本語) 날짜를 누르면 그 주로 넘어가는 A4 60쪽 플래너. 한국어·영어·일본어판과 다크·모노크롬·주간집중판을 판매처마다 고릅니다. 2027 한 해 계획표 누르면 넘어가는 A4 60쪽 디지털 플래너 크티 · 한국어 2027 한 해 계획표 - 누르면 넘어가는 A4 60쪽 2027 계획표 플래너 제작 서비스 크몽 · 제작 서비스 2027 planner tap a date and it jumps to that week (PDF, US Letter) Gumroad · English 2027年 手帳 日付をタップするとその週へ飛ぶ、A4のPDF手帳 Payhip · 日本語 2027年 デジタル手帳 日付をタップするとその週へ飛ぶ、A4 60ページ BOOTH · 日本語 2027年 デジタル手帳 ダーク 夜でもまぶしくない暗い配色、A4 60ページ BOOTH · 다크 2027年 デジタル手帳 モノクロ印刷版 白黒で印刷、インク代も節約 BOOTH · 모노크롬 인쇄 2027年 デジタル手帳 週間集中 1週1ページで書き込める、A4 86ページ BOOTH · 주간 집중 업무 서식 Work forms 業務書式 유료">
+<article class="card" id="card-g-planner-2027" data-cat="office" data-env="both" data-free="0" data-id="g-planner-2027" data-q="2027 디지털 플래너 (한국어·English·日本語) 날짜를 누르면 그 주로 넘어가는 A4 60쪽 플래너. 한국어·영어·일본어판과 다크·모노크롬·주간집중판을 판매처마다 고릅니다. 2027 한 해 계획표 누르면 넘어가는 A4 60쪽 디지털 플래너 크티 · 한국어 2027 한 해 계획표 - 누르면 넘어가는 A4 60쪽 2027 계획표 플래너 제작 서비스 크몽 · 제작 서비스 2027 planner tap a date and it jumps to that week (PDF, US Letter) Gumroad · English 2027年 手帳 日付をタップするとその週へ飛ぶ、A4のPDF手帳 Payhip · 日本語 2027年 デジタル手帳 日付をタップするとその週へ飛ぶ、A4 60ページ BOOTH · 日本語 2027年 デジタル手帳 ダーク 夜でもまぶしくない暗い配色、A4 60ページ BOOTH · 다크 2027年 デジタル手帳 モノクロ印刷版 白黒で印刷、インク代も節約 BOOTH · 모노크롬 인쇄 2027年 デジタル手帳 週間集中 1週1ページで書き込める、A4 86ページ BOOTH · 주간 집중 업무 도구·서식 Work tools &amp; forms 業務ツール・書式 유료">
   <div class="thumb tone-office">
     <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-sheet"/></svg>
     <span class="badge seller"><span data-ko="판매처 8곳" data-en="8 sellers" data-ja="販売先8か所">판매처 8곳</span></span>
     <span class="badge price paid"><span data-ko="유료" data-en="Paid" data-ja="有料">유료</span></span>
   </div>
   <div class="cbody">
-    <span class="fcat fcat-office" data-ko="업무 서식" data-en="Work forms" data-ja="業務書式">업무 서식</span>
+    <span class="fcat fcat-office" data-ko="업무 도구·서식" data-en="Work tools &amp; forms" data-ja="業務ツール・書式">업무 도구·서식</span>
     <h3 class="ctitle"><a href="https://ctee.kr/item/store/138463" target="_blank" rel="noopener noreferrer">2027 디지털 플래너 (한국어·English·日本語)</a></h3>
     <p class="csum">날짜를 누르면 그 주로 넘어가는 A4 60쪽 플래너. 한국어·영어·일본어판과 다크·모노크롬·주간집중판을 판매처마다 고릅니다.</p>
-    <p class="cmeta"><span data-ko="가격 5천원 (Kmong) · US$7.99 (Gumroad) · ¥980 (BOOTH) · 확인일 2026-12-31" data-en="Price 5천원 (Kmong) · US$7.99 (Gumroad) · ¥980 (BOOTH) · checked 2026-12-31" data-ja="価格 5천원 (Kmong) · US$7.99 (Gumroad) · ¥980 (BOOTH) · 確認日 2026-12-31">가격 5천원 (Kmong) · US$7.99 (Gumroad) · ¥980 (BOOTH) · 확인일 2026-12-31</span></p>
+    <p class="cmeta"><span data-ko="가격 크티 스토어 확인 · 5천원 (Kmong) · US$7.99 (Gumroad) · ¥980 (BOOTH) · 확인일 2026-12-31" data-en="Price CTEE check store · 5천원 (Kmong) · US$7.99 (Gumroad) · ¥980 (BOOTH) · checked 2026-12-31" data-ja="価格 CTEEはストアで確認 · 5천원 (Kmong) · US$7.99 (Gumroad) · ¥980 (BOOTH) · 確認日 2026-12-31">가격 크티 스토어 확인 · 5천원 (Kmong) · US$7.99 (Gumroad) · ¥980 (BOOTH) · 확인일 2026-12-31</span></p>
     <span class="env env-both" data-ko="PC+폰 통합 · PDF" data-en="PC + Mobile · PDF" data-ja="PC・スマホ共通 · PDF">PC+폰 통합 · PDF</span>
     <div class="sellers" role="group" aria-label="판매처"><a class="sbtn" href="https://ctee.kr/item/store/138463" target="_blank" rel="noopener noreferrer"><span data-ko="크티 · 한국어" data-en="CTEE · Korean" data-ja="CTEE · 韓国語">크티 · 한국어</span> <span aria-hidden="true">→</span></a><a class="sbtn" href="https://kmong.com/gig/897745" target="_blank" rel="noopener noreferrer"><span data-ko="크몽 · 제작 서비스" data-en="Kmong · Custom service" data-ja="Kmong · 制作サービス">크몽 · 제작 서비스</span> <span aria-hidden="true">→</span></a><a class="sbtn" href="https://poposugo.gumroad.com/l/2027-digital-planner" target="_blank" rel="noopener noreferrer"><span data-ko="Gumroad · English" data-en="Gumroad · English" data-ja="Gumroad · English">Gumroad · English</span> <span aria-hidden="true">→</span></a><a class="sbtn" href="https://payhip.com/b/5Tb8Y" target="_blank" rel="noopener noreferrer"><span data-ko="Payhip · 日本語" data-en="Payhip · Japanese" data-ja="Payhip · 日本語">Payhip · 日本語</span> <span aria-hidden="true">→</span></a><a class="sbtn" href="https://haruhangaji.booth.pm/items/9314226" target="_blank" rel="noopener noreferrer"><span data-ko="BOOTH · 日本語" data-en="BOOTH · Japanese" data-ja="BOOTH · 日本語">BOOTH · 日本語</span> <span aria-hidden="true">→</span></a><a class="sbtn" href="https://haruhangaji.booth.pm/items/9318340" target="_blank" rel="noopener noreferrer"><span data-ko="BOOTH · 다크" data-en="BOOTH · Dark" data-ja="BOOTH · ダーク">BOOTH · 다크</span> <span aria-hidden="true">→</span></a><a class="sbtn" href="https://haruhangaji.booth.pm/items/9318362" target="_blank" rel="noopener noreferrer"><span data-ko="BOOTH · 모노크롬 인쇄" data-en="BOOTH · Mono print" data-ja="BOOTH · モノクロ印刷">BOOTH · 모노크롬 인쇄</span> <span aria-hidden="true">→</span></a><a class="sbtn" href="https://haruhangaji.booth.pm/items/9318383" target="_blank" rel="noopener noreferrer"><span data-ko="BOOTH · 주간 집중" data-en="BOOTH · Weekly" data-ja="BOOTH · 週間集中">BOOTH · 주간 집중</span> <span aria-hidden="true">→</span></a></div>
     <div class="cfoot">
@@ -1189,14 +1308,14 @@ main{max-width:1220px;margin:0 auto;padding:0 14px 44px}
     </div>
   </div>
 </article>
-<article class="card" id="card-ctee-quote-one-page" data-cat="office" data-env="pc" data-free="0" data-id="ctee-quote-one-page" data-q="견적서 한 장 (엑셀 · 한국어) 한국어 견적서 한 장 엑셀 크티 ctee ctee 엑셀·서식 sheets &amp; forms 업무서식 유료 가격 확인 paid 견적서 한 장 (엑셀 · 한국어) 한국어 견적서 한 장 엑셀 업무 서식 Work forms 業務書式">
+<article class="card" id="card-ctee-quote-one-page" data-cat="office" data-env="pc" data-free="0" data-id="ctee-quote-one-page" data-q="견적서 한 장 (엑셀 · 한국어) 한국어 견적서 한 장 엑셀 크티 ctee ctee 엑셀·서식 sheets &amp; forms 업무서식 유료 가격 확인 paid 견적서 한 장 (엑셀 · 한국어) 한국어 견적서 한 장 엑셀 업무 도구·서식 Work tools &amp; forms 業務ツール・書式">
   <div class="thumb tone-office">
     <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-sheet"/></svg>
     <span class="badge seller"><span data-ko="크티" data-en="CTEE" data-ja="CTEE">크티</span></span>
     <span class="badge price paid"><span data-ko="유료" data-en="Paid" data-ja="有料">유료</span></span>
   </div>
   <div class="cbody">
-    <span class="fcat fcat-office" data-ko="업무 서식" data-en="Work forms" data-ja="業務書式">업무 서식</span>
+    <span class="fcat fcat-office" data-ko="업무 도구·서식" data-en="Work tools &amp; forms" data-ja="業務ツール・書式">업무 도구·서식</span>
     <h3 class="ctitle"><a href="https://ctee.kr/item/store/121064" target="_blank" rel="noopener noreferrer">견적서 한 장 (엑셀 · 한국어)</a></h3>
     <p class="csum">한국어 견적서 한 장 엑셀</p>
     <p class="cmeta"><span data-ko="가격 스토어 확인 · 확인일 2026-12-31" data-en="Price: check store · 2026-12-31" data-ja="価格はストアで確認 · 確認日 2026-12-31">가격 스토어 확인 · 확인일 2026-12-31</span></p>
@@ -1208,14 +1327,14 @@ main{max-width:1220px;margin:0 auto;padding:0 14px 44px}
     </div>
   </div>
 </article>
-<article class="card" id="card-gumroad-invoice" data-cat="office" data-env="pc" data-free="0" data-id="gumroad-invoice" data-q="freelance invoice and payment tracker one excel file gumroad gumroad gumroad 엑셀·서식 sheets &amp; forms 업무서식 유료 가격 확인 paid Freelance invoice and payment tracker one Excel file 업무 서식 Work forms 業務書式">
+<article class="card" id="card-gumroad-invoice" data-cat="office" data-env="pc" data-free="0" data-id="gumroad-invoice" data-q="freelance invoice and payment tracker one excel file gumroad gumroad gumroad 엑셀·서식 sheets &amp; forms 업무서식 유료 가격 확인 paid Freelance invoice and payment tracker one Excel file 업무 도구·서식 Work tools &amp; forms 業務ツール・書式">
   <div class="thumb tone-office">
     <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-sheet"/></svg>
     <span class="badge seller"><span data-ko="Gumroad" data-en="Gumroad" data-ja="Gumroad">Gumroad</span></span>
     <span class="badge price paid"><span data-ko="유료" data-en="Paid" data-ja="有料">유료</span></span>
   </div>
   <div class="cbody">
-    <span class="fcat fcat-office" data-ko="업무 서식" data-en="Work forms" data-ja="業務書式">업무 서식</span>
+    <span class="fcat fcat-office" data-ko="업무 도구·서식" data-en="Work tools &amp; forms" data-ja="業務ツール・書式">업무 도구·서식</span>
     <h3 class="ctitle"><a href="https://poposugo.gumroad.com/l/freelance-invoice-tax-tracker" target="_blank" rel="noopener noreferrer">Freelance invoice and payment tracker</a></h3>
     <p class="csum">one Excel file</p>
     <p class="cmeta"><span data-ko="가격 US$9.00 (Gumroad) · 확인일 2026-12-31" data-en="Price US$9.00 (Gumroad) · checked 2026-12-31" data-ja="価格 US$9.00 (Gumroad) · 確認日 2026-12-31">가격 US$9.00 (Gumroad) · 확인일 2026-12-31</span></p>
@@ -1227,14 +1346,14 @@ main{max-width:1220px;margin:0 auto;padding:0 14px 44px}
     </div>
   </div>
 </article>
-<article class="card" id="card-gumroad-gst-invoice" data-cat="office" data-env="pc" data-free="0" data-id="gumroad-gst-invoice" data-q="gst invoice sheet for indian freelancers the fields the law asks for gumroad gumroad gumroad 엑셀·서식 sheets &amp; forms 업무서식 유료 가격 확인 paid GST invoice sheet for Indian freelancers the fields the law asks for 업무 서식 Work forms 業務書式">
+<article class="card" id="card-gumroad-gst-invoice" data-cat="office" data-env="pc" data-free="0" data-id="gumroad-gst-invoice" data-q="gst invoice sheet for indian freelancers the fields the law asks for gumroad gumroad gumroad 엑셀·서식 sheets &amp; forms 업무서식 유료 가격 확인 paid GST invoice sheet for Indian freelancers the fields the law asks for 업무 도구·서식 Work tools &amp; forms 業務ツール・書式">
   <div class="thumb tone-office">
     <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-sheet"/></svg>
     <span class="badge seller"><span data-ko="Gumroad" data-en="Gumroad" data-ja="Gumroad">Gumroad</span></span>
     <span class="badge price paid"><span data-ko="유료" data-en="Paid" data-ja="有料">유료</span></span>
   </div>
   <div class="cbody">
-    <span class="fcat fcat-office" data-ko="업무 서식" data-en="Work forms" data-ja="業務書式">업무 서식</span>
+    <span class="fcat fcat-office" data-ko="업무 도구·서식" data-en="Work tools &amp; forms" data-ja="業務ツール・書式">업무 도구·서식</span>
     <h3 class="ctitle"><a href="https://poposugo.gumroad.com/l/gst-invoice-tracker" target="_blank" rel="noopener noreferrer">GST invoice sheet for Indian freelancers</a></h3>
     <p class="csum">the fields the law asks for</p>
     <p class="cmeta"><span data-ko="가격 US$12.00 (Gumroad) · 확인일 2026-12-31" data-en="Price US$12.00 (Gumroad) · checked 2026-12-31" data-ja="価格 US$12.00 (Gumroad) · 確認日 2026-12-31">가격 US$12.00 (Gumroad) · 확인일 2026-12-31</span></p>
@@ -1246,14 +1365,14 @@ main{max-width:1220px;margin:0 auto;padding:0 14px 44px}
     </div>
   </div>
 </article>
-<article class="card" id="card-payhip-3country-invoice" data-cat="office" data-env="pc" data-free="0" data-id="payhip-3country-invoice" data-q="one invoice and tax sheet for three countries us, eu and india (3 excel files) payhip payhip payhip 엑셀·서식 sheets &amp; forms 업무서식 유료 가격 확인 paid One invoice and tax sheet for three countries US, EU and India (3 Excel files) 업무 서식 Work forms 業務書式">
+<article class="card" id="card-payhip-3country-invoice" data-cat="office" data-env="pc" data-free="0" data-id="payhip-3country-invoice" data-q="one invoice and tax sheet for three countries us, eu and india (3 excel files) payhip payhip payhip 엑셀·서식 sheets &amp; forms 업무서식 유료 가격 확인 paid One invoice and tax sheet for three countries US, EU and India (3 Excel files) 업무 도구·서식 Work tools &amp; forms 業務ツール・書式">
   <div class="thumb tone-office">
     <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-sheet"/></svg>
     <span class="badge seller"><span data-ko="Payhip" data-en="Payhip" data-ja="Payhip">Payhip</span></span>
     <span class="badge price paid"><span data-ko="유료" data-en="Paid" data-ja="有料">유료</span></span>
   </div>
   <div class="cbody">
-    <span class="fcat fcat-office" data-ko="업무 서식" data-en="Work forms" data-ja="業務書式">업무 서식</span>
+    <span class="fcat fcat-office" data-ko="업무 도구·서식" data-en="Work tools &amp; forms" data-ja="業務ツール・書式">업무 도구·서식</span>
     <h3 class="ctitle"><a href="https://payhip.com/b/rcxU6" target="_blank" rel="noopener noreferrer">One invoice and tax sheet for three countries</a></h3>
     <p class="csum">US, EU and India (3 Excel files)</p>
     <p class="cmeta"><span data-ko="가격 스토어 확인 · 확인일 2026-12-31" data-en="Price: check store · 2026-12-31" data-ja="価格はストアで確認 · 確認日 2026-12-31">가격 스토어 확인 · 확인일 2026-12-31</span></p>
@@ -1265,14 +1384,14 @@ main{max-width:1220px;margin:0 auto;padding:0 14px 44px}
     </div>
   </div>
 </article>
-<article class="card" id="card-booth-invoice-jp-2026" data-cat="office" data-env="pc" data-free="0" data-id="booth-invoice-jp-2026" data-q="請求書テンプレート 品目と単価を入れるだけで、消費税・源泉徴収・未入金まで自動 booth booth booth 엑셀·서식 sheets &amp; forms 업무서식 유료 가격 확인 paid 請求書テンプレート 品目と単価を入れるだけで、消費税・源泉徴収・未入金まで自動 업무 서식 Work forms 業務書式">
+<article class="card" id="card-booth-invoice-jp-2026" data-cat="office" data-env="pc" data-free="0" data-id="booth-invoice-jp-2026" data-q="請求書テンプレート 品目と単価を入れるだけで、消費税・源泉徴収・未入金まで自動 booth booth booth 엑셀·서식 sheets &amp; forms 업무서식 유료 가격 확인 paid 請求書テンプレート 品目と単価を入れるだけで、消費税・源泉徴収・未入金まで自動 업무 도구·서식 Work tools &amp; forms 業務ツール・書式">
   <div class="thumb tone-office">
     <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-sheet"/></svg>
     <span class="badge seller"><span data-ko="BOOTH" data-en="BOOTH" data-ja="BOOTH">BOOTH</span></span>
     <span class="badge price paid"><span data-ko="유료" data-en="Paid" data-ja="有料">유료</span></span>
   </div>
   <div class="cbody">
-    <span class="fcat fcat-office" data-ko="업무 서식" data-en="Work forms" data-ja="業務書式">업무 서식</span>
+    <span class="fcat fcat-office" data-ko="업무 도구·서식" data-en="Work tools &amp; forms" data-ja="業務ツール・書式">업무 도구·서식</span>
     <h3 class="ctitle"><a href="https://haruhangaji.booth.pm/items/9315514" target="_blank" rel="noopener noreferrer">請求書テンプレート</a></h3>
     <p class="csum">品目と単価を入れるだけで、消費税・源泉徴収・未入金まで自動</p>
     <p class="cmeta"><span data-ko="가격 ¥780 (BOOTH) · 확인일 2026-12-31" data-en="Price ¥780 (BOOTH) · checked 2026-12-31" data-ja="価格 ¥780 (BOOTH) · 確認日 2026-12-31">가격 ¥780 (BOOTH) · 확인일 2026-12-31</span></p>
@@ -1284,14 +1403,14 @@ main{max-width:1220px;margin:0 auto;padding:0 14px 44px}
     </div>
   </div>
 </article>
-<article class="card" id="card-masterbundles-invoice-6tabs" data-cat="office" data-env="pc" data-free="0" data-id="masterbundles-invoice-6tabs" data-q="invoice template for freelancers + payment &amp; tax tracker excel &amp; google sheets, 6 tabs masterbundles masterbundles masterbundles 엑셀·서식 sheets &amp; forms 업무서식 유료 가격 확인 paid Invoice Template for Freelancers + Payment &amp; Tax Tracker Excel &amp; Google Sheets, 6 Tabs 업무 서식 Work forms 業務書式">
+<article class="card" id="card-masterbundles-invoice-6tabs" data-cat="office" data-env="pc" data-free="0" data-id="masterbundles-invoice-6tabs" data-q="invoice template for freelancers + payment &amp; tax tracker excel &amp; google sheets, 6 tabs masterbundles masterbundles masterbundles 엑셀·서식 sheets &amp; forms 업무서식 유료 가격 확인 paid Invoice Template for Freelancers + Payment &amp; Tax Tracker Excel &amp; Google Sheets, 6 Tabs 업무 도구·서식 Work tools &amp; forms 業務ツール・書式">
   <div class="thumb tone-office">
     <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-sheet"/></svg>
     <span class="badge seller"><span data-ko="MasterBundles" data-en="MasterBundles" data-ja="MasterBundles">MasterBundles</span></span>
     <span class="badge price paid"><span data-ko="유료" data-en="Paid" data-ja="有料">유료</span></span>
   </div>
   <div class="cbody">
-    <span class="fcat fcat-office" data-ko="업무 서식" data-en="Work forms" data-ja="業務書式">업무 서식</span>
+    <span class="fcat fcat-office" data-ko="업무 도구·서식" data-en="Work tools &amp; forms" data-ja="業務ツール・書式">업무 도구·서식</span>
     <h3 class="ctitle"><a href="https://masterbundles.com/hapumnyang/invoice-template-for-freelancers-payment-tax-tracker-excel-google-sheets-6-tabs/" target="_blank" rel="noopener noreferrer">Invoice Template for Freelancers + Payment &amp; Tax Tracker</a></h3>
     <p class="csum">Excel &amp; Google Sheets, 6 Tabs</p>
     <p class="cmeta"><span data-ko="가격 스토어 확인 · 확인일 2026-12-31" data-en="Price: check store · 2026-12-31" data-ja="価格はストアで確認 · 確認日 2026-12-31">가격 스토어 확인 · 확인일 2026-12-31</span></p>
@@ -1303,14 +1422,14 @@ main{max-width:1220px;margin:0 auto;padding:0 14px 44px}
     </div>
   </div>
 </article>
-<article class="card" id="card-gumroad-ttego" data-cat="office" data-env="both" data-free="0" data-id="gumroad-ttego" data-q="관공서 서류, 어디서 떼서 어떤 순서로 낼까 한 권 정리 (전자책) gumroad gumroad gumroad 전자책 e-books &amp; guides 생활서류 유료 가격 확인 paid 관공서 서류, 어디서 떼서 어떤 순서로 낼까 한 권 정리 (전자책) 업무 서식 Work forms 業務書式">
+<article class="card" id="card-gumroad-ttego" data-cat="office" data-env="both" data-free="0" data-id="gumroad-ttego" data-q="관공서 서류, 어디서 떼서 어떤 순서로 낼까 한 권 정리 (전자책) gumroad gumroad gumroad 전자책 e-books &amp; guides 생활서류 유료 가격 확인 paid 관공서 서류, 어디서 떼서 어떤 순서로 낼까 한 권 정리 (전자책) 업무 도구·서식 Work tools &amp; forms 業務ツール・書式">
   <div class="thumb tone-office">
     <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-sheet"/></svg>
     <span class="badge seller"><span data-ko="Gumroad" data-en="Gumroad" data-ja="Gumroad">Gumroad</span></span>
     <span class="badge price paid"><span data-ko="유료" data-en="Paid" data-ja="有料">유료</span></span>
   </div>
   <div class="cbody">
-    <span class="fcat fcat-office" data-ko="업무 서식" data-en="Work forms" data-ja="業務書式">업무 서식</span>
+    <span class="fcat fcat-office" data-ko="업무 도구·서식" data-en="Work tools &amp; forms" data-ja="業務ツール・書式">업무 도구·서식</span>
     <h3 class="ctitle"><a href="https://poposugo.gumroad.com/l/ttego-sseugo-naeneun-seoryu" target="_blank" rel="noopener noreferrer">관공서 서류, 어디서 떼서 어떤 순서로 낼까</a></h3>
     <p class="csum">한 권 정리 (전자책)</p>
     <p class="cmeta"><span data-ko="가격 3천원 (Gumroad) · 확인일 2026-12-31" data-en="Price 3천원 (Gumroad) · checked 2026-12-31" data-ja="価格 3천원 (Gumroad) · 確認日 2026-12-31">가격 3천원 (Gumroad) · 확인일 2026-12-31</span></p>
@@ -1322,17 +1441,17 @@ main{max-width:1220px;margin:0 auto;padding:0 14px 44px}
     </div>
   </div>
 </article>
-<article class="card" id="card-g-presend-paid" data-cat="office" data-env="both" data-free="0" data-id="g-presend-paid" data-q="보내기 전 점검 — 계좌·금액·고객명 가리기 계좌번호·금액·고객명·주민번호를 가린 뒤 보내도록 돕는 오프라인 HTML. 보내기 전 점검 한 번에 계좌 정보·금액·고객명 가리는 HTML 1개 포스타입 Before you send it hide the bank account, the amounts and the client&#x27;s name Payhip Hide the ID numbers, bank account and amounts before you send a Korean contract Offline HTML that hides Korean resident numbers, bank accounts and won amounts before you send a contract Gumroad 업무 서식 Work forms 業務書式 유료">
+<article class="card" id="card-g-presend-paid" data-cat="office" data-env="both" data-free="0" data-id="g-presend-paid" data-q="보내기 전 점검 — 계좌·금액·고객명 가리기 계좌번호·금액·고객명·주민번호를 가린 뒤 보내도록 돕는 오프라인 HTML. 보내기 전 점검 한 번에 계좌 정보·금액·고객명 가리는 HTML 1개 포스타입 Before you send it hide the bank account, the amounts and the client&#x27;s name Payhip Hide the ID numbers, bank account and amounts before you send a Korean contract Offline HTML that hides Korean resident numbers, bank accounts and won amounts before you send a contract Gumroad 업무 도구·서식 Work tools &amp; forms 業務ツール・書式 유료">
   <div class="thumb tone-office">
     <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-sheet"/></svg>
     <span class="badge seller"><span data-ko="판매처 3곳" data-en="3 sellers" data-ja="販売先3か所">판매처 3곳</span></span>
     <span class="badge price paid"><span data-ko="유료" data-en="Paid" data-ja="有料">유료</span></span>
   </div>
   <div class="cbody">
-    <span class="fcat fcat-office" data-ko="업무 서식" data-en="Work forms" data-ja="業務書式">업무 서식</span>
+    <span class="fcat fcat-office" data-ko="업무 도구·서식" data-en="Work tools &amp; forms" data-ja="業務ツール・書式">업무 도구·서식</span>
     <h3 class="ctitle"><a href="https://www.postype.com/@haruhangaji/post/23920666" target="_blank" rel="noopener noreferrer">보내기 전 점검 — 계좌·금액·고객명 가리기</a></h3>
     <p class="csum">계좌번호·금액·고객명·주민번호를 가린 뒤 보내도록 돕는 오프라인 HTML.</p>
-    <p class="cmeta"><span data-ko="가격 US$9.00 (Gumroad) · 확인일 2026-12-31" data-en="Price US$9.00 (Gumroad) · checked 2026-12-31" data-ja="価格 US$9.00 (Gumroad) · 確認日 2026-12-31">가격 US$9.00 (Gumroad) · 확인일 2026-12-31</span></p>
+    <p class="cmeta"><span data-ko="가격 포스타입 스토어 확인 · US$9.00 (Gumroad) · 확인일 2026-12-31" data-en="Price Postype check store · US$9.00 (Gumroad) · checked 2026-12-31" data-ja="価格 Postypeはストアで確認 · US$9.00 (Gumroad) · 確認日 2026-12-31">가격 포스타입 스토어 확인 · US$9.00 (Gumroad) · 확인일 2026-12-31</span></p>
     <span class="env env-both" data-ko="PC+폰 통합 · 브라우저" data-en="PC + Mobile · Browser" data-ja="PC・スマホ共通 · ブラウザ">PC+폰 통합 · 브라우저</span>
     <div class="sellers" role="group" aria-label="판매처"><a class="sbtn" href="https://www.postype.com/@haruhangaji/post/23920666" target="_blank" rel="noopener noreferrer"><span data-ko="포스타입" data-en="Postype" data-ja="Postype">포스타입</span> <span aria-hidden="true">→</span></a><a class="sbtn" href="https://payhip.com/b/XSvJh" target="_blank" rel="noopener noreferrer"><span data-ko="Payhip" data-en="Payhip" data-ja="Payhip">Payhip</span> <span aria-hidden="true">→</span></a><a class="sbtn" href="https://poposugo.gumroad.com/l/korean-contract-redactor" target="_blank" rel="noopener noreferrer"><span data-ko="Gumroad" data-en="Gumroad" data-ja="Gumroad">Gumroad</span> <span aria-hidden="true">→</span></a></div>
     <div class="cfoot">
@@ -1341,17 +1460,17 @@ main{max-width:1220px;margin:0 auto;padding:0 14px 44px}
     </div>
   </div>
 </article>
-<article class="card" id="card-g-3d-tolerance" data-cat="office" data-env="both" data-free="0" data-id="g-3d-tolerance" data-q="3D 치수·틈(공차) 계산표 &amp; 경고 해석팩 재질·끼움·노즐을 고르면 구멍·핀 치수와 경고를 해석해 주는 오프라인 HTML. 3D 치수·틈(공차) 계산표 &amp; 경고 해석팩 재질·끼움·노즐 고르면 구멍·핀 치수 (오프라인 HTML) 크티 3D Print &amp; Free CAD Tolerance Helper (offline HTML) 3D print and CAD tolerance helper with warning decoder (offline HTML) Gumroad 업무 서식 Work forms 業務書式 유료">
+<article class="card" id="card-g-3d-tolerance" data-cat="office" data-env="both" data-free="0" data-id="g-3d-tolerance" data-q="3D 치수·틈(공차) 계산표 &amp; 경고 해석팩 재질·끼움·노즐을 고르면 구멍·핀 치수와 경고를 해석해 주는 오프라인 HTML. 3D 치수·틈(공차) 계산표 &amp; 경고 해석팩 재질·끼움·노즐 고르면 구멍·핀 치수 (오프라인 HTML) 크티 3D Print &amp; Free CAD Tolerance Helper (offline HTML) 3D print and CAD tolerance helper with warning decoder (offline HTML) Gumroad 업무 도구·서식 Work tools &amp; forms 業務ツール・書式 유료">
   <div class="thumb tone-office">
     <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-sheet"/></svg>
     <span class="badge seller"><span data-ko="판매처 2곳" data-en="2 sellers" data-ja="販売先2か所">판매처 2곳</span></span>
     <span class="badge price paid"><span data-ko="유료" data-en="Paid" data-ja="有料">유료</span></span>
   </div>
   <div class="cbody">
-    <span class="fcat fcat-office" data-ko="업무 서식" data-en="Work forms" data-ja="業務書式">업무 서식</span>
+    <span class="fcat fcat-office" data-ko="업무 도구·서식" data-en="Work tools &amp; forms" data-ja="業務ツール・書式">업무 도구·서식</span>
     <h3 class="ctitle"><a href="https://ctee.kr/item/store/139392" target="_blank" rel="noopener noreferrer">3D 치수·틈(공차) 계산표 &amp; 경고 해석팩</a></h3>
     <p class="csum">재질·끼움·노즐을 고르면 구멍·핀 치수와 경고를 해석해 주는 오프라인 HTML.</p>
-    <p class="cmeta"><span data-ko="가격 US$9.90 (Gumroad) · 확인일 2026-12-31" data-en="Price US$9.90 (Gumroad) · checked 2026-12-31" data-ja="価格 US$9.90 (Gumroad) · 確認日 2026-12-31">가격 US$9.90 (Gumroad) · 확인일 2026-12-31</span></p>
+    <p class="cmeta"><span data-ko="가격 크티 스토어 확인 · US$9.90 (Gumroad) · 확인일 2026-12-31" data-en="Price CTEE check store · US$9.90 (Gumroad) · checked 2026-12-31" data-ja="価格 CTEEはストアで確認 · US$9.90 (Gumroad) · 確認日 2026-12-31">가격 크티 스토어 확인 · US$9.90 (Gumroad) · 확인일 2026-12-31</span></p>
     <span class="env env-both" data-ko="PC+폰 통합 · 브라우저" data-en="PC + Mobile · Browser" data-ja="PC・スマホ共通 · ブラウザ">PC+폰 통합 · 브라우저</span>
     <div class="sellers" role="group" aria-label="판매처"><a class="sbtn" href="https://ctee.kr/item/store/139392" target="_blank" rel="noopener noreferrer"><span data-ko="크티" data-en="CTEE" data-ja="CTEE">크티</span> <span aria-hidden="true">→</span></a><a class="sbtn" href="https://poposugo.gumroad.com/l/3d-cad-tolerance-helper" target="_blank" rel="noopener noreferrer"><span data-ko="Gumroad" data-en="Gumroad" data-ja="Gumroad">Gumroad</span> <span aria-hidden="true">→</span></a></div>
     <div class="cfoot">
@@ -1360,17 +1479,17 @@ main{max-width:1220px;margin:0 auto;padding:0 14px 44px}
     </div>
   </div>
 </article>
-<article class="card" id="card-g-talk-5pattern" data-cat="office" data-env="both" data-free="0" data-id="g-talk-5pattern" data-q="대화 망치는 5패턴 → 여는 한마디 카드 상황 한 줄이면 5패턴 점검 + 여는 한마디 + 2초 침묵 질문 (오프라인 HTML). 대화 망치는 5패턴 → 여는 한마디 카드 상황 한 줄이면 5패턴 점검 + 여는 한마디 + 2초 침묵 질문 (오프라인 HTML) 크티 5 Talk-Killing Patterns → Opening Line Card (offline HTML) 5 talk-killing patterns to opening line card (offline HTML) Gumroad 업무 서식 Work forms 業務書式 유료">
+<article class="card" id="card-g-talk-5pattern" data-cat="office" data-env="both" data-free="0" data-id="g-talk-5pattern" data-q="대화 망치는 5패턴 → 여는 한마디 카드 상황 한 줄이면 5패턴 점검 + 여는 한마디 + 2초 침묵 질문 (오프라인 HTML). 대화 망치는 5패턴 → 여는 한마디 카드 상황 한 줄이면 5패턴 점검 + 여는 한마디 + 2초 침묵 질문 (오프라인 HTML) 크티 5 Talk-Killing Patterns → Opening Line Card (offline HTML) 5 talk-killing patterns to opening line card (offline HTML) Gumroad 업무 도구·서식 Work tools &amp; forms 業務ツール・書式 유료">
   <div class="thumb tone-office">
     <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-sheet"/></svg>
     <span class="badge seller"><span data-ko="판매처 2곳" data-en="2 sellers" data-ja="販売先2か所">판매처 2곳</span></span>
     <span class="badge price paid"><span data-ko="유료" data-en="Paid" data-ja="有料">유료</span></span>
   </div>
   <div class="cbody">
-    <span class="fcat fcat-office" data-ko="업무 서식" data-en="Work forms" data-ja="業務書式">업무 서식</span>
+    <span class="fcat fcat-office" data-ko="업무 도구·서식" data-en="Work tools &amp; forms" data-ja="業務ツール・書式">업무 도구·서식</span>
     <h3 class="ctitle"><a href="https://ctee.kr/item/store/140794" target="_blank" rel="noopener noreferrer">대화 망치는 5패턴 → 여는 한마디 카드</a></h3>
     <p class="csum">상황 한 줄이면 5패턴 점검 + 여는 한마디 + 2초 침묵 질문 (오프라인 HTML).</p>
-    <p class="cmeta"><span data-ko="가격 US$9.90 (Gumroad) · 확인일 2026-12-31" data-en="Price US$9.90 (Gumroad) · checked 2026-12-31" data-ja="価格 US$9.90 (Gumroad) · 確認日 2026-12-31">가격 US$9.90 (Gumroad) · 확인일 2026-12-31</span></p>
+    <p class="cmeta"><span data-ko="가격 크티 스토어 확인 · US$9.90 (Gumroad) · 확인일 2026-12-31" data-en="Price CTEE check store · US$9.90 (Gumroad) · checked 2026-12-31" data-ja="価格 CTEEはストアで確認 · US$9.90 (Gumroad) · 確認日 2026-12-31">가격 크티 스토어 확인 · US$9.90 (Gumroad) · 확인일 2026-12-31</span></p>
     <span class="env env-both" data-ko="PC+폰 통합 · 브라우저" data-en="PC + Mobile · Browser" data-ja="PC・スマホ共通 · ブラウザ">PC+폰 통합 · 브라우저</span>
     <div class="sellers" role="group" aria-label="판매처"><a class="sbtn" href="https://ctee.kr/item/store/140794" target="_blank" rel="noopener noreferrer"><span data-ko="크티" data-en="CTEE" data-ja="CTEE">크티</span> <span aria-hidden="true">→</span></a><a class="sbtn" href="https://poposugo.gumroad.com/l/talk-5pattern-opener-cards" target="_blank" rel="noopener noreferrer"><span data-ko="Gumroad" data-en="Gumroad" data-ja="Gumroad">Gumroad</span> <span aria-hidden="true">→</span></a></div>
     <div class="cfoot">
@@ -1379,17 +1498,17 @@ main{max-width:1220px;margin:0 auto;padding:0 14px 44px}
     </div>
   </div>
 </article>
-<article class="card" id="card-g-talk-block-3" data-cat="office" data-env="both" data-free="0" data-id="g-talk-block-3" data-q="말 막힘 3유형 → 3처방 카드 막힌 순간 한 줄이면 유형 판정 + 3처방 + 말할 틀 (오프라인 HTML). 말 막힘 3유형 → 3처방 카드 막힌 순간 한 줄이면 유형 판정 + 3처방 + 말할 틀 (오프라인 HTML) 크티 Speech Block 3-Type → 3-Fix Card (offline HTML) Speech block 3-type to 3-fix card (offline HTML) Gumroad 업무 서식 Work forms 業務書式 유료">
+<article class="card" id="card-g-talk-block-3" data-cat="office" data-env="both" data-free="0" data-id="g-talk-block-3" data-q="말 막힘 3유형 → 3처방 카드 막힌 순간 한 줄이면 유형 판정 + 3처방 + 말할 틀 (오프라인 HTML). 말 막힘 3유형 → 3처방 카드 막힌 순간 한 줄이면 유형 판정 + 3처방 + 말할 틀 (오프라인 HTML) 크티 Speech Block 3-Type → 3-Fix Card (offline HTML) Speech block 3-type to 3-fix card (offline HTML) Gumroad 업무 도구·서식 Work tools &amp; forms 業務ツール・書式 유료">
   <div class="thumb tone-office">
     <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-sheet"/></svg>
     <span class="badge seller"><span data-ko="판매처 2곳" data-en="2 sellers" data-ja="販売先2か所">판매처 2곳</span></span>
     <span class="badge price paid"><span data-ko="유료" data-en="Paid" data-ja="有料">유료</span></span>
   </div>
   <div class="cbody">
-    <span class="fcat fcat-office" data-ko="업무 서식" data-en="Work forms" data-ja="業務書式">업무 서식</span>
+    <span class="fcat fcat-office" data-ko="업무 도구·서식" data-en="Work tools &amp; forms" data-ja="業務ツール・書式">업무 도구·서식</span>
     <h3 class="ctitle"><a href="https://ctee.kr/item/store/140790" target="_blank" rel="noopener noreferrer">말 막힘 3유형 → 3처방 카드</a></h3>
     <p class="csum">막힌 순간 한 줄이면 유형 판정 + 3처방 + 말할 틀 (오프라인 HTML).</p>
-    <p class="cmeta"><span data-ko="가격 US$9.90 (Gumroad) · 확인일 2026-12-31" data-en="Price US$9.90 (Gumroad) · checked 2026-12-31" data-ja="価格 US$9.90 (Gumroad) · 確認日 2026-12-31">가격 US$9.90 (Gumroad) · 확인일 2026-12-31</span></p>
+    <p class="cmeta"><span data-ko="가격 크티 스토어 확인 · US$9.90 (Gumroad) · 확인일 2026-12-31" data-en="Price CTEE check store · US$9.90 (Gumroad) · checked 2026-12-31" data-ja="価格 CTEEはストアで確認 · US$9.90 (Gumroad) · 確認日 2026-12-31">가격 크티 스토어 확인 · US$9.90 (Gumroad) · 확인일 2026-12-31</span></p>
     <span class="env env-both" data-ko="PC+폰 통합 · 브라우저" data-en="PC + Mobile · Browser" data-ja="PC・スマホ共通 · ブラウザ">PC+폰 통합 · 브라우저</span>
     <div class="sellers" role="group" aria-label="판매처"><a class="sbtn" href="https://ctee.kr/item/store/140790" target="_blank" rel="noopener noreferrer"><span data-ko="크티" data-en="CTEE" data-ja="CTEE">크티</span> <span aria-hidden="true">→</span></a><a class="sbtn" href="https://poposugo.gumroad.com/l/talk-block-3-cards" target="_blank" rel="noopener noreferrer"><span data-ko="Gumroad" data-en="Gumroad" data-ja="Gumroad">Gumroad</span> <span aria-hidden="true">→</span></a></div>
     <div class="cfoot">
@@ -1398,14 +1517,14 @@ main{max-width:1220px;margin:0 auto;padding:0 14px 44px}
     </div>
   </div>
 </article>
-<article class="card" id="card-g-lerobot-check" data-cat="office" data-env="pc" data-free="0" data-id="g-lerobot-check" data-q="로봇 학습 데이터 점검 — 10항목·2영업일 서면 보고 LeRobot v2.1/v3.0 데이터 링크 하나를 보내면 10항목을 점검해 2영업일 안에 짧은 서면 보고서를 줍니다. Send one robot data link 10 checks and a short written report in 2 business days Gumroad Robot training data check LeRobot v2.1 or v3.0, 10 checks, a short written report Payhip 업무 서식 Work forms 業務書式 유료">
+<article class="card" id="card-g-lerobot-check" data-cat="office" data-env="pc" data-free="0" data-id="g-lerobot-check" data-q="로봇 학습 데이터 점검 — 10항목·2영업일 서면 보고 LeRobot v2.1/v3.0 데이터 링크 하나를 보내면 10항목을 점검해 2영업일 안에 짧은 서면 보고서를 줍니다. Send one robot data link 10 checks and a short written report in 2 business days Gumroad Robot training data check LeRobot v2.1 or v3.0, 10 checks, a short written report Payhip 업무 도구·서식 Work tools &amp; forms 業務ツール・書式 유료">
   <div class="thumb tone-office">
     <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-sheet"/></svg>
     <span class="badge seller"><span data-ko="판매처 2곳" data-en="2 sellers" data-ja="販売先2か所">판매처 2곳</span></span>
     <span class="badge price paid"><span data-ko="유료" data-en="Paid" data-ja="有料">유료</span></span>
   </div>
   <div class="cbody">
-    <span class="fcat fcat-office" data-ko="업무 서식" data-en="Work forms" data-ja="業務書式">업무 서식</span>
+    <span class="fcat fcat-office" data-ko="업무 도구·서식" data-en="Work tools &amp; forms" data-ja="業務ツール・書式">업무 도구·서식</span>
     <h3 class="ctitle"><a href="https://poposugo.gumroad.com/l/robot-data-check" target="_blank" rel="noopener noreferrer">로봇 학습 데이터 점검 — 10항목·2영업일 서면 보고</a></h3>
     <p class="csum">LeRobot v2.1/v3.0 데이터 링크 하나를 보내면 10항목을 점검해 2영업일 안에 짧은 서면 보고서를 줍니다.</p>
     <p class="cmeta"><span data-ko="가격 US$49.00 (Gumroad) · 확인일 2026-12-31" data-en="Price US$49.00 (Gumroad) · checked 2026-12-31" data-ja="価格 US$49.00 (Gumroad) · 確認日 2026-12-31">가격 US$49.00 (Gumroad) · 확인일 2026-12-31</span></p>
@@ -1417,14 +1536,14 @@ main{max-width:1220px;margin:0 auto;padding:0 14px 44px}
     </div>
   </div>
 </article>
-<article class="card" id="card-ctee-read-block-5-steps" data-cat="office" data-env="both" data-free="0" data-id="ctee-read-block-5-steps" data-q="읽다 막힌 글 5단계 처방 막힌 문장 한 칸이면 단어·쪼개기·내 말로·그림·도식 (오프라인 html) 크티 ctee ctee 전자책 e-books &amp; guides 문서 · 템플릿 유료 가격 확인 paid 읽다 막힌 글 5단계 처방 막힌 문장 한 칸이면 단어·쪼개기·내 말로·그림·도식 (오프라인 HTML) 업무 서식 Work forms 業務書式">
+<article class="card" id="card-ctee-read-block-5-steps" data-cat="office" data-env="both" data-free="0" data-id="ctee-read-block-5-steps" data-q="읽다 막힌 글 5단계 처방 막힌 문장 한 칸이면 단어·쪼개기·내 말로·그림·도식 (오프라인 html) 크티 ctee ctee 전자책 e-books &amp; guides 문서 · 템플릿 유료 가격 확인 paid 읽다 막힌 글 5단계 처방 막힌 문장 한 칸이면 단어·쪼개기·내 말로·그림·도식 (오프라인 HTML) 업무 도구·서식 Work tools &amp; forms 業務ツール・書式">
   <div class="thumb tone-office">
     <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-sheet"/></svg>
     <span class="badge seller"><span data-ko="크티" data-en="CTEE" data-ja="CTEE">크티</span></span>
     <span class="badge price paid"><span data-ko="유료" data-en="Paid" data-ja="有料">유료</span></span>
   </div>
   <div class="cbody">
-    <span class="fcat fcat-office" data-ko="업무 서식" data-en="Work forms" data-ja="業務書式">업무 서식</span>
+    <span class="fcat fcat-office" data-ko="업무 도구·서식" data-en="Work tools &amp; forms" data-ja="業務ツール・書式">업무 도구·서식</span>
     <h3 class="ctitle"><a href="https://ctee.kr/item/store/141806" target="_blank" rel="noopener noreferrer">읽다 막힌 글 5단계 처방</a></h3>
     <p class="csum">막힌 문장 한 칸이면 단어·쪼개기·내 말로·그림·도식 (오프라인 HTML)</p>
     <p class="cmeta"><span data-ko="가격 스토어 확인 · 확인일 2026-12-31" data-en="Price: check store · 2026-12-31" data-ja="価格はストアで確認 · 確認日 2026-12-31">가격 스토어 확인 · 확인일 2026-12-31</span></p>
@@ -1436,14 +1555,14 @@ main{max-width:1220px;margin:0 auto;padding:0 14px 44px}
     </div>
   </div>
 </article>
-<article class="card" id="card-kmong-excel-formula-fix" data-cat="office" data-env="pc" data-free="0" data-id="kmong-excel-formula-fix" data-q="엑셀에 이상한 영어 에러 - 오늘 바로 고쳐 드립니다 엑셀 수식 오류 수정 서비스 크몽 kmong kmong 엑셀·서식 sheets &amp; forms it·프로그래밍 &gt; 엑셀·스프레드시트 유료 가격 확인 paid 엑셀에 이상한 영어 에러 - 오늘 바로 고쳐 드립니다 엑셀 수식 오류 수정 서비스 업무 서식 Work forms 業務書式">
+<article class="card" id="card-kmong-excel-formula-fix" data-cat="office" data-env="pc" data-free="0" data-id="kmong-excel-formula-fix" data-q="엑셀에 이상한 영어 에러 - 오늘 바로 고쳐 드립니다 엑셀 수식 오류 수정 서비스 크몽 kmong kmong 엑셀·서식 sheets &amp; forms it·프로그래밍 &gt; 엑셀·스프레드시트 유료 가격 확인 paid 엑셀에 이상한 영어 에러 - 오늘 바로 고쳐 드립니다 엑셀 수식 오류 수정 서비스 업무 도구·서식 Work tools &amp; forms 業務ツール・書式">
   <div class="thumb tone-office">
     <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-sheet"/></svg>
     <span class="badge seller"><span data-ko="크몽" data-en="Kmong" data-ja="Kmong">크몽</span></span>
     <span class="badge price paid"><span data-ko="유료" data-en="Paid" data-ja="有料">유료</span></span>
   </div>
   <div class="cbody">
-    <span class="fcat fcat-office" data-ko="업무 서식" data-en="Work forms" data-ja="業務書式">업무 서식</span>
+    <span class="fcat fcat-office" data-ko="업무 도구·서식" data-en="Work tools &amp; forms" data-ja="業務ツール・書式">업무 도구·서식</span>
     <h3 class="ctitle"><a href="https://kmong.com/gig/954833" target="_blank" rel="noopener noreferrer">엑셀에 이상한 영어 에러 - 오늘 바로 고쳐 드립니다</a></h3>
     <p class="csum">엑셀 수식 오류 수정 서비스</p>
     <p class="cmeta"><span data-ko="가격 5천원~4만9천원 (Kmong) · 확인일 2026-12-31" data-en="Price 5천원~4만9천원 (Kmong) · checked 2026-12-31" data-ja="価格 5천원~4만9천원 (Kmong) · 確認日 2026-12-31">가격 5천원~4만9천원 (Kmong) · 확인일 2026-12-31</span></p>
@@ -1455,14 +1574,14 @@ main{max-width:1220px;margin:0 auto;padding:0 14px 44px}
     </div>
   </div>
 </article>
-<article class="card" id="card-kmong-gantt-google-sheets" data-cat="office" data-env="pc" data-free="0" data-id="kmong-gantt-google-sheets" data-q="구글시트 간트차트 - 매크로 없이 자동 진척 관리 구글시트 간트차트 서비스 크몽 kmong kmong 엑셀·서식 sheets &amp; forms it·프로그래밍 &gt; 엑셀·스프레드시트 유료 가격 확인 paid 구글시트 간트차트 - 매크로 없이 자동 진척 관리 구글시트 간트차트 서비스 업무 서식 Work forms 業務書式">
+<article class="card" id="card-kmong-gantt-google-sheets" data-cat="office" data-env="pc" data-free="0" data-id="kmong-gantt-google-sheets" data-q="구글시트 간트차트 - 매크로 없이 자동 진척 관리 구글시트 간트차트 서비스 크몽 kmong kmong 엑셀·서식 sheets &amp; forms it·프로그래밍 &gt; 엑셀·스프레드시트 유료 가격 확인 paid 구글시트 간트차트 - 매크로 없이 자동 진척 관리 구글시트 간트차트 서비스 업무 도구·서식 Work tools &amp; forms 業務ツール・書式">
   <div class="thumb tone-office">
     <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-sheet"/></svg>
     <span class="badge seller"><span data-ko="크몽" data-en="Kmong" data-ja="Kmong">크몽</span></span>
     <span class="badge price paid"><span data-ko="유료" data-en="Paid" data-ja="有料">유료</span></span>
   </div>
   <div class="cbody">
-    <span class="fcat fcat-office" data-ko="업무 서식" data-en="Work forms" data-ja="業務書式">업무 서식</span>
+    <span class="fcat fcat-office" data-ko="업무 도구·서식" data-en="Work tools &amp; forms" data-ja="業務ツール・書式">업무 도구·서식</span>
     <h3 class="ctitle"><a href="https://kmong.com/gig/963805" target="_blank" rel="noopener noreferrer">구글시트 간트차트 - 매크로 없이 자동 진척 관리</a></h3>
     <p class="csum">구글시트 간트차트 서비스</p>
     <p class="cmeta"><span data-ko="가격 8천원~2만5천원 (Kmong) · 확인일 2026-12-31" data-en="Price 8천원~2만5천원 (Kmong) · checked 2026-12-31" data-ja="価格 8천원~2만5천원 (Kmong) · 確認日 2026-12-31">가격 8천원~2만5천원 (Kmong) · 확인일 2026-12-31</span></p>
@@ -1474,14 +1593,14 @@ main{max-width:1220px;margin:0 auto;padding:0 14px 44px}
     </div>
   </div>
 </article>
-<article class="card" id="card-kmong-hwp-pdf-edit" data-cat="office" data-env="pc" data-free="0" data-id="kmong-hwp-pdf-edit" data-q="한글 hwp pdf 표 오류 1건 당일 수정 - 양식 한글 hwp·pdf 표 오류 수정 서비스 크몽 kmong kmong 엑셀·서식 sheets &amp; forms 문서·글쓰기 &gt; 문서 편집 유료 가격 확인 paid 한글 HWP PDF 표 오류 1건 당일 수정 - 양식 한글 HWP·PDF 표 오류 수정 서비스 업무 서식 Work forms 業務書式">
+<article class="card" id="card-kmong-hwp-pdf-edit" data-cat="office" data-env="pc" data-free="0" data-id="kmong-hwp-pdf-edit" data-q="한글 hwp pdf 표 오류 1건 당일 수정 - 양식 한글 hwp·pdf 표 오류 수정 서비스 크몽 kmong kmong 엑셀·서식 sheets &amp; forms 문서·글쓰기 &gt; 문서 편집 유료 가격 확인 paid 한글 HWP PDF 표 오류 1건 당일 수정 - 양식 한글 HWP·PDF 표 오류 수정 서비스 업무 도구·서식 Work tools &amp; forms 業務ツール・書式">
   <div class="thumb tone-office">
     <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-sheet"/></svg>
     <span class="badge seller"><span data-ko="크몽" data-en="Kmong" data-ja="Kmong">크몽</span></span>
     <span class="badge price paid"><span data-ko="유료" data-en="Paid" data-ja="有料">유료</span></span>
   </div>
   <div class="cbody">
-    <span class="fcat fcat-office" data-ko="업무 서식" data-en="Work forms" data-ja="業務書式">업무 서식</span>
+    <span class="fcat fcat-office" data-ko="업무 도구·서식" data-en="Work tools &amp; forms" data-ja="業務ツール・書式">업무 도구·서식</span>
     <h3 class="ctitle"><a href="https://kmong.com/gig/958070" target="_blank" rel="noopener noreferrer">한글 HWP PDF 표 오류 1건 당일 수정 - 양식</a></h3>
     <p class="csum">한글 HWP·PDF 표 오류 수정 서비스</p>
     <p class="cmeta"><span data-ko="가격 5천원~3만 (Kmong) · 확인일 2026-12-31" data-en="Price 5천원~3만 (Kmong) · checked 2026-12-31" data-ja="価格 5천원~3만 (Kmong) · 確認日 2026-12-31">가격 5천원~3만 (Kmong) · 확인일 2026-12-31</span></p>
@@ -1493,14 +1612,14 @@ main{max-width:1220px;margin:0 auto;padding:0 14px 44px}
     </div>
   </div>
 </article>
-<article class="card" id="card-kmong-invoice-tax" data-cat="office" data-env="pc" data-free="0" data-id="kmong-invoice-tax" data-q="프리랜서 청구서 - 세금 뗀 돈 자동 계산 엑셀 프리랜서 청구서·세금 자동 계산 엑셀 제작 서비스 크몽 kmong kmong 엑셀·서식 sheets &amp; forms 업무서식 유료 가격 확인 paid 프리랜서 청구서 - 세금 뗀 돈 자동 계산 엑셀 프리랜서 청구서·세금 자동 계산 엑셀 제작 서비스 업무 서식 Work forms 業務書式">
+<article class="card" id="card-kmong-invoice-tax" data-cat="office" data-env="pc" data-free="0" data-id="kmong-invoice-tax" data-q="프리랜서 청구서 - 세금 뗀 돈 자동 계산 엑셀 프리랜서 청구서·세금 자동 계산 엑셀 제작 서비스 크몽 kmong kmong 엑셀·서식 sheets &amp; forms 업무서식 유료 가격 확인 paid 프리랜서 청구서 - 세금 뗀 돈 자동 계산 엑셀 프리랜서 청구서·세금 자동 계산 엑셀 제작 서비스 업무 도구·서식 Work tools &amp; forms 業務ツール・書式">
   <div class="thumb tone-office">
     <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-sheet"/></svg>
     <span class="badge seller"><span data-ko="크몽" data-en="Kmong" data-ja="Kmong">크몽</span></span>
     <span class="badge price paid"><span data-ko="유료" data-en="Paid" data-ja="有料">유료</span></span>
   </div>
   <div class="cbody">
-    <span class="fcat fcat-office" data-ko="업무 서식" data-en="Work forms" data-ja="業務書式">업무 서식</span>
+    <span class="fcat fcat-office" data-ko="업무 도구·서식" data-en="Work tools &amp; forms" data-ja="業務ツール・書式">업무 도구·서식</span>
     <h3 class="ctitle"><a href="https://kmong.com/gig/896051" target="_blank" rel="noopener noreferrer">프리랜서 청구서 - 세금 뗀 돈 자동 계산 엑셀</a></h3>
     <p class="csum">프리랜서 청구서·세금 자동 계산 엑셀 제작 서비스</p>
     <p class="cmeta"><span data-ko="가격 1만8천원 (Kmong) · 확인일 2026-12-31" data-en="Price 1만8천원 (Kmong) · checked 2026-12-31" data-ja="価格 1만8천원 (Kmong) · 確認日 2026-12-31">가격 1만8천원 (Kmong) · 확인일 2026-12-31</span></p>
@@ -1512,14 +1631,14 @@ main{max-width:1220px;margin:0 auto;padding:0 14px 44px}
     </div>
   </div>
 </article>
-<article class="card" id="card-kmong-lerobot-v3" data-cat="office" data-env="pc" data-free="0" data-id="kmong-lerobot-v3" data-q="로봇 학습 데이터 옮기기 - 틀린 곳 먼저 찾기 로봇 학습 데이터 변환·검사 서비스 크몽 kmong kmong 전자책 e-books &amp; guides it·프로그래밍 &gt; 데이터 구매·구축 유료 가격 확인 paid 로봇 학습 데이터 옮기기 - 틀린 곳 먼저 찾기 로봇 학습 데이터 변환·검사 서비스 업무 서식 Work forms 業務書式">
+<article class="card" id="card-kmong-lerobot-v3" data-cat="office" data-env="pc" data-free="0" data-id="kmong-lerobot-v3" data-q="로봇 학습 데이터 옮기기 - 틀린 곳 먼저 찾기 로봇 학습 데이터 변환·검사 서비스 크몽 kmong kmong 전자책 e-books &amp; guides it·프로그래밍 &gt; 데이터 구매·구축 유료 가격 확인 paid 로봇 학습 데이터 옮기기 - 틀린 곳 먼저 찾기 로봇 학습 데이터 변환·검사 서비스 업무 도구·서식 Work tools &amp; forms 業務ツール・書式">
   <div class="thumb tone-office">
     <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-sheet"/></svg>
     <span class="badge seller"><span data-ko="크몽" data-en="Kmong" data-ja="Kmong">크몽</span></span>
     <span class="badge price paid"><span data-ko="유료" data-en="Paid" data-ja="有料">유료</span></span>
   </div>
   <div class="cbody">
-    <span class="fcat fcat-office" data-ko="업무 서식" data-en="Work forms" data-ja="業務書式">업무 서식</span>
+    <span class="fcat fcat-office" data-ko="업무 도구·서식" data-en="Work tools &amp; forms" data-ja="業務ツール・書式">업무 도구·서식</span>
     <h3 class="ctitle"><a href="https://kmong.com/gig/922354" target="_blank" rel="noopener noreferrer">로봇 학습 데이터 옮기기 - 틀린 곳 먼저 찾기</a></h3>
     <p class="csum">로봇 학습 데이터 변환·검사 서비스</p>
     <p class="cmeta"><span data-ko="가격 9만 (Kmong) · 확인일 2026-12-31" data-en="Price 9만 (Kmong) · checked 2026-12-31" data-ja="価格 9만 (Kmong) · 確認日 2026-12-31">가격 9만 (Kmong) · 확인일 2026-12-31</span></p>
@@ -1531,14 +1650,14 @@ main{max-width:1220px;margin:0 auto;padding:0 14px 44px}
     </div>
   </div>
 </article>
-<article class="card" id="card-kmong-satellite-change" data-cat="office" data-env="pc" data-free="0" data-id="kmong-satellite-change" data-q="10년 전과 지금 위성사진 - 달라진 땅 지도로 정리 위성사진 비교 지도 정리 서비스 크몽 kmong kmong 전자책 e-books &amp; guides it·프로그래밍 &gt; 데이터 전처리·분석·시각화 유료 가격 확인 paid 10년 전과 지금 위성사진 - 달라진 땅 지도로 정리 위성사진 비교 지도 정리 서비스 업무 서식 Work forms 業務書式">
+<article class="card" id="card-kmong-satellite-change" data-cat="office" data-env="pc" data-free="0" data-id="kmong-satellite-change" data-q="10년 전과 지금 위성사진 - 달라진 땅 지도로 정리 위성사진 비교 지도 정리 서비스 크몽 kmong kmong 전자책 e-books &amp; guides it·프로그래밍 &gt; 데이터 전처리·분석·시각화 유료 가격 확인 paid 10년 전과 지금 위성사진 - 달라진 땅 지도로 정리 위성사진 비교 지도 정리 서비스 업무 도구·서식 Work tools &amp; forms 業務ツール・書式">
   <div class="thumb tone-office">
     <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-sheet"/></svg>
     <span class="badge seller"><span data-ko="크몽" data-en="Kmong" data-ja="Kmong">크몽</span></span>
     <span class="badge price paid"><span data-ko="유료" data-en="Paid" data-ja="有料">유료</span></span>
   </div>
   <div class="cbody">
-    <span class="fcat fcat-office" data-ko="업무 서식" data-en="Work forms" data-ja="業務書式">업무 서식</span>
+    <span class="fcat fcat-office" data-ko="업무 도구·서식" data-en="Work tools &amp; forms" data-ja="業務ツール・書式">업무 도구·서식</span>
     <h3 class="ctitle"><a href="https://kmong.com/gig/911057" target="_blank" rel="noopener noreferrer">10년 전과 지금 위성사진 - 달라진 땅 지도로 정리</a></h3>
     <p class="csum">위성사진 비교 지도 정리 서비스</p>
     <p class="cmeta"><span data-ko="가격 3만~12만 (Kmong) · 확인일 2026-12-31" data-en="Price 3만~12만 (Kmong) · checked 2026-12-31" data-ja="価格 3만~12만 (Kmong) · 確認日 2026-12-31">가격 3만~12만 (Kmong) · 확인일 2026-12-31</span></p>
@@ -1550,14 +1669,14 @@ main{max-width:1220px;margin:0 auto;padding:0 14px 44px}
     </div>
   </div>
 </article>
-<article class="card" id="card-kmong-vibe-coding-fix" data-cat="office" data-env="pc" data-free="0" data-id="kmong-vibe-coding-fix" data-q="바이브코딩 html/파이썬 오류 1건 당일 수정 바이브코딩 html·파이썬 오류 수정 서비스 크몽 kmong kmong 전자책 e-books &amp; guides it·프로그래밍 &gt; 프로그램 수정·유지보수 유료 가격 확인 paid 바이브코딩 HTML/파이썬 오류 1건 당일 수정 바이브코딩 HTML·파이썬 오류 수정 서비스 업무 서식 Work forms 業務書式">
+<article class="card" id="card-kmong-vibe-coding-fix" data-cat="office" data-env="pc" data-free="0" data-id="kmong-vibe-coding-fix" data-q="바이브코딩 html/파이썬 오류 1건 당일 수정 바이브코딩 html·파이썬 오류 수정 서비스 크몽 kmong kmong 전자책 e-books &amp; guides it·프로그래밍 &gt; 프로그램 수정·유지보수 유료 가격 확인 paid 바이브코딩 HTML/파이썬 오류 1건 당일 수정 바이브코딩 HTML·파이썬 오류 수정 서비스 업무 도구·서식 Work tools &amp; forms 業務ツール・書式">
   <div class="thumb tone-office">
     <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-sheet"/></svg>
     <span class="badge seller"><span data-ko="크몽" data-en="Kmong" data-ja="Kmong">크몽</span></span>
     <span class="badge price paid"><span data-ko="유료" data-en="Paid" data-ja="有料">유료</span></span>
   </div>
   <div class="cbody">
-    <span class="fcat fcat-office" data-ko="업무 서식" data-en="Work forms" data-ja="業務書式">업무 서식</span>
+    <span class="fcat fcat-office" data-ko="업무 도구·서식" data-en="Work tools &amp; forms" data-ja="業務ツール・書式">업무 도구·서식</span>
     <h3 class="ctitle"><a href="https://kmong.com/gig/969300" target="_blank" rel="noopener noreferrer">바이브코딩 HTML/파이썬 오류 1건 당일 수정</a></h3>
     <p class="csum">바이브코딩 HTML·파이썬 오류 수정 서비스</p>
     <p class="cmeta"><span data-ko="가격 5천원~2만9천원 (Kmong) · 확인일 2026-12-31" data-en="Price 5천원~2만9천원 (Kmong) · checked 2026-12-31" data-ja="価格 5천원~2만9천원 (Kmong) · 確認日 2026-12-31">가격 5천원~2만9천원 (Kmong) · 확인일 2026-12-31</span></p>
@@ -1637,7 +1756,7 @@ main{max-width:1220px;margin:0 auto;padding:0 14px 44px}
     <span class="fcat fcat-money" data-ko="가계부·돈" data-en="Money" data-ja="家計・お金">가계부·돈</span>
     <h3 class="ctitle"><a href="https://ctee.kr/item/store/121063" target="_blank" rel="noopener noreferrer">큰 글씨 한 줄 가계부</a></h3>
     <p class="csum">하루 한 줄, 세 칸만 적는 큰 글씨 가계부. 엑셀 12개월판·한 달판·PDF 55쪽판을 판매처마다 고릅니다.</p>
-    <p class="cmeta"><span data-ko="가격 3천9백원 (Doppket) · 1만~1만5천원 (Kmong) · 확인일 2026-12-31" data-en="Price 3천9백원 (Doppket) · 1만~1만5천원 (Kmong) · checked 2026-12-31" data-ja="価格 3천9백원 (Doppket) · 1만~1만5천원 (Kmong) · 確認日 2026-12-31">가격 3천9백원 (Doppket) · 1만~1만5천원 (Kmong) · 확인일 2026-12-31</span></p>
+    <p class="cmeta"><span data-ko="가격 크티 스토어 확인 · 3천9백원 (Doppket) · 1만~1만5천원 (Kmong) · 확인일 2026-12-31" data-en="Price CTEE check store · 3천9백원 (Doppket) · 1만~1만5천원 (Kmong) · checked 2026-12-31" data-ja="価格 CTEEはストアで確認 · 3천9백원 (Doppket) · 1만~1만5천원 (Kmong) · 確認日 2026-12-31">가격 크티 스토어 확인 · 3천9백원 (Doppket) · 1만~1만5천원 (Kmong) · 확인일 2026-12-31</span></p>
     <span class="env env-pc" data-ko="PC 권장 · Excel" data-en="PC recommended · Excel" data-ja="PC推奨 · Excel">PC 권장 · Excel</span>
     <div class="sellers" role="group" aria-label="판매처"><a class="sbtn" href="https://ctee.kr/item/store/121063" target="_blank" rel="noopener noreferrer"><span data-ko="크티 · 엑셀 12개월" data-en="CTEE · Excel 12 months" data-ja="CTEE · Excel 12か月">크티 · 엑셀 12개월</span> <span aria-hidden="true">→</span></a><a class="sbtn" href="https://haruhangaji.doppket.com/l/onemonth-budget" target="_blank" rel="noopener noreferrer"><span data-ko="도프켓 · 한 달 엑셀" data-en="Doppket · 1-month Excel" data-ja="Doppket · 1か月 Excel">도프켓 · 한 달 엑셀</span> <span aria-hidden="true">→</span></a><a class="sbtn" href="https://www.postype.com/@haruhangaji/post/23804484" target="_blank" rel="noopener noreferrer"><span data-ko="포스타입 · PDF 55쪽" data-en="Postype · PDF 55p" data-ja="Postype · PDF 55ページ">포스타입 · PDF 55쪽</span> <span aria-hidden="true">→</span></a><a class="sbtn" href="https://kmong.com/gig/895528" target="_blank" rel="noopener noreferrer"><span data-ko="크몽 · 제작 서비스" data-en="Kmong · Custom service" data-ja="Kmong · 制作サービス">크몽 · 제작 서비스</span> <span aria-hidden="true">→</span></a></div>
     <div class="cfoot">
@@ -1722,7 +1841,7 @@ main{max-width:1220px;margin:0 auto;padding:0 14px 44px}
     </div>
   </div>
 </article>
-<div class="catrow" data-cat="ai"><h3 data-ko="AI 점검" data-en="AI checks" data-ja="AI点検">AI 점검</h3><span data-ko="2장" data-en="2 cards" data-ja="2枚">2장</span></div>
+<div class="catrow" data-cat="ai"><h3 data-ko="AI 점검 17종+2" data-en="AI checks · 17+2" data-ja="AI点検 17種+2">AI 점검 17종+2</h3><span data-ko="3장" data-en="3 cards" data-ja="3枚">3장</span></div>
 <article class="card is-series" id="card-g-ai-series" data-cat="ai" data-env="both" data-free="0" data-id="g-ai-series" data-q="AI 점검표 모음 — 17종, 필요한 것만 고르기 AI에 보내기 전 안전·요금·표기·코드·버전·로컬 대안까지 — 이름이 비슷해 헷갈리던 점검표 17종을 한 카드에 모았습니다. 항목마다 무엇을 점검하는지 한 줄로 적고, 판매처는 항목마다 고릅니다 (낱개 판매). AI 안전점검표 18칸 합본 AI에 보내기 전 가릴 것·지킬 것·요금·로컬 대안 — 18칸 AI 안전점검표 18칸 합본 크티 CTEE AI Safety 18-Check Scorecard (offline HTML) Gumroad Gumroad AI 스킬·안전 12칸 점검표 붙여넣으면 통과·주의·차단 — 12칸 AI 스킬·안전 12칸 점검표 크티 CTEE AI 토큰·요금 새는 곳 6검문 챗봇·무료 API에서 요금이 새는 곳 6검문 AI 토큰·요금 새는 곳 6검문 크티 CTEE Six places your AI bill leaks Gumroad Gumroad AI 검산 성적표 AI 글·표를 붙여넣으면 13칸 검산·130점 신호등 AI 검산 성적표 크티 CTEE AI Audit Scorecard (offline HTML) Gumroad Gumroad AI 버전 교체 전 비교 성적표 옛 답·새 답을 붙여넣으면 회귀 경고·차이 요약 AI 버전 교체 전 비교 성적표 크티 CTEE AI Version Regression Diff Gumroad Gumroad 팔기 전 AI 표기·광고 점검 12칸 붙여넣으면 안전·주의·위험 + 고지 문구 12종 팔기 전 AI 표기·광고 점검 12칸 크티 CTEE Pre-publish AI label &amp; ad check Gumroad Gumroad AI 코드·HTML 구멍 점검 &amp; 수리 지시문 생성기 16규칙 정적 점검 + 붙여넣을 AI 수리 지시문 AI 코드·HTML 구멍 점검 &amp; 수리 지시문 생성기 크티 CTEE AI Code &amp; HTML Risk Scanner + Fix Prompt (offline HTML) Gumroad Gumroad AI 대화 흐름 8노드 설계표 손님 말 한 칸이면 Listen~Function 8노드 설계표 AI 대화 흐름 8노드 설계표 크티 CTEE AI 전화 대행 5줄 카드 전화 전에 상황만 적으면 복사할 통화 카드 AI 전화 대행 5줄 카드 크티 CTEE 5-Line Call Card for AI Calls (offline HTML) Gumroad Gumroad AI 영상 크레딧 사전검사 + 샷 설계팩 넣기 전에 낭비 8검사·비용 비교 + 샷 설계 AI 영상 크레딧 사전검사 + 샷 설계팩 크티 CTEE AI Video Credit Pre-Check &amp; Shot Plan (offline HTML) Gumroad Gumroad AI 버튜버 세팅 설계팩 + 2D 입모양 타임라인 대사·음성으로 입모양 표 만들기 AI 버튜버 세팅 설계팩 + 2D 입모양 타임라인 크티 CTEE AI VTuber Setup &amp; 2D Lip-Sync Pack (offline HTML) Gumroad Gumroad 무료 AI 문 조합 설계팩 할 일·자료 민감도 → 무료 AI 1→2→3순위 연결표 무료 AI 문 조합 설계팩 크티 CTEE Free AI Router &amp; Fallback Planner (offline HTML) Gumroad Gumroad 무료·한도·유료 딱지 점검표 AI 도구 124개를 3색 딱지로 먼저 보기 무료·한도·유료 딱지 점검표 크티 CTEE Free · Limited · Paid Badge Checklist (offline HTML) Gumroad Gumroad 0원 도구 대체 맞춤표 유료 도구를 고르면 0원 대체 47장·연간 절약 0원 도구 대체 맞춤표 크티 CTEE Free Tool Swap Helper (offline HTML) Gumroad Gumroad 내 PC·폰 무료 로컬 AI 맞춤표 PC·폰 사양을 고르면 후보·라이선스·설치 순서 내 PC·폰 무료 로컬 AI 맞춤표 크티 CTEE Free local AI for your phone or PC Gumroad Gumroad 일 맡기기 지시서 7칸 (v2 10칸 포함) AI에게 일 맡기기 전 빈 칸만 채우면 끝 일 맡기기 지시서 7칸 크티 CTEE 일 맡기기 지시서 7칸 v2 (10칸) 크티 CTEE Task Brief 7-Slot Checker (offline HTML) Gumroad Gumroad 0원 24시간 자동화 운영 설계팩 기기·할 일 두 칸으로 무료 실행 자리 설계표 0원 24시간 자동화 운영 설계팩 크티 CTEE Zero-Cost 24h Automation Planner (offline HTML) Gumroad Gumroad AI 점검 AI checks AI点検 유료 점검표 묶음">
   <div class="thumb tone-ai">
     <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-book"/></svg>
@@ -1739,6 +1858,25 @@ main{max-width:1220px;margin:0 auto;padding:0 14px 44px}
     <div class="cfoot">
       <a class="seclink" href="security.html" aria-label="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-ko="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-en="Security check — 0 external sends from this site, SHA-256 published" data-aria-ja="安全性の確認 — このサイトは外部送信0、SHA-256公開"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-lock"/></svg><span data-ko="외부 전송 0 · SHA-256" data-en="0 sends · SHA-256" data-ja="外部送信0 · SHA-256">외부 전송 0 · SHA-256</span></a>
       <a class="go" href="https://ctee.kr/item/store/139536" target="_blank" rel="noopener noreferrer"><span data-ko="바로 가기" data-en="Open" data-ja="開く">바로 가기</span> <span aria-hidden="true">→</span></a>
+    </div>
+  </div>
+</article>
+<article class="card is-local" id="card-local-safety-check-10s" data-cat="ai" data-env="both" data-free="1" data-id="local-safety-check-10s" data-q="10초 안전 점검기 — 쓰려는 사이트·도구 6문항 점검 쓰려는 사이트나 도구를 열기 전에 6가지만 고르면 위험 신호를 안전·주의·위험으로 알려 줍니다. 입력은 기기 밖으로 나가지 않고, 인터넷 없이도 열립니다. 이 사이트 This site このサイト 무료 도구 free tools 오프라인 html offline 무료 free 무료 확정 AI 점검 AI checks AI点検">
+  <div class="thumb tone-ai">
+    <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-book"/></svg>
+    <span class="badge seller"><span data-ko="이 사이트" data-en="This site" data-ja="このサイト">이 사이트</span></span>
+    <span class="badge price free"><span data-ko="무료" data-en="Free" data-ja="無料">무료</span></span>
+  </div>
+  <div class="cbody">
+    <span class="fcat fcat-ai" data-ko="AI 점검" data-en="AI checks" data-ja="AI点検">AI 점검</span>
+    <h3 class="ctitle"><a href="tools/safety-check-10s.html">10초 안전 점검기 — 쓰려는 사이트·도구 6문항 점검</a></h3>
+    <p class="csum">쓰려는 사이트나 도구를 열기 전에 6가지만 고르면 위험 신호를 안전·주의·위험으로 알려 줍니다. 입력은 기기 밖으로 나가지 않고, 인터넷 없이도 열립니다.</p>
+    <p class="cmeta"><span data-ko="무료 확정 · 확인일 2026-12-31" data-en="Confirmed free · checked 2026-12-31" data-ja="無料確定 · 確認日 2026-12-31">무료 확정 · 확인일 2026-12-31</span></p>
+    <span class="env env-both" data-ko="PC+폰 통합 · 브라우저" data-en="PC + Mobile · Browser" data-ja="PC・スマホ共通 · ブラウザ">PC+폰 통합 · 브라우저</span>
+    
+    <div class="cfoot">
+      <a class="seclink" href="security.html" aria-label="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-ko="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-en="Security check — 0 external sends from this site, SHA-256 published" data-aria-ja="安全性の確認 — このサイトは外部送信0、SHA-256公開"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-lock"/></svg><span data-ko="외부 전송 0 · SHA-256" data-en="0 sends · SHA-256" data-ja="外部送信0 · SHA-256">외부 전송 0 · SHA-256</span></a>
+      <a class="go" href="tools/safety-check-10s.html"><span data-ko="바로 가기" data-en="Open" data-ja="開く">바로 가기</span> <span aria-hidden="true">→</span></a>
     </div>
   </div>
 </article>
@@ -1811,7 +1949,7 @@ main{max-width:1220px;margin:0 auto;padding:0 14px 44px}
     <h3 class="ctitle"><a href="https://haruhangaji.doppket.com/l/hapumnyang-clipart-12" target="_blank" rel="noopener noreferrer">하품냥 고양이 스티커 12장</a></h3>
     <p class="csum">한국 사계절을 지나는 흰 고양이 클리파트 12장 — 투명 PNG 2800px. 도프켓·포스타입·Gumroad·Payhip·BOOTH에서 팝니다.</p>
     <p class="cmeta"><span data-ko="가격 3천9백원 (Doppket) · US$3.00 (Gumroad) · ¥500 (BOOTH) · 확인일 2026-12-31" data-en="Price 3천9백원 (Doppket) · US$3.00 (Gumroad) · ¥500 (BOOTH) · checked 2026-12-31" data-ja="価格 3천9백원 (Doppket) · US$3.00 (Gumroad) · ¥500 (BOOTH) · 確認日 2026-12-31">가격 3천9백원 (Doppket) · US$3.00 (Gumroad) · ¥500 (BOOTH) · 확인일 2026-12-31</span></p>
-    <span class="env env-unknown" data-ko="판매처 확인" data-en="Check seller" data-ja="販売先で確認">판매처 확인</span>
+    <span class="env env-unknown" data-ko="기기: 판매처에서 확인" data-en="Device: check at seller" data-ja="端末: 販売先で確認">기기: 판매처에서 확인</span>
     <div class="sellers" role="group" aria-label="판매처"><a class="sbtn" href="https://haruhangaji.doppket.com/l/hapumnyang-clipart-12" target="_blank" rel="noopener noreferrer"><span data-ko="도프켓" data-en="Doppket" data-ja="Doppket">도프켓</span> <span aria-hidden="true">→</span></a><a class="sbtn" href="https://www.postype.com/@haruhangaji/post/23920358" target="_blank" rel="noopener noreferrer"><span data-ko="포스타입" data-en="Postype" data-ja="Postype">포스타입</span> <span aria-hidden="true">→</span></a><a class="sbtn" href="https://poposugo.gumroad.com/l/rdbgk" target="_blank" rel="noopener noreferrer"><span data-ko="Gumroad" data-en="Gumroad" data-ja="Gumroad">Gumroad</span> <span aria-hidden="true">→</span></a><a class="sbtn" href="https://payhip.com/b/TBfos" target="_blank" rel="noopener noreferrer"><span data-ko="Payhip" data-en="Payhip" data-ja="Payhip">Payhip</span> <span aria-hidden="true">→</span></a><a class="sbtn" href="https://haruhangaji.booth.pm/items/9346066" target="_blank" rel="noopener noreferrer"><span data-ko="BOOTH" data-en="BOOTH" data-ja="BOOTH">BOOTH</span> <span aria-hidden="true">→</span></a></div>
     <div class="cfoot">
       <a class="seclink" href="security.html" aria-label="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-ko="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-en="Security check — 0 external sends from this site, SHA-256 published" data-aria-ja="安全性の確認 — このサイトは外部送信0、SHA-256公開"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-lock"/></svg><span data-ko="외부 전송 0 · SHA-256" data-en="0 sends · SHA-256" data-ja="外部送信0 · SHA-256">외부 전송 0 · SHA-256</span></a>
@@ -1830,7 +1968,7 @@ main{max-width:1220px;margin:0 auto;padding:0 14px 44px}
     <h3 class="ctitle"><a href="https://haruhangaji.doppket.com/l/25d-iso-bg-prop" target="_blank" rel="noopener noreferrer">2.5D 만화 배경 6장 + 소품 28종 (34종)</a></h3>
     <p class="csum">같은 각도로 그린 방·거리 배경 6장과 투명 소품 28종 PNG — 만화·썸네일에 붙여 쓰기.</p>
     <p class="cmeta"><span data-ko="가격 3천9백원 (Doppket) · US$5.00 (Gumroad) · ¥900 (BOOTH) · 확인일 2026-12-31" data-en="Price 3천9백원 (Doppket) · US$5.00 (Gumroad) · ¥900 (BOOTH) · checked 2026-12-31" data-ja="価格 3천9백원 (Doppket) · US$5.00 (Gumroad) · ¥900 (BOOTH) · 確認日 2026-12-31">가격 3천9백원 (Doppket) · US$5.00 (Gumroad) · ¥900 (BOOTH) · 확인일 2026-12-31</span></p>
-    <span class="env env-unknown" data-ko="판매처 확인" data-en="Check seller" data-ja="販売先で確認">판매처 확인</span>
+    <span class="env env-unknown" data-ko="기기: 판매처에서 확인" data-en="Device: check at seller" data-ja="端末: 販売先で確認">기기: 판매처에서 확인</span>
     <div class="sellers" role="group" aria-label="판매처"><a class="sbtn" href="https://haruhangaji.doppket.com/l/25d-iso-bg-prop" target="_blank" rel="noopener noreferrer"><span data-ko="도프켓" data-en="Doppket" data-ja="Doppket">도프켓</span> <span aria-hidden="true">→</span></a><a class="sbtn" href="https://www.postype.com/@haruhangaji/post/23920457" target="_blank" rel="noopener noreferrer"><span data-ko="포스타입" data-en="Postype" data-ja="Postype">포스타입</span> <span aria-hidden="true">→</span></a><a class="sbtn" href="https://poposugo.gumroad.com/l/comic-rooms-and-props" target="_blank" rel="noopener noreferrer"><span data-ko="Gumroad" data-en="Gumroad" data-ja="Gumroad">Gumroad</span> <span aria-hidden="true">→</span></a><a class="sbtn" href="https://payhip.com/b/PC1w9" target="_blank" rel="noopener noreferrer"><span data-ko="Payhip" data-en="Payhip" data-ja="Payhip">Payhip</span> <span aria-hidden="true">→</span></a><a class="sbtn" href="https://haruhangaji.booth.pm/items/9330856" target="_blank" rel="noopener noreferrer"><span data-ko="BOOTH" data-en="BOOTH" data-ja="BOOTH">BOOTH</span> <span aria-hidden="true">→</span></a></div>
     <div class="cfoot">
       <a class="seclink" href="security.html" aria-label="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-ko="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-en="Security check — 0 external sends from this site, SHA-256 published" data-aria-ja="安全性の確認 — このサイトは外部送信0、SHA-256公開"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-lock"/></svg><span data-ko="외부 전송 0 · SHA-256" data-en="0 sends · SHA-256" data-ja="外部送信0 · SHA-256">외부 전송 0 · SHA-256</span></a>
@@ -1868,7 +2006,7 @@ main{max-width:1220px;margin:0 auto;padding:0 14px 44px}
     <h3 class="ctitle"><a href="https://poposugo.gumroad.com/l/comic-parts-pack" target="_blank" rel="noopener noreferrer">만화 소재 96매 — 컷·말풍선·효과선</a></h3>
     <p class="csum">컷 나누기 16종·말풍선 18종·효과선 14종 등 투명 PNG 96장.</p>
     <p class="cmeta"><span data-ko="가격 US$5.00 (Gumroad) · ¥600 (BOOTH) · 확인일 2026-12-31" data-en="Price US$5.00 (Gumroad) · ¥600 (BOOTH) · checked 2026-12-31" data-ja="価格 US$5.00 (Gumroad) · ¥600 (BOOTH) · 確認日 2026-12-31">가격 US$5.00 (Gumroad) · ¥600 (BOOTH) · 확인일 2026-12-31</span></p>
-    <span class="env env-unknown" data-ko="판매처 확인" data-en="Check seller" data-ja="販売先で確認">판매처 확인</span>
+    <span class="env env-unknown" data-ko="기기: 판매처에서 확인" data-en="Device: check at seller" data-ja="端末: 販売先で確認">기기: 판매처에서 확인</span>
     <div class="sellers" role="group" aria-label="판매처"><a class="sbtn" href="https://poposugo.gumroad.com/l/comic-parts-pack" target="_blank" rel="noopener noreferrer"><span data-ko="Gumroad" data-en="Gumroad" data-ja="Gumroad">Gumroad</span> <span aria-hidden="true">→</span></a><a class="sbtn" href="https://haruhangaji.booth.pm/items/9327384" target="_blank" rel="noopener noreferrer"><span data-ko="BOOTH" data-en="BOOTH" data-ja="BOOTH">BOOTH</span> <span aria-hidden="true">→</span></a></div>
     <div class="cfoot">
       <a class="seclink" href="security.html" aria-label="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-ko="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-en="Security check — 0 external sends from this site, SHA-256 published" data-aria-ja="安全性の確認 — このサイトは外部送信0、SHA-256公開"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-lock"/></svg><span data-ko="외부 전송 0 · SHA-256" data-en="0 sends · SHA-256" data-ja="外部送信0 · SHA-256">외부 전송 0 · SHA-256</span></a>
@@ -1906,7 +2044,7 @@ main{max-width:1220px;margin:0 auto;padding:0 14px 44px}
     <h3 class="ctitle"><a href="https://poposugo.gumroad.com/l/shorts-sfx-starter-pack" target="_blank" rel="noopener noreferrer">Shorts SFX Starter Pack — 효과음 20종 + 루프 2종</a></h3>
     <p class="csum">쇼츠·릴스용 효과음 20종과 잔잔한 루프 2종 (48kHz WAV + MP3).</p>
     <p class="cmeta"><span data-ko="가격 US$1.99 (Gumroad) · US$1.99 (itch.io) · 확인일 2026-12-31" data-en="Price US$1.99 (Gumroad) · US$1.99 (itch.io) · checked 2026-12-31" data-ja="価格 US$1.99 (Gumroad) · US$1.99 (itch.io) · 確認日 2026-12-31">가격 US$1.99 (Gumroad) · US$1.99 (itch.io) · 확인일 2026-12-31</span></p>
-    <span class="env env-unknown" data-ko="판매처 확인" data-en="Check seller" data-ja="販売先で確認">판매처 확인</span>
+    <span class="env env-unknown" data-ko="기기: 판매처에서 확인" data-en="Device: check at seller" data-ja="端末: 販売先で確認">기기: 판매처에서 확인</span>
     <div class="sellers" role="group" aria-label="판매처"><a class="sbtn" href="https://poposugo.gumroad.com/l/shorts-sfx-starter-pack" target="_blank" rel="noopener noreferrer"><span data-ko="Gumroad" data-en="Gumroad" data-ja="Gumroad">Gumroad</span> <span aria-hidden="true">→</span></a><a class="sbtn" href="https://haruhangaji.itch.io/shorts-sfx-starter-pack" target="_blank" rel="noopener noreferrer"><span data-ko="itch.io" data-en="itch.io" data-ja="itch.io">itch.io</span> <span aria-hidden="true">→</span></a></div>
     <div class="cfoot">
       <a class="seclink" href="security.html" aria-label="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-ko="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-en="Security check — 0 external sends from this site, SHA-256 published" data-aria-ja="安全性の確認 — このサイトは外部送信0、SHA-256公開"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-lock"/></svg><span data-ko="외부 전송 0 · SHA-256" data-en="0 sends · SHA-256" data-ja="外部送信0 · SHA-256">외부 전송 0 · SHA-256</span></a>
@@ -1943,7 +2081,7 @@ main{max-width:1220px;margin:0 auto;padding:0 14px 44px}
     <span class="fcat fcat-create" data-ko="창작 소재" data-en="Creative assets" data-ja="創作素材">창작 소재</span>
     <h3 class="ctitle"><a href="https://ctee.kr/item/store/142624" target="_blank" rel="noopener noreferrer">유튜브 AI 제작팀 카드</a></h3>
     <p class="csum">채널 주제 한 줄이면 고정 카드 1장 + 역할 지시서 4장 (오프라인 HTML).</p>
-    <p class="cmeta"><span data-ko="가격 9천9백원 (Doppket) · 확인일 2026-12-31" data-en="Price 9천9백원 (Doppket) · checked 2026-12-31" data-ja="価格 9천9백원 (Doppket) · 確認日 2026-12-31">가격 9천9백원 (Doppket) · 확인일 2026-12-31</span></p>
+    <p class="cmeta"><span data-ko="가격 크티 스토어 확인 · 9천9백원 (Doppket) · 확인일 2026-12-31" data-en="Price CTEE check store · 9천9백원 (Doppket) · checked 2026-12-31" data-ja="価格 CTEEはストアで確認 · 9천9백원 (Doppket) · 確認日 2026-12-31">가격 크티 스토어 확인 · 9천9백원 (Doppket) · 확인일 2026-12-31</span></p>
     <span class="env env-both" data-ko="PC+폰 통합 · 브라우저" data-en="PC + Mobile · Browser" data-ja="PC・スマホ共通 · ブラウザ">PC+폰 통합 · 브라우저</span>
     <div class="sellers" role="group" aria-label="판매처"><a class="sbtn" href="https://ctee.kr/item/store/142624" target="_blank" rel="noopener noreferrer"><span data-ko="크티" data-en="CTEE" data-ja="CTEE">크티</span> <span aria-hidden="true">→</span></a><a class="sbtn" href="https://haruhangaji.doppket.com/l/youtube-ai-team-card" target="_blank" rel="noopener noreferrer"><span data-ko="도프켓" data-en="Doppket" data-ja="Doppket">도프켓</span> <span aria-hidden="true">→</span></a></div>
     <div class="cfoot">
@@ -1962,7 +2100,7 @@ main{max-width:1220px;margin:0 auto;padding:0 14px 44px}
     <span class="fcat fcat-create" data-ko="창작 소재" data-en="Creative assets" data-ja="創作素材">창작 소재</span>
     <h3 class="ctitle"><a href="https://ctee.kr/item/store/138455" target="_blank" rel="noopener noreferrer">유튜브 링크 정리표</a></h3>
     <p class="csum">링크 더미의 중복을 지우고 주제 9묶음으로 분류 (오프라인 HTML).</p>
-    <p class="cmeta"><span data-ko="가격 US$7.00 (Gumroad) · 확인일 2026-12-31" data-en="Price US$7.00 (Gumroad) · checked 2026-12-31" data-ja="価格 US$7.00 (Gumroad) · 確認日 2026-12-31">가격 US$7.00 (Gumroad) · 확인일 2026-12-31</span></p>
+    <p class="cmeta"><span data-ko="가격 크티 스토어 확인 · US$7.00 (Gumroad) · 확인일 2026-12-31" data-en="Price CTEE check store · US$7.00 (Gumroad) · checked 2026-12-31" data-ja="価格 CTEEはストアで確認 · US$7.00 (Gumroad) · 確認日 2026-12-31">가격 크티 스토어 확인 · US$7.00 (Gumroad) · 확인일 2026-12-31</span></p>
     <span class="env env-both" data-ko="PC+폰 통합 · 브라우저" data-en="PC + Mobile · Browser" data-ja="PC・スマホ共通 · ブラウザ">PC+폰 통합 · 브라우저</span>
     <div class="sellers" role="group" aria-label="판매처"><a class="sbtn" href="https://ctee.kr/item/store/138455" target="_blank" rel="noopener noreferrer"><span data-ko="크티" data-en="CTEE" data-ja="CTEE">크티</span> <span aria-hidden="true">→</span></a><a class="sbtn" href="https://poposugo.gumroad.com/l/youtube-link-ledger" target="_blank" rel="noopener noreferrer"><span data-ko="Gumroad" data-en="Gumroad" data-ja="Gumroad">Gumroad</span> <span aria-hidden="true">→</span></a></div>
     <div class="cfoot">
@@ -1981,7 +2119,7 @@ main{max-width:1220px;margin:0 auto;padding:0 14px 44px}
     <span class="fcat fcat-create" data-ko="창작 소재" data-en="Creative assets" data-ja="創作素材">창작 소재</span>
     <h3 class="ctitle"><a href="https://ctee.kr/item/store/139242" target="_blank" rel="noopener noreferrer">쇼츠 올인원 제작 팩</a></h3>
     <p class="csum">대본 하나로 대본 검사·낭독 조판·장면표 (오프라인 HTML).</p>
-    <p class="cmeta"><span data-ko="가격 US$15.00 (Gumroad) · 확인일 2026-12-31" data-en="Price US$15.00 (Gumroad) · checked 2026-12-31" data-ja="価格 US$15.00 (Gumroad) · 確認日 2026-12-31">가격 US$15.00 (Gumroad) · 확인일 2026-12-31</span></p>
+    <p class="cmeta"><span data-ko="가격 크티 스토어 확인 · US$15.00 (Gumroad) · 확인일 2026-12-31" data-en="Price CTEE check store · US$15.00 (Gumroad) · checked 2026-12-31" data-ja="価格 CTEEはストアで確認 · US$15.00 (Gumroad) · 確認日 2026-12-31">가격 크티 스토어 확인 · US$15.00 (Gumroad) · 확인일 2026-12-31</span></p>
     <span class="env env-both" data-ko="PC+폰 통합 · 브라우저" data-en="PC + Mobile · Browser" data-ja="PC・スマホ共通 · ブラウザ">PC+폰 통합 · 브라우저</span>
     <div class="sellers" role="group" aria-label="판매처"><a class="sbtn" href="https://ctee.kr/item/store/139242" target="_blank" rel="noopener noreferrer"><span data-ko="크티" data-en="CTEE" data-ja="CTEE">크티</span> <span aria-hidden="true">→</span></a><a class="sbtn" href="https://poposugo.gumroad.com/l/shorts-allinone-kit" target="_blank" rel="noopener noreferrer"><span data-ko="Gumroad" data-en="Gumroad" data-ja="Gumroad">Gumroad</span> <span aria-hidden="true">→</span></a></div>
     <div class="cfoot">
@@ -2000,7 +2138,7 @@ main{max-width:1220px;margin:0 auto;padding:0 14px 44px}
     <span class="fcat fcat-create" data-ko="창작 소재" data-en="Creative assets" data-ja="創作素材">창작 소재</span>
     <h3 class="ctitle"><a href="https://ctee.kr/item/store/138453" target="_blank" rel="noopener noreferrer">쇼츠 장면표 생성기</a></h3>
     <p class="csum">주제 한 줄로 8·10컷 장면표 + 자동 검사 10종 (오프라인 HTML).</p>
-    <p class="cmeta"><span data-ko="가격 US$9.00 (Gumroad) · 확인일 2026-12-31" data-en="Price US$9.00 (Gumroad) · checked 2026-12-31" data-ja="価格 US$9.00 (Gumroad) · 確認日 2026-12-31">가격 US$9.00 (Gumroad) · 확인일 2026-12-31</span></p>
+    <p class="cmeta"><span data-ko="가격 크티 스토어 확인 · US$9.00 (Gumroad) · 확인일 2026-12-31" data-en="Price CTEE check store · US$9.00 (Gumroad) · checked 2026-12-31" data-ja="価格 CTEEはストアで確認 · US$9.00 (Gumroad) · 確認日 2026-12-31">가격 크티 스토어 확인 · US$9.00 (Gumroad) · 확인일 2026-12-31</span></p>
     <span class="env env-both" data-ko="PC+폰 통합 · 브라우저" data-en="PC + Mobile · Browser" data-ja="PC・スマホ共通 · ブラウザ">PC+폰 통합 · 브라우저</span>
     <div class="sellers" role="group" aria-label="판매처"><a class="sbtn" href="https://ctee.kr/item/store/138453" target="_blank" rel="noopener noreferrer"><span data-ko="크티" data-en="CTEE" data-ja="CTEE">크티</span> <span aria-hidden="true">→</span></a><a class="sbtn" href="https://poposugo.gumroad.com/l/shorts-scene-sheet" target="_blank" rel="noopener noreferrer"><span data-ko="Gumroad" data-en="Gumroad" data-ja="Gumroad">Gumroad</span> <span aria-hidden="true">→</span></a></div>
     <div class="cfoot">
@@ -2019,7 +2157,7 @@ main{max-width:1220px;margin:0 auto;padding:0 14px 44px}
     <span class="fcat fcat-create" data-ko="창작 소재" data-en="Creative assets" data-ja="創作素材">창작 소재</span>
     <h3 class="ctitle"><a href="https://ctee.kr/item/store/139296" target="_blank" rel="noopener noreferrer">동네 가게 사진 1장 광고 영상 설계팩</a></h3>
     <p class="csum">사진 1장·메뉴 한 줄로 12초 4컷 설계표 (오프라인 HTML).</p>
-    <p class="cmeta"><span data-ko="가격 US$9.90 (Gumroad) · 확인일 2026-12-31" data-en="Price US$9.90 (Gumroad) · checked 2026-12-31" data-ja="価格 US$9.90 (Gumroad) · 確認日 2026-12-31">가격 US$9.90 (Gumroad) · 확인일 2026-12-31</span></p>
+    <p class="cmeta"><span data-ko="가격 크티 스토어 확인 · US$9.90 (Gumroad) · 확인일 2026-12-31" data-en="Price CTEE check store · US$9.90 (Gumroad) · checked 2026-12-31" data-ja="価格 CTEEはストアで確認 · US$9.90 (Gumroad) · 確認日 2026-12-31">가격 크티 스토어 확인 · US$9.90 (Gumroad) · 확인일 2026-12-31</span></p>
     <span class="env env-both" data-ko="PC+폰 통합 · 브라우저" data-en="PC + Mobile · Browser" data-ja="PC・スマホ共通 · ブラウザ">PC+폰 통합 · 브라우저</span>
     <div class="sellers" role="group" aria-label="판매처"><a class="sbtn" href="https://ctee.kr/item/store/139296" target="_blank" rel="noopener noreferrer"><span data-ko="크티" data-en="CTEE" data-ja="CTEE">크티</span> <span aria-hidden="true">→</span></a><a class="sbtn" href="https://poposugo.gumroad.com/l/cafe-shop-1photo-promo" target="_blank" rel="noopener noreferrer"><span data-ko="Gumroad" data-en="Gumroad" data-ja="Gumroad">Gumroad</span> <span aria-hidden="true">→</span></a></div>
     <div class="cfoot">
@@ -2058,7 +2196,7 @@ main{max-width:1220px;margin:0 auto;padding:0 14px 44px}
     <h3 class="ctitle"><a href="https://www.teepublic.com/t-shirt/103502022-astronaut-cat-cute-white-cat-in-space" target="_blank" rel="noopener noreferrer">Astronaut Cat</a></h3>
     <p class="csum">Cute White Cat in Space (design 103502022)</p>
     <p class="cmeta"><span data-ko="가격 스토어 확인 · 확인일 2026-12-31" data-en="Price: check store · 2026-12-31" data-ja="価格はストアで確認 · 確認日 2026-12-31">가격 스토어 확인 · 확인일 2026-12-31</span></p>
-    <span class="env env-unknown" data-ko="판매처 확인" data-en="Check seller" data-ja="販売先で確認">판매처 확인</span>
+    <span class="env env-unknown" data-ko="기기: 판매처에서 확인" data-en="Device: check at seller" data-ja="端末: 販売先で確認">기기: 판매처에서 확인</span>
     
     <div class="cfoot">
       <a class="seclink" href="security.html" aria-label="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-ko="보안·안전 확인 — 이 사이트 외부 전송 0, SHA-256 공개" data-aria-en="Security check — 0 external sends from this site, SHA-256 published" data-aria-ja="安全性の確認 — このサイトは外部送信0、SHA-256公開"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-lock"/></svg><span data-ko="외부 전송 0 · SHA-256" data-en="0 sends · SHA-256" data-ja="外部送信0 · SHA-256">외부 전송 0 · SHA-256</span></a>
@@ -2086,17 +2224,17 @@ main{max-width:1220px;margin:0 auto;padding:0 14px 44px}
     </div>
   </div>
 </article>
-<article class="card" id="card-g-kernel-crown" data-cat="game" data-env="both" data-free="1" data-id="g-kernel-crown" data-q="Kernel Crown 육각 타일 로그라이트 덱 빌더. Playgama에서 무료로 해 보고, Gumroad에서 유료 웹앱판(US$6.99)을 삽니다. Kernel Crown A Hex-Grid Roguelite Deck-Builder (Playgama Qualification) Playgama · 무료 플레이 Kernel Crown A Hex-Grid Roguelite Deck-Builder (Web App) Gumroad · 유료 웹앱판 게임 Games ゲーム 무료">
+<article class="card" id="card-g-kernel-crown" data-cat="game" data-env="both" data-free="0" data-id="g-kernel-crown" data-q="Kernel Crown 육각 타일 로그라이트 덱 빌더. Playgama에서 무료로 해 보고, Gumroad에서 유료 웹앱판(US$6.99)을 삽니다. Kernel Crown A Hex-Grid Roguelite Deck-Builder (Playgama Qualification) Playgama · 무료 플레이 Kernel Crown A Hex-Grid Roguelite Deck-Builder (Web App) Gumroad · 유료 웹앱판 게임 Games ゲーム 유료">
   <div class="thumb tone-game">
     <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-game"/></svg>
     <span class="badge seller"><span data-ko="판매처 2곳" data-en="2 sellers" data-ja="販売先2か所">판매처 2곳</span></span>
-    <span class="badge price free"><span data-ko="무료" data-en="Free" data-ja="無料">무료</span></span>
+    <span class="badge price mixed"><span data-ko="무료 체험 + 유료판" data-en="Free trial + paid" data-ja="無料体験+有料版">무료 체험 + 유료판</span></span>
   </div>
   <div class="cbody">
     <span class="fcat fcat-game" data-ko="게임" data-en="Games" data-ja="ゲーム">게임</span>
     <h3 class="ctitle"><a href="https://playgama.ai/play/w3swe6g6563mya" target="_blank" rel="noopener noreferrer">Kernel Crown</a></h3>
     <p class="csum">육각 타일 로그라이트 덱 빌더. Playgama에서 무료로 해 보고, Gumroad에서 유료 웹앱판(US$6.99)을 삽니다.</p>
-    <p class="cmeta"><span data-ko="무료 확정 · 확인일 2026-12-31" data-en="Confirmed free · checked 2026-12-31" data-ja="無料確定 · 確認日 2026-12-31">무료 확정 · 확인일 2026-12-31</span></p>
+    <p class="cmeta"><span data-ko="무료 체험 · 유료판 US$6.99 (Gumroad) · 확인일 2026-12-31" data-en="Free trial · paid version US$6.99 (Gumroad) · checked 2026-12-31" data-ja="無料体験 · 有料版 US$6.99 (Gumroad) · 確認日 2026-12-31">무료 체험 · 유료판 US$6.99 (Gumroad) · 확인일 2026-12-31</span></p>
     <span class="env env-both" data-ko="PC+폰 통합 · 브라우저" data-en="PC + Mobile · Browser" data-ja="PC・スマホ共通 · ブラウザ">PC+폰 통합 · 브라우저</span>
     <div class="sellers" role="group" aria-label="판매처"><a class="sbtn" href="https://playgama.ai/play/w3swe6g6563mya" target="_blank" rel="noopener noreferrer"><span data-ko="Playgama · 무료 플레이" data-en="Playgama · Free play" data-ja="Playgama · 無料プレイ">Playgama · 무료 플레이</span> <span aria-hidden="true">→</span></a><a class="sbtn" href="https://poposugo.gumroad.com/l/kernel-crown" target="_blank" rel="noopener noreferrer"><span data-ko="Gumroad · 유료 웹앱판" data-en="Gumroad · Paid web app" data-ja="Gumroad · 有料版">Gumroad · 유료 웹앱판</span> <span aria-hidden="true">→</span></a></div>
     <div class="cfoot">
