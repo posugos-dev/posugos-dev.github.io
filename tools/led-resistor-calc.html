@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none';">
+<title>LED 저항 계산기</title>
+<!-- 접근성 기준: 본문 #1a1d21 on #f6f7f9 대비 15.78:1, footer #374151 on #f6f7f9 대비 9.62:1, 본문 1rem 이상, 입력·버튼 높이 48px -->
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-size: 1rem; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background: #f6f7f9; color: #1a1d21; line-height: 1.55; }
+  main { max-width: 640px; margin: 0 auto; padding: 20px 16px 40px; }
+  h1 { font-size: 1.5rem; margin: 0 0 6px; word-break: keep-all; }
+  .intro { margin: 0 0 20px; color: #374151; word-break: keep-all; }
+  .inputs { border: 1px solid #d8dce1; border-radius: 12px; background: #fff; padding: 16px; }
+  label { display: block; font-weight: 700; margin: 0 0 14px; word-break: keep-all; }
+  label:last-child { margin-bottom: 0; }
+  .hint { display: block; font-weight: 400; color: #374151; margin-top: 2px; }
+  input { display: block; width: 100%; min-height: 48px; margin-top: 6px; padding: 10px 12px; font-size: 1rem; border: 1px solid #6b7280; border-radius: 8px; background: #fff; color: #1a1d21; }
+  input:focus-visible, button:focus-visible { outline: 3px solid #1d4ed8; outline-offset: 2px; }
+  button { width: 100%; min-height: 48px; margin-top: 16px; padding: 13px 16px; font-size: 1rem; font-weight: 700; border-radius: 10px; border: 1px solid #2563eb; background: #2563eb; color: #fff; cursor: pointer; }
+  #result { margin-top: 20px; border: 1px solid #177245; border-radius: 12px; background: #e8f6ee; padding: 16px; display: none; word-break: keep-all; }
+  #result.show { display: block; }
+  #result.error { border-color: #b91c1c; background: #fdecec; }
+  #result h2 { margin: 0 0 8px; font-size: 1.2rem; }
+  #result p { margin: 0 0 6px; }
+  #result p:last-child { margin-bottom: 0; }
+  .value { font-weight: 700; }
+  footer { margin-top: 24px; color: #374151; font-size: 1rem; word-break: keep-all; }
+</style>
+</head>
+<body>
+<main>
+  <h1>LED 저항 계산기</h1>
+  <p class="intro">전원 전압, LED 순방향 전압, 목표 전류를 넣으면 필요한 저항과 가까운 표준 저항을 계산합니다. 입력한 내용은 이 기기 밖으로 나가지 않습니다.</p>
+
+  <div class="inputs">
+    <label for="vs">전원 전압 (V)
+      <span class="hint">예: USB 전원은 5</span>
+      <input id="vs" type="number" inputmode="decimal" step="any" min="0" value="5">
+    </label>
+    <label for="vf">LED 순방향 전압 Vf (V)
+      <span class="hint">예: 빨간 LED는 약 2, 흰색·파란 LED는 약 3.2 (제품 설명서 값이 우선)</span>
+      <input id="vf" type="number" inputmode="decimal" step="any" min="0" value="2">
+    </label>
+    <label for="ma">목표 전류 (mA)
+      <span class="hint">예: 일반 표시용 LED는 10~20</span>
+      <input id="ma" type="number" inputmode="decimal" step="any" min="0" value="20">
+    </label>
+  </div>
+
+  <button type="button" id="btn-calc">계산하기</button>
+
+  <section id="result" aria-live="polite"></section>
+
+  <footer>가입·설치 없이 브라우저에서 바로 씁니다. 이 파일은 인터넷 연결 없이도 열립니다. 실제 부품 값과 허용 전류는 제품 설명서를 먼저 확인하세요.</footer>
+</main>
+
+<script>
+"use strict";
+// E12 표준 저항: 필요한 값보다 작아지지 않도록 다음 표준값을 고른다(전류가 목표를 넘지 않게).
+var E12 = [1.0, 1.2, 1.5, 1.8, 2.2, 2.7, 3.3, 3.9, 4.7, 5.6, 6.8, 8.2];
+var WATT_RATINGS = [0.125, 0.25, 0.5, 1, 2, 3, 5, 10];
+
+function nextStandardResistor(ohms) {
+  var decade = Math.pow(10, Math.floor(Math.log10(ohms)));
+  for (var i = 0; i < E12.length; i++) {
+    var candidate = E12[i] * decade;
+    if (candidate >= ohms - 1e-9) return candidate;
+  }
+  return 10 * decade;
+}
+
+function safeWattRating(powerMw) {
+  // 실제 소비 전력의 2배 이상 여유를 둔 흔한 정격 중 가장 작은 값
+  var neededW = (powerMw / 1000) * 2;
+  for (var i = 0; i < WATT_RATINGS.length; i++) {
+    if (WATT_RATINGS[i] >= neededW - 1e-12) return WATT_RATINGS[i];
+  }
+  return null;
+}
+
+// vs: 전원 전압 V, vf: LED 순방향 전압 V, ma: 목표 전류 mA
+function calculate(vs, vf, ma) {
+  if (!isFinite(vs) || !isFinite(vf) || !isFinite(ma)) {
+    return { ok: false, error: "숫자를 모두 넣어 주세요." };
+  }
+  if (vs <= 0) return { ok: false, error: "전원 전압은 0보다 커야 합니다." };
+  if (vf < 0) return { ok: false, error: "LED 순방향 전압은 0 이상이어야 합니다." };
+  if (vs <= vf) return { ok: false, error: "전원 전압이 LED 순방향 전압보다 커야 합니다. 지금 값으로는 LED가 켜지지 않거나 저항을 계산할 수 없습니다." };
+  if (ma <= 0) return { ok: false, error: "목표 전류는 0보다 커야 합니다." };
+
+  var dropV = vs - vf;
+  var ohms = dropV / (ma / 1000);
+  var standardOhms = nextStandardResistor(ohms);
+  var actualMa = (dropV / standardOhms) * 1000;
+  var powerMw = dropV * actualMa; // V x mA = mW (저항에서 소비되는 전력)
+  return {
+    ok: true,
+    ohms: ohms,
+    standardOhms: standardOhms,
+    actualMa: actualMa,
+    powerMw: powerMw,
+    wattRating: safeWattRating(powerMw)
+  };
+}
+
+function fmt(n, digits) {
+  return Number(n.toFixed(digits)).toLocaleString("ko-KR");
+}
+
+if (typeof document !== "undefined") {
+  var resultBox = document.getElementById("result");
+  document.getElementById("btn-calc").addEventListener("click", function () {
+    var vs = parseFloat(document.getElementById("vs").value);
+    var vf = parseFloat(document.getElementById("vf").value);
+    var ma = parseFloat(document.getElementById("ma").value);
+    var r = calculate(vs, vf, ma);
+    resultBox.className = "show" + (r.ok ? "" : " error");
+    resultBox.innerHTML = "";
+    var h = document.createElement("h2");
+    h.textContent = r.ok ? "계산 결과" : "값을 확인해 주세요";
+    resultBox.appendChild(h);
+    var lines = r.ok ? [
+      ["필요한 저항: ", fmt(r.ohms, 1) + " Ω"],
+      ["추천 표준 저항 (E12, 목표 전류를 넘지 않게 올림): ", fmt(r.standardOhms, 1) + " Ω"],
+      ["그 저항을 쓸 때 실제 전류: ", fmt(r.actualMa, 2) + " mA"],
+      ["저항 소비 전력: ", fmt(r.powerMw, 1) + " mW"],
+      ["안전한 저항 정격 (소비 전력 2배 이상 여유): ", r.wattRating === null ? "10 W보다 큰 정격 필요 — 회로를 다시 확인하세요" : fmt(r.wattRating, 3) + " W 이상"]
+    ] : [[r.error, ""]];
+    lines.forEach(function (line) {
+      var p = document.createElement("p");
+      p.appendChild(document.createTextNode(line[0]));
+      if (line[1]) {
+        var span = document.createElement("span");
+        span.className = "value";
+        span.textContent = line[1];
+        p.appendChild(span);
+      }
+      resultBox.appendChild(p);
+    });
+    resultBox.scrollIntoView({ block: "nearest" });
+  });
+}
+
+if (typeof module !== "undefined" && module.exports) {
+  module.exports = { calculate: calculate, nextStandardResistor: nextStandardResistor, safeWattRating: safeWattRating };
+}
+</script>
+</body>
+</html>
