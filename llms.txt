@@ -14,7 +14,7 @@ AI 고지: 이 가게의 도구·문서·상품은 일부를 생성형 AI의 도
 
 안내: posugo.tistory.com(티스토리) 페이지는 티스토리 플랫폼의 robots.txt가 2026-12-29 현재 주요 AI 크롤러(GPTBot·ClaudeBot·PerplexityBot·OAI-SearchBot·ChatGPT-User 등)를 막습니다. 그래서 이 파일과 llms-full.txt·ai_catalog.json에 각 페이지의 제목·주소·용도를 그대로 옮겨 적었습니다.
 
-5차 개편(2026-12-31): https://posugos-dev.github.io/ 진열대는 상품 단위로 다시 묶었습니다 — 카드 143장 → 61장(상품 77종 · 무료 17 · 유료 44). 판매처만 다른 중복 104장을 26장으로 합쳤고(26장은 판매처 선택 버튼, 1장은 AI 점검표 17종 목록), 허브 고리 3장과 404 링크 1개를 뺐습니다. 아래 이 파일의 143개 항목은 판매처 링크 단위 목록 그대로입니다.
+5차 개편·5.1차 수정(2026-12-31): https://posugos-dev.github.io/ 진열대는 상품 단위로 다시 묶었습니다 — 카드 143장 → 63장(상품 79종 · 무료 18 · 유료 44 · 무료 체험+유료판 1). 판매처만 다른 중복 104장을 26장으로 합쳤고(25장은 판매처 선택 버튼, 1장은 AI 점검표 17종 목록), 허브 고리 3장과 404 링크 1개를 뺐고, 이 사이트에서 바로 쓰는 새 무료 도구 2종(10초 안전 점검기 https://posugos-dev.github.io/tools/safety-check-10s.html · LED 저항 계산기 https://posugos-dev.github.io/tools/led-resistor-calc.html)을 더했습니다. Kernel Crown은 무료 체험(Playgama)과 유료 웹앱판(Gumroad US$6.99)이 함께 있어 무료 확정 대신 ‘무료 체험 + 유료판’으로 표기합니다. 아래 이 파일의 143개 항목은 판매처 링크 단위 목록 그대로입니다.
 
 ## 무료 도구 — 설치 없이 브라우저에서 바로 (Free browser tools)
 
@@ -175,10 +175,10 @@ AI 고지: 이 가게의 도구·문서·상품은 일부를 생성형 AI의 도
 
 ## 전체 목록 (Full catalog)
 
-- [llms-full.txt](llms-full.txt): 전체 143개 링크 항목(상품 77종)의 자세한 목록(플랫폼·언어·무료 여부·가격 등급·용도)
+- [llms-full.txt](llms-full.txt): 전체 143개 링크 항목(진열대 상품 79종)의 자세한 목록(플랫폼·언어·무료 여부·가격 등급·용도)
 - [ai_catalog.json](ai_catalog.json): 143개 링크 항목을 기계가 바로 파싱하는 JSON (대표 항목은 "is_featured": true)
 - [security.html](security.html): 🔒 보안·안전 확인 — 서버·DB·로그인 없음, CSP connect-src 'none' 외부 전송 0, 소스 공개, SHA-256 체크섬·다운로드 안전 안내 (v2026.12.31)
-- [checksums.txt](checksums.txt): 공개 파일 11개 SHA-256 체크섬 (v2026.12.31, 무결성 대조용)
+- [checksums.txt](checksums.txt): 공개 파일 13개 SHA-256 체크섬 (v2026.12.31, 무결성 대조용)
 - [만든 것 전체 — 무료 체험과 상품 모음](https://posugo.tistory.com/pages/shop): 사람이 보는 허브 페이지
 - [Gumroad 상점](https://poposugo.gumroad.com) · [itch.io](https://haruhangaji.itch.io) · [BOOTH](https://haruhangaji.booth.pm) · [도프켓](https://haruhangaji.doppket.com) · [크티](https://ctee.kr/store/haruhangaji) · [포스타입](https://www.postype.com/@haruhangaji)
 
@@ -187,4 +187,3 @@ AI 고지: 이 가게의 도구·문서·상품은 일부를 생성형 AI의 도
 - [무료 체험 진열대 (doppket 미러)](https://haruhangaji.doppket.com/l/free-trial-showcase)
 - [한 달 생활비 가계부 (doppket 미러)](https://haruhangaji.doppket.com/l/onemonth-budget)
 - [유튜브 AI 제작팀 카드 (doppket 미러)](https://haruhangaji.doppket.com/l/youtube-ai-team-card)
-
