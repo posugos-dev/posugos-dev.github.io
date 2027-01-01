@@ -32,13 +32,13 @@
    "https://www.pinterest.com/oneusefulthing/"
   ]
  },
- "summary_ko": "설치·가입 없이 브라우저에서 바로 쓰는 무료 도구와, 엑셀 서식·가계부, AI를 쓸 때의 오프라인 HTML 점검 도구, 플래너, 게임 에셋, 작은 웹 게임을 파는 한국 개인 제작자의 가게입니다. Free browser tools and small digital products from a Korean solo maker.",
- "summary_en": "Free browser tools and small digital products from a Korean solo maker: spreadsheet templates, offline HTML checkers for AI use, planners, game assets and small web games. Korean, English and Japanese.",
+ "summary_ko": "이 사이트에서 바로 여는 일부 무료 도구와, 엑셀·서식·가계부, AI 점검용 오프라인 HTML, 플래너, 게임 에셋, 작은 웹 게임 등 유료 서식을 파는 한국 개인 제작자의 가게입니다. 이 사이트의 일부 무료 도구는 설치·가입 없이 오프라인으로 쓸 수 있고, 외부 판매처 상품은 인터넷 연결과 해당 플랫폼의 가입·결제·다운로드 절차가 필요합니다(외부 페이지에는 광고가 있을 수 있음). Free browser tools and small digital products from a Korean solo maker.",
+ "summary_en": "A Korean solo maker's shop of some free browser tools plus paid spreadsheets, templates, budget sheets, offline HTML checkers for AI use, planners, game assets and small web games. Some free tools on this site work offline with no install or sign-up; items on external sellers need an internet connection and that platform's sign-up, payment or download steps (external pages may show ads). Korean, English and Japanese.",
  "ai_disclosure": "partial-generative-ai-human-reviewed",
  "ai_disclosure_ko": "AI 활용: 일부를 생성형 AI의 도움으로 만들었고, 기획·검토·수정은 사람이 했습니다.",
  "ai_disclosure_en": "AI disclosure: partly built with the help of generative AI; planning, review and edits were done by a person.",
  "price_policy": "이 카탈로그에는 금액 수치를 적지 않습니다. is_free(무료 여부)와 price_tier(상대 가격 등급: 무료/낮음/낮음~중간/중간/중상/3단/단품)만 적었고, 실제 금액은 각 판매 페이지에 표시된 값이 정확합니다.",
- "free_tool_note": "무료 도구는 설치·가입 없이 브라우저에서 바로 쓰고, 넣은 숫자·사진은 기기 밖으로 보내지 않습니다(페이지에 적힌 대로).",
+ "free_tool_note": "이 사이트에서 바로 여는 무료 도구는 설치·가입 없이 브라우저에서 바로 쓰고, 넣은 숫자·사진은 기기 밖으로 보내지 않습니다(페이지에 적힌 대로). 외부 판매처·외부 링크의 무료 도구는 인터넷 연결과 해당 사이트의 이용 절차가 필요하며 광고가 있을 수 있습니다.",
  "crawl_note": "2026-12-29 실측: posugo.tistory.com(티스토리)의 robots.txt가 GPTBot·ClaudeBot·PerplexityBot·OAI-SearchBot·ChatGPT-User 등을 Disallow로 막습니다. 그래서 이 카탈로그에 각 페이지의 제목·주소·용도를 그대로 담았습니다.",
  "counts": {
   "total_items": 143,
