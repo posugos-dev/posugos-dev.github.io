@@ -4,18 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; base-uri 'self'; form-action 'none'; object-src 'none'">
-<title data-ko="하루한가지 · Haruhangaji — 무료 도구·작은 게임·서식 진열대" data-en="Haruhangaji — free tools, small games and templates" data-ja="ハルハンガジ — 無料ツール・小さなゲーム・書式の棚">하루한가지 · Haruhangaji — 무료 도구·작은 게임·서식 진열대</title>
-<meta name="description" content="설치·가입 없이 브라우저에서 바로 쓰는 무료 도구, 작은 브라우저 게임, 엑셀·서식, 전자책과 묶음을 한 진열대에. 처음이면 대표 6개, 분야 갈래와 판매처 비교, 한국어·English·日本語. AI·검색엔진용 공개 목록(llms.txt, ai_catalog.json) 포함.">
+<title data-ko="하루한가지 · Haruhangaji — 무료 도구와 유료 서식·작은 게임 진열대" data-en="Haruhangaji — free tools, paid templates and small games" data-ja="ハルハンガジ — 無料ツール・有料書式・小さなゲームの棚">하루한가지 · Haruhangaji — 무료 도구와 유료 서식·작은 게임 진열대</title>
+<meta name="description" content="무료 도구와 유료 서식·전자책, 작은 브라우저 게임을 한 진열대에. 이 사이트에서 바로 여는 일부 무료 도구는 설치·가입 없이 오프라인에서도 동작하고, 외부 판매처 상품은 인터넷 연결과 해당 플랫폼의 가입·결제·다운로드 절차가 필요합니다(외부 페이지에는 광고가 있을 수 있음). 처음이면 대표 6개, 분야 갈래와 판매처 비교, 한국어·English·日本語. AI·검색엔진용 공개 목록(llms.txt, ai_catalog.json) 포함.">
 <meta name="theme-color" content="#f6f4ef">
-<meta property="og:title" content="하루한가지 · Haruhangaji — 무료 도구·작은 게임·서식 진열대">
-<meta property="og:description" content="설치·가입 없이 브라우저에서 바로 쓰는 무료 도구, 작은 브라우저 게임, 엑셀·서식, 전자책과 묶음을 한 진열대에. 처음이면 대표 6개부터.">
+<meta property="og:title" content="하루한가지 · Haruhangaji — 무료 도구와 유료 서식·작은 게임 진열대">
+<meta property="og:description" content="무료 도구와 유료 서식·전자책, 작은 브라우저 게임을 한 진열대에. 이 사이트 일부 무료 도구는 설치·가입 없이 오프라인에서도 동작하고, 외부 판매처 상품은 인터넷과 해당 플랫폼 절차가 필요합니다. 처음이면 대표 6개부터.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:locale:alternate" content="en_US">
 <meta property="og:locale:alternate" content="ja_JP">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="하루한가지 · Haruhangaji — 무료 도구·작은 게임·서식 진열대">
-<meta name="twitter:description" content="오프라인에서도 동작하는 무료 도구, 작은 브라우저 게임, 엑셀·서식, 전자책 진열대.">
+<meta name="twitter:title" content="하루한가지 · Haruhangaji — 무료 도구와 유료 서식·작은 게임 진열대">
+<meta name="twitter:description" content="무료 도구와 유료 서식·작은 게임 진열대. 이 사이트 일부 무료 도구만 오프라인·무가입 사용 가능하고, 외부 판매처는 인터넷과 플랫폼 절차가 필요합니다.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231f5c4a'/%3E%3Ctext x='32' y='45' font-size='38' font-weight='700' text-anchor='middle' fill='%23ffe9a8' font-family='sans-serif'%3E%ED%95%98%3C/text%3E%3C/svg%3E">
 <script type="application/ld+json">
 {
@@ -35,7 +35,7 @@
     "en",
     "ja"
    ],
-   "description": "오프라인에서도 동작하는 무료 도구, 작은 브라우저 게임, 엑셀·서식, 전자책과 묶음 진열대. AI·검색엔진용 공개 목록(llms.txt, ai_catalog.json) 포함.",
+   "description": "무료 도구와 유료 서식·전자책, 작은 브라우저 게임 진열대. 이 사이트 일부 무료 도구는 오프라인에서도 동작하고, 외부 판매처 상품은 인터넷 연결과 해당 플랫폼 절차가 필요합니다. AI·검색엔진용 공개 목록(llms.txt, ai_catalog.json) 포함.",
    "publisher": {
     "@id": "#publisher"
    }
@@ -243,6 +243,8 @@ main{max-width:1220px;margin:0 auto;padding:0 14px 44px}
 
 .card{display:flex;flex-direction:column;min-width:0;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
 .card[hidden]{display:none}
+.pick[hidden]{display:none}
+.trustscope{margin:8px 0 0;font-size:13.5px;line-height:1.55;color:var(--muted);max-width:900px}
 .card.is-local{border-color:#a9cdbe;box-shadow:0 0 0 1px #d5e8df,var(--shadow)}
 .thumb{position:relative;height:106px;overflow:hidden;display:block}
 .thumb::after{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(0,0,0,.07) 1px,transparent 1.2px);background-size:13px 13px;opacity:.55;pointer-events:none}
@@ -983,17 +985,18 @@ main{max-width:1220px;margin:0 auto;padding:0 14px 44px}
 <main>
 <section class="hero" aria-labelledby="heroTitle">
   <p class="eyebrow" data-ko="하루한가지 · HARUHANGAJI 오픈 진열대" data-en="HARUHANGAJI · OPEN SHOWCASE" data-ja="ハルハンガジ · オープン棚">하루한가지 · HARUHANGAJI 오픈 진열대</p>
-  <h1 id="heroTitle" data-ko="설치 없이 바로 쓰는 무료 업무 도구·서식 모음" data-en="Free work tools and templates — ready to use, no install" data-ja="インストール不要ですぐ使える無料の業務ツール・書式">설치 없이 바로 쓰는 무료 업무 도구·서식 모음</h1>
-  <p class="lead" data-ko="소상공인·직장인을 위한 무료 체험 도구와 유료 템플릿 — 설치·가입 없음. 처음이면 대표 6개부터, 나머지는 분야 버튼으로 골라 보세요." data-en="Free trial tools and paid templates for small business owners and office workers — no install, no sign-up. Start with the 6 picks, then filter by field below." data-ja="小規模事業者・会社員向けの無料体験ツールと有料テンプレート — インストール・登録不要。まず代表6つから、あとは分野ボタンで絞り込めます。">소상공인·직장인을 위한 무료 체험 도구와 유료 템플릿 — 설치·가입 없음. 처음이면 대표 6개부터, 나머지는 분야 버튼으로 골라 보세요.</p>
+  <h1 id="heroTitle" data-ko="무료 도구와 유료 서식 — 이 사이트에서 바로 쓰거나, 판매처에서 받거나" data-en="Free tools and paid templates — use them here or get them from sellers" data-ja="無料ツールと有料書式 — このサイトですぐ使うか、販売先で受け取るか">무료 도구와 유료 서식 — 이 사이트에서 바로 쓰거나, 판매처에서 받거나</h1>
+  <p class="lead" data-ko="소상공인·직장인을 위한 무료 도구와 유료 서식·전자책, 작은 게임. 이 사이트에서 바로 여는 일부 무료 도구는 설치·가입 없이 오프라인에서도 동작하고, 외부 판매처 상품은 인터넷 연결과 해당 플랫폼의 가입·결제·다운로드 절차가 필요합니다. 처음이면 대표 6개부터, 나머지는 분야 버튼으로 골라 보세요." data-en="Free tools, paid templates and e-books, and small games for small business owners and office workers. Some free tools that open on this site work offline with no install or sign-up; items on external sellers need an internet connection and that platform's sign-up, payment or download steps. Start with the 6 picks, then filter by field below." data-ja="小規模事業者・会社員向けの無料ツール・有料書式・電子書籍・小さなゲーム。このサイトでそのまま開く一部の無料ツールはインストール・登録不要でオフラインでも動作し、外部販売先の商品はインターネット接続と各プラットフォームの登録・決済・ダウンロード手続きが必要です。まず代表6つから、あとは分野ボタンで絞り込めます。">소상공인·직장인을 위한 무료 도구와 유료 서식·전자책, 작은 게임. 이 사이트에서 바로 여는 일부 무료 도구는 설치·가입 없이 오프라인에서도 동작하고, 외부 판매처 상품은 인터넷 연결과 해당 플랫폼의 가입·결제·다운로드 절차가 필요합니다. 처음이면 대표 6개부터, 나머지는 분야 버튼으로 골라 보세요.</p>
   <div class="hero-ctarow">
     <a class="hero-cta" id="ctaPicks" href="#picks" data-ko="처음이면 이 6개 보기 ↓" data-en="First time? See these 6 ↓" data-ja="はじめての方はこの6つ ↓">처음이면 이 6개 보기 ↓</a>
     <a class="hero-cta alt" id="ctaFree" href="#listings" data-ko="무료 도구만 먼저 쓰기 →" data-en="Free tools first →" data-ja="無料ツールから使う →">무료 도구만 먼저 쓰기 →</a>
   </div>
   <ul class="trust">
-    <li data-ko="외부 CDN 없음" data-en="No external CDN" data-ja="外部CDNなし">외부 CDN 없음</li>
-    <li data-ko="광고·추적 없음" data-en="No ads or tracking" data-ja="広告・追跡なし">광고·추적 없음</li>
-    <li data-ko="오프라인에서도 동작" data-en="Works offline" data-ja="オフラインでも動作">오프라인에서도 동작</li>
+    <li data-ko="이 사이트는 외부 CDN 없음" data-en="This site: no external CDN" data-ja="このサイトは外部CDNなし">이 사이트는 외부 CDN 없음</li>
+    <li data-ko="이 사이트 자체는 광고·추적 없음(외부 링크 제외)" data-en="This site itself: no ads or tracking (external links excluded)" data-ja="このサイト自体は広告・追跡なし（外部リンクを除く）">이 사이트 자체는 광고·추적 없음(외부 링크 제외)</li>
+    <li data-ko="이 사이트의 일부 무료 도구만 오프라인 동작" data-en="Offline: only some free tools on this site" data-ja="オフライン動作: このサイトの一部の無料ツールのみ">이 사이트의 일부 무료 도구만 오프라인 동작</li>
   </ul>
+  <p class="trustscope" data-ko="적용 범위: 이 사이트에서 바로 여는 일부 무료 도구(매출 한눈 대시보드·10초 안전 점검기·LED 저항 계산기와 게임 Attina’s Night Walk)는 설치·가입 없이 오프라인에서도 사용할 수 있습니다. 외부 판매처 상품과 외부 링크 페이지(티스토리 무료 도구, 부가세 계산기 등)는 인터넷 연결과 해당 플랫폼의 가입·결제·다운로드 절차가 필요하며, 외부 페이지에는 광고가 있을 수 있습니다. 이 사이트 자체에는 외부 CDN·광고·추적이 없습니다." data-en="Scope: some free tools that open on this site (the sales dashboard, the 10-second safety check, the LED resistor calculator and the Attina’s Night Walk game) work offline with no install or sign-up. Items on external sellers and external link pages (Tistory free tools, the VAT calculator, etc.) need an internet connection and that platform's sign-up, payment or download steps, and external pages may show ads. This site itself has no external CDN, ads or tracking." data-ja="適用範囲: このサイトでそのまま開く一部の無料ツール（売上ひと目ダッシュボード・10秒安全点検・LED抵抗計算機・ゲームAttina’s Night Walk）は、インストール・登録不要でオフラインでも使えます。外部販売先の商品と外部リンク先ページ（Tistoryの無料ツール、付加価値税計算機など）は、インターネット接続と各プラットフォームの登録・決済・ダウンロード手続きが必要で、外部ページには広告がある場合があります。このサイト自体には外部CDN・広告・追跡はありません。">적용 범위: 이 사이트에서 바로 여는 일부 무료 도구(매출 한눈 대시보드·10초 안전 점검기·LED 저항 계산기와 게임 Attina’s Night Walk)는 설치·가입 없이 오프라인에서도 사용할 수 있습니다. 외부 판매처 상품과 외부 링크 페이지(티스토리 무료 도구, 부가세 계산기 등)는 인터넷 연결과 해당 플랫폼의 가입·결제·다운로드 절차가 필요하며, 외부 페이지에는 광고가 있을 수 있습니다. 이 사이트 자체에는 외부 CDN·광고·추적이 없습니다.</p>
   <p class="trustline">
     <a class="trustbadge" href="security.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-lock"/></svg><span data-ko="보안 검증: 서버·DB·로그인 없음 · 외부 전송 0 · SHA-256 공개" data-en="Security check: no server/DB/login · 0 external sends · SHA-256 published" data-ja="安全性: サーバー・DB・ログインなし · 外部送信0 · SHA-256公開">보안 검증: 서버·DB·로그인 없음 · 외부 전송 0 · SHA-256 공개</span></a>
     <span class="trustlinks"><a href="security.html" data-ko="자세히 →" data-en="Details →" data-ja="詳しく →">자세히 →</a><span class="dot" aria-hidden="true">·</span><a href="checksums.txt">checksums.txt</a><span class="dot" aria-hidden="true">·</span><span data-ko="2026-12-31 검사: 외부 요청 0 · 개인정보 0건" data-en="Checked 2026-12-31: 0 external requests · 0 privacy findings" data-ja="2026-12-31 検査: 外部リクエスト0 · 個人情報0件">2026-12-31 검사: 외부 요청 0 · 개인정보 0건</span></span>
@@ -1003,41 +1006,42 @@ main{max-width:1220px;margin:0 auto;padding:0 14px 44px}
 
 <section class="picks" id="picks" aria-labelledby="picksTitle">
   <div class="picks-h">
-    <h2 id="picksTitle" data-ko="처음이면 이 6개" data-en="First time? Start with these 6" data-ja="はじめての方はこの6つ">처음이면 이 6개</h2>
-    <p data-ko="무료 도구 2 · 대표 유료 3 · 게임 1 — 왜 먼저 보여 주는지 한 줄로 적었습니다." data-en="2 free tools · 3 paid picks · 1 game — each with one line on why it is first." data-ja="無料ツール2・有料の代表3・ゲーム1 — 先に見せる理由を一行で。">무료 도구 2 · 대표 유료 3 · 게임 1 — 왜 먼저 보여 주는지 한 줄로 적었습니다.</p>
+    <h2 id="picksTitle"><span id="picksTitleAll" data-ko="처음이면 이 6개" data-en="First time? Start with these 6" data-ja="はじめての方はこの6つ">처음이면 이 6개</span><span id="picksTitleFree" hidden data-ko="무료만 보기 — 무료 추천 3개" data-en="Free only — 3 free picks" data-ja="無料のみ — 無料のおすすめ3つ">무료만 보기 — 무료 추천 3개</span></h2>
+    <p id="picksSubAll" data-ko="무료 도구 2 · 대표 유료 3 · 게임 1 — 왜 먼저 보여 주는지 한 줄로 적었습니다." data-en="2 free tools · 3 paid picks · 1 game — each with one line on why it is first." data-ja="無料ツール2・有料の代表3・ゲーム1 — 先に見せる理由を一行で。">무료 도구 2 · 대표 유료 3 · 게임 1 — 왜 먼저 보여 주는지 한 줄로 적었습니다.</p>
+    <p id="picksSubFree" hidden data-ko="무료만 보기 중: 무료 추천 3개(무료 도구 2 · 게임 1)만 보입니다. 유료 추천 3개는 ‘무료만 보기’를 끄면 다시 보입니다." data-en="Free only is on: showing the 3 free picks (2 free tools · 1 game). Turn off Free only to see the 3 paid picks again." data-ja="無料のみ表示中: 無料のおすすめ3つ（無料ツール2・ゲーム1）だけを表示しています。有料のおすすめ3つは「無料のみ」を解除すると表示されます。">무료만 보기 중: 무료 추천 3개(무료 도구 2 · 게임 1)만 보입니다. 유료 추천 3개는 ‘무료만 보기’를 끄면 다시 보입니다.</p>
   </div>
   <div class="pickgrid">
-    <article class="pick is-free" id="p-dashboard" data-cat="money">
+    <article class="pick is-free" id="p-dashboard" data-cat="money" data-free="1">
       <span class="pk" data-ko="무료 도구 · 바로 실행" data-en="Free tool · runs here" data-ja="無料ツール · すぐ実行">무료 도구 · 바로 실행</span>
       <h3><a href="tools/dashboard.html"><span data-ko="매출 한눈 대시보드" data-en="Sales at-a-glance dashboard" data-ja="売上ひと目ダッシュボード">매출 한눈 대시보드</span></a></h3>
       <p data-ko="CSV를 고르면 브라우저 안에서 매출·목표·주문수를 다시 계산합니다. 파일은 기기 밖으로 나가지 않습니다." data-en="Pick a CSV and it recalculates sales, targets and orders inside your browser. The file never leaves your device." data-ja="CSVを選ぶと、売上・目標・注文数をブラウザ内で計算し直します。ファイルは端末の外に出ません。">CSV를 고르면 브라우저 안에서 매출·목표·주문수를 다시 계산합니다. 파일은 기기 밖으로 나가지 않습니다.</p>
       <div class="pcfoot"><span class="pprice" data-ko="무료" data-en="Free" data-ja="無料">무료</span><a class="go" href="tools/dashboard.html"><span data-ko="지금 열기" data-en="Open now" data-ja="今すぐ開く">지금 열기</span> <span aria-hidden="true">→</span></a></div>
     </article>
-    <article class="pick is-free" id="p-vat" data-cat="money">
+    <article class="pick is-free" id="p-vat" data-cat="money" data-free="1">
       <span class="pk" data-ko="무료 도구" data-en="Free tool" data-ja="無料ツール">무료 도구</span>
       <h3><a href="https://posugo.tistory.com/pages/vat-calculator" target="_blank" rel="noopener noreferrer"><span data-ko="부가세 계산기 · 3.3% 원천징수 계산기" data-en="VAT &amp; 3.3% withholding calculator" data-ja="付加価値税・3.3%源泉徴収 計算機">부가세 계산기 · 3.3% 원천징수 계산기</span></a></h3>
       <p data-ko="금액 하나만 넣으면 공급가액·부가세 10%·실수령액이 바로 나옵니다." data-en="Enter one amount and get the net price, 10% VAT and take-home pay." data-ja="金額を1つ入れるだけで、供給価額・付加価値税10%・手取りがすぐ出ます。">금액 하나만 넣으면 공급가액·부가세 10%·실수령액이 바로 나옵니다.</p>
       <div class="pcfoot"><span class="pprice" data-ko="무료" data-en="Free" data-ja="無料">무료</span><a class="go" href="https://posugo.tistory.com/pages/vat-calculator" target="_blank" rel="noopener noreferrer"><span data-ko="바로 열기" data-en="Open" data-ja="開く">바로 열기</span> <span aria-hidden="true">→</span></a></div>
     </article>
-    <article class="pick" id="p-hhbudget" data-cat="money">
+    <article class="pick" id="p-hhbudget" data-cat="money" data-free="0">
       <span class="pk" data-ko="대표 유료 · 가계부" data-en="Paid pick · budget" data-ja="有料の代表 · 家計簿">대표 유료 · 가계부</span>
       <h3><a href="https://haruhangaji.doppket.com/l/onemonth-budget" target="_blank" rel="noopener noreferrer"><span data-ko="큰 글씨 한 줄 가계부" data-en="Large-print one-line household budget" data-ja="大字・一行家計簿">큰 글씨 한 줄 가계부</span></a></h3>
       <p data-ko="하루 한 줄 세 칸만 적는 큰 글씨 가계부. 도프켓 한 달판 3천9백원 · 크티 엑셀 12개월판 · 포스타입 PDF 55쪽 · 크몽 제작까지 — 판매처를 골라 받습니다." data-en="A large-print budget: one line, three boxes a day. Doppket 1-month 3,900 won · CTEE 12-month Excel · Postype PDF (55p) · Kmong custom — pick a seller." data-ja="1日1行・3マスだけ書く大字の家計簿。Doppket 1か月版 3,900ウォン・CTEE Excel 12か月版・Postype PDF 55ページ・Kmong 制作まで。">하루 한 줄 세 칸만 적는 큰 글씨 가계부. 도프켓 한 달판 3천9백원 · 크티 엑셀 12개월판 · 포스타입 PDF 55쪽 · 크몽 제작까지 — 판매처를 골라 받습니다.</p>
       <div class="pcfoot"><span class="pprice paid" data-ko="유료" data-en="Paid" data-ja="有料">유료</span><a class="go" href="https://haruhangaji.doppket.com/l/onemonth-budget" target="_blank" rel="noopener noreferrer"><span data-ko="도프켓 3천9백원" data-en="Doppket 3,900 won" data-ja="Doppket 3,900ウォン">도프켓 3천9백원</span> <span aria-hidden="true">→</span></a><a class="pmore" href="#card-g-hhbudget"><span data-ko="4곳 비교" data-en="Compare 4" data-ja="4か所を比較">4곳 비교</span> <span aria-hidden="true"></span></a></div>
     </article>
-    <article class="pick" id="p-ai-safety" data-cat="ai">
+    <article class="pick" id="p-ai-safety" data-cat="ai" data-free="0">
       <span class="pk" data-ko="대표 유료 · AI 점검" data-en="Paid pick · AI check" data-ja="有料の代表 · AI点検">대표 유료 · AI 점검</span>
       <h3><a href="https://poposugo.gumroad.com/l/ai-safety-18checks" target="_blank" rel="noopener noreferrer"><span data-ko="AI 안전점검표 18칸 합본" data-en="AI Safety 18-Check Scorecard" data-ja="AI安全点検表 18枠 合本">AI 안전점검표 18칸 합본</span></a></h3>
       <p data-ko="AI에 보내기 전 가릴 것·지킬 것·요금·로컬 대안 18칸. Gumroad US$12.90 · 크티. 비슷한 점검표 17종은 한 카드에 모았습니다." data-en="18 checks for what to hide, keep, pay and use locally before you send anything to an AI. Gumroad US$12.90 · CTEE. All 17 similar checklists sit in one card." data-ja="AIに送る前に隠すもの・守るもの・料金・ローカル代替の18枠。Gumroad US$12.90・CTEE。似た点検表17種は1枚のカードにまとめました。">AI에 보내기 전 가릴 것·지킬 것·요금·로컬 대안 18칸. Gumroad US$12.90 · 크티. 비슷한 점검표 17종은 한 카드에 모았습니다.</p>
       <div class="pcfoot"><span class="pprice paid" data-ko="유료" data-en="Paid" data-ja="有料">유료</span><a class="go" href="https://poposugo.gumroad.com/l/ai-safety-18checks" target="_blank" rel="noopener noreferrer"><span data-ko="Gumroad US$12.90" data-en="Gumroad US$12.90" data-ja="Gumroad US$12.90">Gumroad US$12.90</span> <span aria-hidden="true">→</span></a><a class="go" href="https://ctee.kr/item/store/139536" target="_blank" rel="noopener noreferrer"><span data-ko="크티" data-en="CTEE" data-ja="CTEE">크티</span> <span aria-hidden="true">→</span></a><a class="pmore" href="#card-g-ai-series"><span data-ko="17종 목록" data-en="17 checklists" data-ja="17種リスト">17종 목록</span> <span aria-hidden="true"></span></a></div>
     </article>
-    <article class="pick" id="p-hapumnyang" data-cat="create">
+    <article class="pick" id="p-hapumnyang" data-cat="create" data-free="0">
       <span class="pk" data-ko="대표 유료 · 창작 소재" data-en="Paid pick · creative" data-ja="有料の代表 · 創作素材">대표 유료 · 창작 소재</span>
       <h3><a href="https://poposugo.gumroad.com/l/rdbgk" target="_blank" rel="noopener noreferrer"><span data-ko="하품냥 고양이 스티커 12장" data-en="Hapumnyang white cat stickers (12)" data-ja="ハプムニャン 白ねこステッカー12枚">하품냥 고양이 스티커 12장</span></a></h3>
       <p data-ko="한국 사계절을 지나는 흰 고양이 투명 PNG 12장 (2800px). Gumroad US$3.00 · BOOTH ¥500 · 도프켓 3천9백원 — 5곳 중 한 곳에서 받습니다." data-en="12 transparent PNGs (2800px) of one white cat through the Korean seasons. Gumroad US$3.00 · BOOTH ¥500 · Doppket 3,900 won — pick one of 5 sellers." data-ja="韓国の四季を歩く白ねこ透明PNG12枚（2800px）。Gumroad US$3.00・BOOTH ¥500・Doppket 3,900ウォン — 5か所から選べます。">한국 사계절을 지나는 흰 고양이 투명 PNG 12장 (2800px). Gumroad US$3.00 · BOOTH ¥500 · 도프켓 3천9백원 — 5곳 중 한 곳에서 받습니다.</p>
       <div class="pcfoot"><span class="pprice paid" data-ko="유료" data-en="Paid" data-ja="有料">유료</span><a class="go" href="https://poposugo.gumroad.com/l/rdbgk" target="_blank" rel="noopener noreferrer"><span data-ko="Gumroad US$3.00" data-en="Gumroad US$3.00" data-ja="Gumroad US$3.00">Gumroad US$3.00</span> <span aria-hidden="true">→</span></a><a class="pmore" href="#card-g-hapumnyang"><span data-ko="5곳 비교" data-en="Compare 5" data-ja="5か所を比較">5곳 비교</span> <span aria-hidden="true"></span></a></div>
     </article>
-    <article class="pick is-free" id="p-attina" data-cat="game">
+    <article class="pick is-free" id="p-attina" data-cat="game" data-free="1">
       <span class="pk" data-ko="게임 · 무료 · 바로 실행" data-en="Game · free · runs here" data-ja="ゲーム · 無料 · すぐ遊べる">게임 · 무료 · 바로 실행</span>
       <h3><a href="games/attinas-night-walk/index.html"><span data-ko="Attina&#x27;s Night Walk — 아띠의 밤 산책" data-en="Attina&#x27;s Night Walk" data-ja="アティナの夜散歩">Attina&#x27;s Night Walk — 아띠의 밤 산책</span></a></h3>
       <p data-ko="하늘을 나는 작은 고양이가 별을 줍는 무료 브라우저 게임. 설치 없이 이 사이트에서 바로 합니다 (HTML5 · 한국어·영어)." data-en="A free browser game: a little sky-flying cat collects stars. No install — play right here (HTML5, Korean &amp; English)." data-ja="空を飛ぶ小さな猫が星を集める無料ブラウザゲーム。インストール不要、このサイトですぐ（HTML5・韓国語・英語）。">하늘을 나는 작은 고양이가 별을 줍는 무료 브라우저 게임. 설치 없이 이 사이트에서 바로 합니다 (HTML5 · 한국어·영어).</p>
@@ -2316,7 +2320,7 @@ main{max-width:1220px;margin:0 auto;padding:0 14px 44px}
     <p class="foot-sec"><span data-ko="보안·안전 확인: 이 사이트는 정적 HTML이라 외부 전송·추적 0, 공개 파일 SHA-256을 공개합니다." data-en="Security &amp; safety: this site is static HTML — 0 external sends or tracking; SHA-256 of public files is published." data-ja="安全性の確認: このサイトは静的HTMLで外部送信・追跡0、公開ファイルのSHA-256を公開しています。">보안·안전 확인: 이 사이트는 정적 HTML이라 외부 전송·추적 0, 공개 파일 SHA-256을 공개합니다.</span> <a href="security.html" data-ko="확인 방법" data-en="How to check" data-ja="確認方法">확인 방법</a><span class="sep" aria-hidden="true">·</span><a href="checksums.txt">checksums.txt</a></p>
     <p class="foot-ai" data-ko="AI 고지: 이 가게의 일부 콘텐츠는 생성형 AI와 함께 만들고 사람이 검토·수정했습니다. 가격은 각 판매 페이지에 표시된 값이 기준입니다." data-en="AI disclosure: some content here was made with generative AI, then reviewed and edited by a person. Prices shown on each seller page are the source of truth." data-ja="AI開示: このお店の一部のコンテンツは生成AIと一緒に作り、人が検討・修正しました。価格は各販売ページの表示が基準です。">AI 고지: 이 가게의 일부 콘텐츠는 생성형 AI와 함께 만들고 사람이 검토·수정했습니다. 가격은 각 판매 페이지에 표시된 값이 기준입니다.</p>
     <p class="foot-as" data-ko="A/S·환불: 파일 오류·깨진 링크·설명 불일치는 1~2영업일 내 수정본 재발송 · 다운로드 후 단순 변심 환불 불가(법·플랫폼 예외 제외) · 맞춤 개조 별도 | v2026.12.31 · 원본 출처 posugos-dev.github.io" data-en="A/S·refunds: file errors, broken links or description mismatches get a corrected copy within 1–2 business days · no change-of-mind refund after download (except where law or platform rules apply) · custom changes separate | v2026.12.31 · source: posugos-dev.github.io" data-ja="A/S・返金: ファイル不具合・壊れたリンク・説明不一致は1〜2営業日以内に修正版を再送 · ダウンロード後の単純な気変わりによる返金不可（法・プラットフォームの例外を除く）· カスタム改修は別途 | v2026.12.31 · 原本: posugos-dev.github.io">A/S·환불: 파일 오류·깨진 링크·설명 불일치는 1~2영업일 내 수정본 재발송 · 다운로드 후 단순 변심 환불 불가(법·플랫폼 예외 제외) · 맞춤 개조 별도 | v2026.12.31 · 원본 출처 posugos-dev.github.io</p>
-    <p class="foot-copy" data-ko="© 2026 하루한가지 (Haruhangaji) · 최종 확인 2026-12-31 · 외부 CDN·광고·추적 0 · v2026.12.31" data-en="© 2026 Haruhangaji · verified 2026-12-31 · no external CDN, ads or tracking · v2026.12.31" data-ja="© 2026 ハルハンガジ (Haruhangaji) · 最終確認 2026-12-31 · 外部CDN・広告・追跡0 · v2026.12.31">© 2026 하루한가지 (Haruhangaji) · 최종 확인 2026-12-31 · 외부 CDN·광고·추적 0 · v2026.12.31</p>
+    <p class="foot-copy" data-ko="© 2026 하루한가지 (Haruhangaji) · 최종 확인 2026-12-31 · 이 사이트는 외부 CDN·광고·추적 0 · v2026.12.31" data-en="© 2026 Haruhangaji · verified 2026-12-31 · this site: no external CDN, ads or tracking · v2026.12.31" data-ja="© 2026 ハルハンガジ (Haruhangaji) · 最終確認 2026-12-31 · このサイトは外部CDN・広告・追跡0 · v2026.12.31">© 2026 하루한가지 (Haruhangaji) · 최종 확인 2026-12-31 · 이 사이트는 외부 CDN·광고·추적 0 · v2026.12.31</p>
   </div>
 </footer>
 <script>
@@ -2326,6 +2330,7 @@ main{max-width:1220px;margin:0 auto;padding:0 14px 44px}
   var q = document.getElementById('q');
   var grid = document.getElementById('grid');
   var cards = Array.prototype.slice.call(grid.querySelectorAll('.card'));
+  var picks = Array.prototype.slice.call(document.querySelectorAll('.pick'));
   var catRows = Array.prototype.slice.call(grid.querySelectorAll('.catrow'));
   var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
   var envTabs = Array.prototype.slice.call(document.querySelectorAll('.envtab[data-env]'));
@@ -2335,6 +2340,10 @@ main{max-width:1220px;margin:0 auto;padding:0 14px 44px}
   var empty = document.getElementById('empty');
   var clearQ = document.getElementById('clearQ');
   var resetAll = document.getElementById('resetAll');
+  var picksTitleAll = document.getElementById('picksTitleAll');
+  var picksTitleFree = document.getElementById('picksTitleFree');
+  var picksSubAll = document.getElementById('picksSubAll');
+  var picksSubFree = document.getElementById('picksSubFree');
   var activeCat = 'all';
   var activeEnv = 'all';
   var freeOnly = false;
@@ -2343,6 +2352,27 @@ main{max-width:1220px;margin:0 auto;padding:0 14px 44px}
     s = String(s || '');
     if (s.normalize) { s = s.normalize('NFKC'); }
     return s.toLowerCase().replace(/\s+/g, ' ').trim();
+  }
+
+  function cardSearchText(c) {
+    var tEl = c.querySelector('.ctitle');
+    var tText = tEl ? tEl.textContent : '';
+    var hrefs = Array.prototype.slice.call(c.querySelectorAll('a[href]')).map(function (a) { return a.getAttribute('href') || ''; }).join(' ');
+    return norm((c.getAttribute('data-q') || '') + ' ' + tText + ' ' + hrefs);
+  }
+  var cardHay = cards.map(cardSearchText);
+
+  function matchTerm(hay, term) {
+    if (!/^[a-z0-9]+$/.test(term)) { return hay.indexOf(term) !== -1; }
+    var from = 0;
+    while (true) {
+      var i = hay.indexOf(term, from);
+      if (i === -1) { return false; }
+      var before = i === 0 ? '' : hay.charAt(i - 1);
+      var after = hay.charAt(i + term.length);
+      if (!(before && /[a-z0-9]/.test(before)) && !(after && /[a-z0-9]/.test(after))) { return true; }
+      from = i + 1;
+    }
   }
 
   totalN.textContent = String(cards.length);
@@ -2357,10 +2387,10 @@ main{max-width:1220px;margin:0 auto;padding:0 14px 44px}
       var catOk = (activeCat === 'all') || (cat === activeCat);
       var envOk = (activeEnv === 'all') || (c.getAttribute('data-env') === activeEnv);
       var freeOk = (!freeOnly) || (c.getAttribute('data-free') === '1');
-      var hay = c.getAttribute('data-q') || '';
+      var hay = cardHay[j];
       var qOk = true;
       for (var t = 0; t < terms.length; t++) {
-        if (hay.indexOf(terms[t]) === -1) { qOk = false; break; }
+        if (!matchTerm(hay, terms[t])) { qOk = false; break; }
       }
       var show = catOk && envOk && freeOk && qOk;
       if (show) { if (c.hidden) { c.hidden = false; } n++; perCat[cat] = (perCat[cat] || 0) + 1; }
@@ -2370,6 +2400,14 @@ main{max-width:1220px;margin:0 auto;padding:0 14px 44px}
       var k = catRows[r].getAttribute('data-cat');
       catRows[r].hidden = !(activeCat === 'all' && (perCat[k] || 0) > 0);
     }
+    for (var p = 0; p < picks.length; p++) {
+      var pk = picks[p];
+      pk.hidden = !!(freeOnly && pk.getAttribute('data-free') !== '1');
+    }
+    if (picksTitleAll) { picksTitleAll.hidden = freeOnly; }
+    if (picksTitleFree) { picksTitleFree.hidden = !freeOnly; }
+    if (picksSubAll) { picksSubAll.hidden = freeOnly; }
+    if (picksSubFree) { picksSubFree.hidden = !freeOnly; }
     shownN.textContent = String(n);
     empty.hidden = (n !== 0);
     clearQ.hidden = !(q && q.value.length > 0);
