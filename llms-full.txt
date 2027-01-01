@@ -8,7 +8,7 @@
 - AI 활용: 일부를 생성형 AI의 도움으로 만들었고, 기획·검토·수정은 사람이 했습니다.
 - AI disclosure: partly built with the help of generative AI; planning, review and edits were done by a person.
 - 가격: 금액 수치는 적지 않았습니다. 무료 여부(is_free)와 가격 등급(price_tier)만 적었고, 실제 금액은 판매 페이지가 정본입니다.
-- 무료 도구는 설치·가입 없이 브라우저에서 바로 쓰고, 넣은 숫자·사진은 기기 밖으로 보내지 않습니다.
+- 이 사이트에서 바로 여는 일부 무료 도구는 설치·가입 없이 브라우저에서 바로 쓰고, 넣은 숫자·사진은 기기 밖으로 보내지 않습니다. 외부 판매처 상품과 외부 링크 페이지는 인터넷 연결과 해당 플랫폼의 가입·결제·다운로드 절차가 필요하고, 외부 페이지에는 광고가 있을 수 있습니다.
 - 주의: posugo.tistory.com 페이지는 티스토리 플랫폼 robots.txt가 AI 크롤러를 막습니다(2026-12-29 실측).
 
 ## 무료 도구 페이지 (free_tool_page) — 6개
