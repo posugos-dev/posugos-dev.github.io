@@ -1,17 +1,17 @@
-# 하루한가지 (Haruhangaji) 공개 파일 SHA-256 체크섬 — v2026.12.31 · 2026-12-31 생성
+# 하루한가지 (Haruhangaji) 공개 파일 SHA-256 체크섬 — v2026.12.31 · 2026-12-31 생성 · 2027-01-01 갱신
 # 확인: sha256sum -c checksums.txt  (맥: shasum -a 256 -c checksums.txt)
 # 한 파일만: sha256sum index.html  또는  certutil -hashfile index.html SHA256 (Windows)
 # 자세한 설명: security.html
-27325643be1e7720583ac83ce905a1e99f1e8e2835e1536553f2137388a45559  index.html
-6b5a89b1bc930c34d2a3de06b154e6eb1ebdc5ea4e3c8df00fc841b875c355cd  security.html
-e8965944481d85aa41658ff9adb234657f66d9d8d63a600baf1bb51a2870b955  tools/dashboard.html
+3018be8553f91bdc026664c5ab17f7b5b8f226749048f137300b039c8c672d8a  index.html
+3a208ccc9ec35a0df1be73ab901f7a5e16744276666b24feec6d9abe8542e8ba  security.html
+18541926db9009b8fb54e3b3ac02be8aba784877c9dcb27e04b4f1b9345983bf  tools/dashboard.html
 97a60ad5850f77840be10dc6d8c85a30822f1c4224d0e4fd7a3084d5294b790b  tools/safety-check-10s.html
 a42b18464bf491ac9da9f6511481bb91ff66ea67a694157b97e03dd23ec7b7ed  tools/led-resistor-calc.html
-629ea1591cf1f5ab77c7b03987881da9263ef897fe1077da9e5b6f49d63f7697  tools/README_라이선스.txt
+3702299fe418a848e91e2864495540ec48fbaeff9a3feb9faa42a0ff310c5d54  tools/README_라이선스.txt
 296364ac4472e5514ee0a02d0952c3f66f03fbb1664f19a6cc3f3ba0f7ecbe9a  tools/예시_CSV.csv
 eb597cd4677b7a76ae9c6f9f8ebfed0dc85cc733b6ae2d82c01d114b24dab4ef  games/attinas-night-walk/index.html
 e3e9de4e04e47d674da811076bfac09de2cf5d777649ee2f1c40307b5ad0b2d2  assets/attina-night-sky.png
-a483c285c1259fc7614b5b351fc3d30612998e4ca5a25cec51a60bdab34ff4cb  ai_catalog.json
-2cf99f48d17e9be7ccca00b96f5ab4a35ddd5cdd5afc37e76f856be8a8a04df1  llms.txt
-a3b0c3e948d0ec7417e01a82441c9ecc9a4f1e1c83856b3e176e99a8283e72b1  llms-full.txt
+280ff9185dbbd743675becad16a136c92552c4a05a40aca19f9ac5728b5ccd82  ai_catalog.json
+6874e3aee3b048152439b49a425a449ac08050ceb5d6ae1d8f785e79101db2de  llms.txt
+2919f502c0792931bc3ae8362cef4c5a5eff78c99cdc14d3d4d1c0f4d4f7d4ed  llms-full.txt
 1e9109caecbe32ef33e7495e6b97400c6145cf928c4cc22c388a6d19e97fbec2  robots.txt
